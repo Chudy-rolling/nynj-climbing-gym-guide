@@ -1,8 +1,5 @@
 html{-webkit-text-size-adjust:100%}
-/* Contact on wide screens: the Tally form sets its own height, so the left column stays in view instead of stretching */
-@media (min-width: 901px){
-  .cgrid>div:first-child{align-self:start;position:sticky;top:24px;justify-content:flex-start !important;gap:28px !important}
-}
+
 @media (max-width: 900px){
   .pg{width:100% !important}
   .hd{padding:12px 16px !important;gap:10px 16px !important;flex-wrap:wrap}
