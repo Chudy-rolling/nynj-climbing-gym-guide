@@ -1,9 +1,22 @@
 /* Language switch (English / 中文) and small layout helpers for the NYNJ Climbing Gym Guide. */
 (function () {
-  var q = new URLSearchParams(location.search).get("lang");
-  var lang = q === "zh" || q === "en" ? q : null;
-  try { if (lang) localStorage.setItem("lang", lang); else lang = localStorage.getItem("lang"); } catch (e) {}
-  if (lang !== "zh") lang = "en";
+  // English pages live at the site root, Chinese pages under /zh/ (separate addresses, so search engines and AI see both).
+  var isZh = /\/zh\/[^\/]*$/.test(location.pathname);
+  var file = location.pathname.split("/").pop() || "index.html";
+  var params = new URLSearchParams(location.search);
+  var q = params.get("lang"), saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  var want = q === "zh" || q === "en" ? q : saved;
+  if (want === "zh" && !isZh || want === "en" && isZh && q) {
+    // Old ?lang=zh links, or a reader who chose Chinese before: open the matching page in the other language.
+    params.delete("lang");
+    var rest = params.toString();
+    try { localStorage.setItem("lang", want); } catch (e) {}
+    location.replace((isZh ? "../" : "zh/") + file + (rest ? "?" + rest : "") + location.hash);
+    return;
+  }
+  var lang = isZh ? "zh" : "en";
+  try { localStorage.setItem("lang", lang); } catch (e) {}
   window.siteLang = lang;
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
 
@@ -138,15 +151,10 @@
   };
   window.addEventListener("resize", function () { if (window.dcAfterRender) window.dcAfterRender(document.getElementById("dc-root") || document.body); });
 
+  // The language button is a plain link to the other language's page; remember the choice for next time.
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-lang-toggle]");
     if (!a) return;
-    e.preventDefault();
-    lang = lang === "zh" ? "en" : "zh";
-    window.siteLang = lang;
-    try { localStorage.setItem("lang", lang); } catch (err) {}
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    // Rebuild from the English template so switching back works.
-    if (window.dcRender) window.dcRender();
+    try { localStorage.setItem("lang", lang === "zh" ? "en" : "zh"); } catch (err) {}
   });
 })();
