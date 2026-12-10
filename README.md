@@ -18,7 +18,7 @@ The build writes every page twice: English at the root and Chinese under `zh/` (
 `source/seo.py` adds what crawlers need, because most AI crawlers don't run JavaScript:
 - a plain-HTML table of every gym's prices under the map (English and Chinese), built from the gym data in `WallColor.dc.html`
 - meta description, canonical and `hreflang` links, and schema.org structured data on each page
-- `sitemap.xml` and `robots.txt` (welcomes AI crawlers; note GitHub Pages only reads robots.txt at a domain root,
+- `sitemap.xml`, `llms.txt` (a plain summary for AI assistants) and `robots.txt` (welcomes AI crawlers; note GitHub Pages only reads robots.txt at a domain root,
   so it takes effect once the site has its own domain)
 
 Rebuild after any data change so the table, structured data and sitemap dates stay in step with the map.

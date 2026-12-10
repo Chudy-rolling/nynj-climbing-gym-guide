@@ -75,4 +75,5 @@ for fn in ["dc-lite.js", "i18n.js", "site.css", "analytics.js", "likes.js"]:
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(SITE.sitemap(list(PAGES.values())))
 open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(SITE.robots())
+open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(SITE.llms())
 print("built", sorted(os.listdir(OUT)), sorted(os.listdir(os.path.join(OUT, "zh"))))

@@ -164,6 +164,29 @@ class Site:
                         "  </url>"]
         return "\n".join(out + ["</urlset>", ""])
 
+    def llms(self):
+        """llms.txt: a short plain-Markdown map of the site for AI assistants (https://llmstxt.org)."""
+        money = lambda v: "n/a" if v is None else "$%s" % (int(v) if float(v).is_integer() else v)
+        mo, day, yr = self.upd
+        out = ["# NYNJ Climbing Gym Guide", "",
+               "> Independent, ad-free comparison of %d indoor climbing gyms in New York City and North New Jersey: "
+               "day pass, rental shoes, student prices, monthly memberships, initiation fees, how many visits a membership "
+               "pays off after, and a weekly calendar of climbing deals and community nights. Prices are as listed by each gym "
+               "(sales tax may apply), last updated %s %d, %d. Available in English and Chinese (纽约新泽西岩馆指南)." % (len(self.gyms), mo, day, yr), "",
+               "No ads, no affiliate links, and gyms cannot pay to be listed. Corrections come from climbers and are checked "
+               "against each gym's own website.", "",
+               "## Pages", "",
+               "- [Gym map and price table](%s): all gyms with day pass, student and membership prices" % BASE,
+               "- [Calendar](%scalendar.html): weekly deals (student days, BOGO passes) and community nights (women, LGBTQ+, BIPOC, beginners)" % BASE,
+               "- [Contact](%scontact.html): send a correction or update" % BASE,
+               "- [中文版](%szh/): 同样内容的中文页面" % BASE, "",
+               "## Gym prices", ""]
+        for g in sorted(self.gyms, key=lambda g: (g[2] != "NY", g[4] if g[4] is not None else 999, g[0])):
+            stu = money(g[5]) + (" (%s)" % self.cond[g[0]] if g[5] is not None and self.cond.get(g[0]) else "")
+            out.append("- %s, %s: day pass %s, student %s, monthly %s; %s" % (g[0], g[1], money(g[4]), stu if g[5] is not None else "n/a", money(g[6]), g[12].lower()))
+        out += ["", "## Optional", "", "- [Sitemap](%ssitemap.xml)" % BASE, ""]
+        return "\n".join(out)
+
     @staticmethod
     def robots():
         bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",

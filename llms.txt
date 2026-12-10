@@ -1,0 +1,41 @@
+# NYNJ Climbing Gym Guide
+
+> Independent, ad-free comparison of 22 indoor climbing gyms in New York City and North New Jersey: day pass, rental shoes, student prices, monthly memberships, initiation fees, how many visits a membership pays off after, and a weekly calendar of climbing deals and community nights. Prices are as listed by each gym (sales tax may apply), last updated Dec 10, 2026. Available in English and Chinese (纽约新泽西岩馆指南).
+
+No ads, no affiliate links, and gyms cannot pay to be listed. Corrections come from climbers and are checked against each gym's own website.
+
+## Pages
+
+- [Gym map and price table](https://chudy-rolling.github.io/nynj-climbing-gym-guide/): all gyms with day pass, student and membership prices
+- [Calendar](https://chudy-rolling.github.io/nynj-climbing-gym-guide/calendar.html): weekly deals (student days, BOGO passes) and community nights (women, LGBTQ+, BIPOC, beginners)
+- [Contact](https://chudy-rolling.github.io/nynj-climbing-gym-guide/contact.html): send a correction or update
+- [中文版](https://chudy-rolling.github.io/nynj-climbing-gym-guide/zh/): 同样内容的中文页面
+
+## Gym prices
+
+- VITAL Upper East Side, Manhattan, NY: day pass $28, student n/a, monthly $125; bouldering only
+- VITAL West Harlem, Manhattan, NY: day pass $28, student n/a, monthly $125; bouldering only
+- GP81, Brooklyn, NY: day pass $30, student n/a, monthly $128; bouldering only
+- Bouldering Project Brooklyn, Brooklyn, NY: day pass $32, student $27 (Ages 14–20, or students verified at the desk), monthly $120; bouldering only
+- MetroRock Bushwick, Brooklyn, NY: day pass $32, student $27, monthly $130; bouldering, top rope, auto belay
+- Movement Harlem, Manhattan, NY: day pass $33, student $28 (Weekdays before 5pm, with student ID), monthly $125; bouldering only
+- Brooklyn Boulders Queensbridge, Queens, NY: day pass $34, student $29, monthly $125; bouldering, top rope, lead, auto belay
+- Brooklyn Uprising (BK UP), Brooklyn, NY: day pass $35, student n/a, monthly $135; bouldering only
+- Central Rock Gym Chelsea, Manhattan, NY: day pass $35, student n/a, monthly $140; bouldering only
+- Central Rock Gym Manhattan, Manhattan, NY: day pass $35, student n/a, monthly $140; bouldering, auto belay
+- VITAL Brooklyn, Brooklyn, NY: day pass $38, student n/a, monthly $155; bouldering only
+- VITAL Lower East Side, Manhattan, NY: day pass $38, student n/a, monthly $155; bouldering only
+- Movement Gowanus, Brooklyn, NY: day pass $39, student $34 (Weekdays before 5pm, with student ID), monthly $149; bouldering, top rope, lead, auto belay
+- Movement LIC, Queens, NY: day pass $39, student $34 (Weekdays before 5pm, with student ID), monthly $149; bouldering, top rope, lead, auto belay
+- Randolph Climbing Center, Randolph, NJ: day pass $22, student $14 (College night, Thursdays from 4pm), monthly $65; top rope, lead
+- Method Climbing, Newark, NJ: day pass $23, student $20 (Full-time students only), monthly $90; bouldering, top rope, auto belay
+- New Jersey Rock Gym, Fairfield, NJ: day pass $24, student $12 (Mondays only (student day)), monthly $86; bouldering, top rope, lead
+- Goat Climbing Gym, Hackensack, NJ: day pass $28, student $18 (College students, Tuesdays and Thursdays), monthly $87; bouldering, top rope, lead
+- Gravity Vault Chatham, Chatham, NJ: day pass $28, student $14 (Wednesdays only (student day)), monthly $89; bouldering, roped climbing
+- Gravity Vault Montclair, Montclair, NJ: day pass $28, student $14 (Wednesdays only (student day)), monthly $89; bouldering, roped climbing
+- Gravity Vault Upper Saddle River, Upper Saddle River, NJ: day pass $28, student $25 (Ages 20 and under), monthly $89; bouldering, roped climbing
+- Gravity Vault Hoboken, Hoboken, NJ: day pass $30, student $15 (Wednesdays only (student day)), monthly $95; bouldering, roped climbing
+
+## Optional
+
+- [Sitemap](https://chudy-rolling.github.io/nynj-climbing-gym-guide/sitemap.xml)
