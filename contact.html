@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Contact: help update the guide · NYNJ Climbing Gym Guide</title>
+<style>x-dc{display:none} body{margin:0;background:#F4F7EE} #dc-root>div{margin:0 auto}</style>
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<template id="dc-tpl">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3B5020}a:hover{color:#4743B8}
+button{cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #4743B8;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1280px; min-height: 1000px; box-sizing: border-box; background: #F4F7EE; color: #3B5020; font-family: 'Atkinson Hyperlegible', 'PingFang SC', sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 28px; padding: 18px 48px; border-bottom: 1px solid #DDE3CF">
+    <span style="font-family: Anybody, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px">NYNJ Climbing Gym Guide</span>
+    <nav style="display: flex; gap: 22px; margin-left: auto; font-size: 15px">
+      <a href="index.html" style="text-decoration: none; color: #586B3A">Map</a>
+      <a href="calendar.html" style="text-decoration: none; color: #586B3A">Calendar</a>
+    </nav>
+    <a href="#" aria-current="page" style="display: inline-flex; align-items: center; min-height: 30px; box-sizing: border-box; border: 1.5px solid #3B5020; border-radius: 8px; background: none; color: #3B5020; padding: 4px 14px; font-size: 14px; font-weight: 700; text-decoration: none">Contact</a>
+  </header>
+
+  <div style="flex: 1; display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 56px; padding: 48px 48px 56px">
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <h1 style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 70%; font-weight: 850; font-size: 58px; line-height: 0.95">Help keep this guide right</h1>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 38ch">Prices and community nights change all the time. This guide stays accurate because climbers tell us when something's off.</p>
+
+      <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 6px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 700">What happens after you send it</h2>
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+          <div style="display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start">
+            <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; border: 1.5px solid #3B5020; display: grid; place-items: center; font-family: Anybody, sans-serif; font-weight: 850; font-size: 15px">{{ s.n }}</span>
+            <span style="font-size: 15px; line-height: 1.5; padding-top: 4px">{{ s.text }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="margin-top: 8px; padding: 16px 18px; border-radius: 10px; background: #E7EDD9; font-size: 14px; line-height: 1.5">
+        <b>Independent, no ads.</b> Gyms can't pay to be listed or to change what's here. If you work at a gym, you're welcome to send updates too, with a link to your official page.
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #DDE3CF; border-radius: 12px; padding: 20px 28px; align-self: start">
+      <iframe id="tally-form" data-tally-src="https://tally.so/embed/GervML?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Help update the NYNJ Climbing Gym Guide"></iframe>
+    </div>
+  </div>
+</div>
+</template>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { type: 0, sent: false }; }
+  renderVals() {
+    const { type, sent } = this.state;
+    const T = [
+      ["A price changed", "e.g. Day pass at Movement Gowanus is now $36, not $34"],
+      ["A new or changed event", "e.g. Queer Climb Night moved to the 1st Friday, 7–9pm"],
+      ["A gym that's missing", "e.g. Name, neighborhood and website of the gym"],
+      ["Something else", "Tell us anything you'd like to share"]
+    ];
+    const chip = on => "min-height: 38px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; border: 1.5px solid #3B5020; " + (on ? "background: #3B5020; color: #F4F7EE" : "background: #FFFFFF; color: #3B5020");
+    return {
+      steps: [
+        { n: "1", text: "Tell us what changed and, if you can, where you saw it." },
+        { n: "2", text: "We check it against the gym's own website or posts." },
+        { n: "3", text: "We update the guide and the \"Data updated\" date at the top." }
+      ],
+      types: T.map((t, i) => ({ label: t[0], on: type === i ? "true" : "false", style: chip(type === i), pick: () => this.setState({ type: i, sent: false }) })),
+      placeholder: T[type][1],
+      sent,
+      submit: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+
+window.Component = Component;
+</script>
+<script>
+(function () {
+  // Pass ?gym=... from this page's address on to the form, so it opens with that gym picked.
+  var q = location.search.replace(/^\?/, "");
+  function go() {
+    var f = document.getElementById("tally-form");
+    if (!f) return setTimeout(go, 50);
+    if (q) f.setAttribute("data-tally-src", f.getAttribute("data-tally-src") + "&" + q);
+    var s = document.createElement("script"); s.src = "https://tally.so/widgets/embed.js";
+    s.onload = function () { if (window.Tally) Tally.loadEmbeds(); };
+    document.body.appendChild(s);
+  }
+  window.addEventListener("load", go);
+})();
+</script>
+</body>
+</html>

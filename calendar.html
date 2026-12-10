@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Calendar: deals and community nights · NYNJ Climbing Gym Guide</title>
+<style>x-dc{display:none} body{margin:0;background:#F4F7EE} #dc-root>div{margin:0 auto}</style>
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<template id="dc-tpl">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3B5020}a:hover{color:#4743B8}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1280px; min-height: 1420px; box-sizing: border-box; background: #F4F7EE; color: #3B5020; font-family: 'Atkinson Hyperlegible', 'PingFang SC', sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 28px; padding: 18px 48px; border-bottom: 1px solid #DDE3CF">
+    <span style="font-family: Anybody, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px">NYNJ Climbing Gym Guide</span>
+    <nav style="display: flex; gap: 22px; margin-left: auto; font-size: 15px">
+      <a href="index.html" style="text-decoration: none; color: #586B3A">Map</a>
+      <a href="#" aria-current="page" style="text-decoration: none; color: #3B5020; font-weight: 700">Calendar</a>
+    </nav>
+    <a href="contact.html" style="display: inline-flex; align-items: center; min-height: 30px; box-sizing: border-box; border: 1.5px solid #3B5020; border-radius: 8px; background: #3B5020; color: #F4F7EE; padding: 4px 14px; font-size: 14px; font-weight: 700; text-decoration: none">Contact</a>
+  </header>
+
+  <div style="padding: 36px 48px 0; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 70%; font-weight: 850; font-size: 56px; line-height: 0.95">Plan your climbing week</h1>
+    <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #4BA88A"></span>Data updated Dec 10, 2026 · Times and prices can change, so check the gym's page before you go</p>
+  </div>
+
+  <div style="padding: 22px 48px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="font-size: 13px; font-weight: 700">Who</span>
+      <sc-for list="{{ auds }}" as="o" hint-placeholder-count="6">
+        <button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}"><span aria-hidden="true" style="{{ o.dot }}"></span>{{ o.label }}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="font-size: 13px; font-weight: 700">Where</span>
+      <sc-for list="{{ regions }}" as="o" hint-placeholder-count="3">
+        <button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding: 0 48px 12px; display: flex; align-items: center; gap: 10px">
+    <button type="button" aria-label="Previous week" onClick="{{ prev }}" style="width: 38px; height: 38px; border: 1.5px solid #3B5020; border-radius: 8px; background: #FFFFFF; color: #3B5020; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <button type="button" aria-label="Next week" onClick="{{ next }}" style="width: 38px; height: 38px; border: 1.5px solid #3B5020; border-radius: 8px; background: #FFFFFF; color: #3B5020; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+    <button type="button" onClick="{{ goToday }}" style="{{ todayStyle }}">Today</button>
+    <h2 style="margin: 0 0 0 8px; font-family: Anybody, sans-serif; font-stretch: 78%; font-weight: 850; font-size: 26px">{{ rangeLabel }}</h2>
+    <span style="margin-left: auto; font-size: 14px; color: #586B3A">{{ countText }}</span>
+  </div>
+
+  <div style="margin: 0 48px 12px; background: #FFFFFF; border-radius: 10px; border: 1px solid #DDE3CF; padding: 18px 22px; min-height: 64px; box-sizing: border-box">
+    <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px; align-items: stretch">
+        <div style="display: flex; flex-direction: column; gap: 8px; padding-right: 28px; border-right: 1px solid #DDE3CF">
+          <span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; background: #F3F6EC; font-size: 12px; font-weight: 700; color: #586B3A"><span aria-hidden="true" style="{{ sel.dot }}"></span>{{ sel.audLabel }}</span>
+          <span style="font-family: Anybody, sans-serif; font-stretch: 80%; font-weight: 850; font-size: 24px; line-height: 1.1; color: #2B3A12">{{ sel.name }}</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.4">
+            <span style="font-weight: 700">{{ sel.dateLine }}</span>
+            <span>{{ sel.time }} <span style="color: #586B3A">· {{ sel.rule }}</span></span>
+          </span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; align-content: start">
+          <sc-for list="{{ sel.gyms }}" as="g" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 18px; border-radius: 8px; background: #F6F8EF">
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+                <b style="font-size: 15px">{{ g.gym }}</b>
+                <a href="{{ g.src }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; font-size: 13px; font-weight: 700; color: #586B3A; text-underline-offset: 3px">See more details<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; line-height: 1.35">
+                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #586B3A">Non-members</span><span style="font-weight: 600">{{ g.price }}</span></span>
+                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #586B3A">Members</span><span style="font-weight: 600">{{ g.member }}</span></span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ noSel }}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 6px 0 0; font-size: 15px; color: #586B3A">Click an event to see the gym, price and where the info comes from.</p>
+    </sc-if>
+  </div>
+
+  <div style="margin: 0 48px; background: #FFFFFF; border: 1px solid #DDE3CF; border-radius: 10px; overflow: hidden">
+    <div style="display: grid; grid-template-columns: 64px repeat(7, minmax(0, 1fr)); border-bottom: 1px solid #DDE3CF">
+      <span></span>
+      <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+        <div style="{{ d.headStyle }}"><span style="font-size: 13px; font-weight: 700; color: #586B3A">{{ d.dow }}</span><span style="{{ d.numStyle }}">{{ d.num }}</span></div>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: 64px repeat(7, minmax(0, 1fr)); border-bottom: 2px solid #DDE3CF; background: #F8FAF3">
+      <span style="padding: 10px 8px 0 0; text-align: right; font-size: 11px; font-weight: 700; color: #586B3A">All day</span>
+      <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 6px 4px; border-left: 1px solid #E6EBDA; min-height: 40px">
+          <sc-for list="{{ d.allDay }}" as="c" hint-placeholder-count="2">
+            <button type="button" onClick="{{ c.pick }}" style="{{ c.style }}"><b style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.name }}</b><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.sub }}</span></button>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: 64px repeat(7, minmax(0, 1fr))">
+      <div style="position: relative; height: {{ gridH }}px">
+        <sc-for list="{{ hours }}" as="h" hint-placeholder-count="12">
+          <span style="{{ h.style }}">{{ h.label }}</span>
+        </sc-for>
+      </div>
+      <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+        <div style="{{ d.colStyle }}">
+          <sc-for list="{{ lines }}" as="l" hint-placeholder-count="12">
+            <div aria-hidden="true" style="{{ l.style }}"></div>
+          </sc-for>
+          <sc-for list="{{ d.timed }}" as="e" hint-placeholder-count="2">
+            <button type="button" onClick="{{ e.pick }}" aria-label="{{ e.aria }}" style="{{ e.style }}"><b style="display: block; line-height: 1.2">{{ e.name }}</b><span style="display: block">{{ e.sub }}</span><span style="display: block">{{ e.time }}</span></button>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding: 20px 48px 40px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.45; color: #586B3A">
+    <p style="margin: 0; white-space: nowrap">Weekly deals repeat every week. Monthly nights only appear in the weeks they happen, like the 3rd Thursday. Most community nights are free for that gym's members.</p>
+  </div>
+</div>
+</template>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { aud: "all", region: "all", off: 0, sel: null }; }
+  renderVals() {
+    const MV = "https://movementgyms.com/", GV = "https://gravityvault.com/locations/", GOAT = "https://goatclimbinggym.com/climbing/meetup/", NJRG = "https://njrockgym.com/", RCC = "https://randolphclimbingcenter.com/";
+    // [gym, region, name, dow (0 = Sun), weeks (null = every week, -1 = last, -2 = 2nd to last), start, end (24h; null = all day), price, audience, source, time note]
+    const E = [
+      ["NJ Rock Gym", "NJ", "Student special", 1, null, null, null, "$12 ($17 with rental)", "student", NJRG],
+      ["Randolph", "NJ", "Beginner night: free rentals", 1, null, 16, 22, "Free rentals with a day pass", "everyone", RCC, "From 4pm"],
+      ["GV Hoboken", "NJ", "BOGO adult day pass", 1, null, null, null, "Buy one, get one", "everyone", GV + "hoboken-nj/events"],
+      ["GV Montclair", "NJ", "BOGO adult day pass", 1, null, null, null, "Buy one, get one", "everyone", GV + "montclair-nj/events"],
+      ["GV Upper Saddle River", "NJ", "BOGO adult day pass", 1, null, null, null, "Buy one, get one", "everyone", GV + "upper-saddle-river-nj/events"],
+      ["Movement LIC", "NY", "50+ Climb Night", 1, [2], 18.5, 21, "$15", "other", MV + "lic/events"],
+      ["Goat", "NJ", "Transcend Meetup", 1, [2], null, null, "$18 ($21 with gear)", "lgbtq", GOAT, "Time not listed"],
+      ["Movement LIC", "NY", "Queer Climb Night", 1, [-1], 18.5, 21, "$15", "lgbtq", MV + "lic/events"],
+      ["Goat", "NJ", "CLIMB/R social night", 2, null, 18.5, 21, "$18 ($21 with gear)", "everyone", GOAT],
+      ["NJ Rock Gym", "NJ", "Ladies special", 2, null, null, null, "$12 ($17 with rental)", "women", NJRG],
+      ["Randolph", "NJ", "BOGO day pass", 2, null, null, null, "Buy one, get one", "everyone", RCC],
+      ["Movement Harlem", "NY", "CRUX LGBTQIA+ Meetup", 2, [2, 4], 19, 21, "$15, rentals included", "lgbtq", MV + "harlem/events/"],
+      ["GV Hoboken", "NJ", "Student day pass", 3, null, null, null, "$15", "student", GV + "hoboken-nj/events"],
+      ["GV Montclair", "NJ", "Student day pass", 3, null, null, null, "$14 (18 and under or student ID)", "student", GV + "montclair-nj/events"],
+      ["GV Chatham", "NJ", "Student day pass", 3, null, null, null, "$14", "student", GV + "chatham-nj/events"],
+      ["GV Upper Saddle River", "NJ", "Student day pass", 3, null, null, null, "$14", "student", GV + "upper-saddle-river-nj/events"],
+      ["NJ Rock Gym", "NJ", "BOGO day pass", 3, null, null, null, "Buy one, get one", "everyone", NJRG],
+      ["Randolph", "NJ", "Ladies night", 3, null, 16, 22, "$14 + $6 rental", "women", RCC, "From 4pm"],
+      ["Movement LIC", "NY", "ParaCliffHangers adaptive", 3, null, 19, 21, "$10", "other", MV + "lic/events"],
+      ["Goat", "NJ", "Stonewall Senders", 3, [1], 18.5, 21, "$18 ($21 with gear)", "lgbtq", GOAT],
+      ["Movement Gowanus", "NY", "Crux Queer Femme", 3, [3], 18.5, 20.5, "$15", "lgbtq", MV + "gowanus/events/"],
+      ["CRG Chelsea", "NY", "BIPOC Climb Night", 3, [1], 18, 20, "$17 with gear", "bipoc", "https://centralrockgym.com/chelsea/events/bipoc-climb-night/"],
+      ["Goat", "NJ", "BIPOC Meetup", 3, [-2], 19, 21, "$18 ($21 with gear)", "bipoc", GOAT],
+      ["Randolph", "NJ", "College student night", 4, null, 16, 22, "$14 + $6 rental", "student", RCC, "From 4pm"],
+      ["Movement Harlem", "NY", "Trans, Non-binary, Intersex Climbing", 4, [1], 19, 21, "Price not listed", "lgbtq", MV + "harlem/events/"],
+      ["Movement Harlem", "NY", "BIPOC Meetup", 4, [3], 19, 21, "$15, rentals included", "bipoc", MV + "harlem/events/"],
+      ["Goat", "NJ", "Ladies Night", 4, [3], 19, 21, "$18 ($21 with gear)", "women", GOAT],
+      ["Movement Harlem", "NY", "Ladies Night", 4, [-1], 19, 21, "$15 (women and nonbinary, up to V2)", "women", MV + "harlem/events/"],
+      ["GV Hoboken", "NJ", "Happy hour day pass", 5, null, 17, 22, "$15", "everyone", GV + "hoboken-nj/events"],
+      ["GV Montclair", "NJ", "Happy hour day pass", 5, null, 17, 22, "$14", "everyone", GV + "montclair-nj/events"],
+      ["GV Upper Saddle River", "NJ", "Happy hour day pass", 5, null, 17, 22, "$14", "everyone", GV + "upper-saddle-river-nj/events"],
+      ["Movement Harlem", "NY", "Community Night", 5, [1], 19, 21, "BOGO day pass", "everyone", MV + "harlem/events/"],
+      ["Movement LIC", "NY", "BIPOC Climb Night", 5, [1], 19, 21, "$15", "bipoc", MV + "lic/events"],
+      ["Movement Gowanus", "NY", "BIPOC Meetup", 5, [2], 19, 21, "$15", "bipoc", MV + "gowanus/events/"],
+      ["Movement LIC", "NY", "Asian Climbing Tribe", 5, [2], 19, 21, "$15", "bipoc", MV + "lic/events"],
+      ["CRG Manhattan", "NY", "Queer Climb Night", 5, [2, 4], 18.5, 20.5, "$15 with gear", "lgbtq", "https://centralrockgym.com/manhattan/events/queer-climb-night/"],
+      ["Movement LIC", "NY", "CRUX Newbie Night", 5, [3], 18.5, 21, "$15", "lgbtq", MV + "lic/events"],
+      ["Goat", "NJ", "Brown Girls Climb", 6, [2], 10, 12, "Price not listed", "bipoc", GOAT],
+      ["Movement Gowanus", "NY", "The Phoenix (sober climbing)", 6, [2], 17, 19, "Free", "other", MV + "gowanus/events/"],
+      ["Goat", "NJ", "Adaptive Climbing Group", 0, [1], 15.5, 17.5, "Price not listed", "other", GOAT]
+    ];
+    // Member price: day-pass deals are covered by a membership; community nights are free for members.
+    const NOT_LISTED = ["Beginner night: free rentals", "Trans, Non-binary, Intersex Climbing", "Brown Girls Climb", "Adaptive Climbing Group"];
+    const memberPrice = x => {
+      if (NOT_LISTED.includes(x[2])) return "Not listed";
+      if (/day pass|special|Ladies night|College student night|Community Night/.test(x[2])) return "Included with membership";
+      return "Free";
+    };
+    const AUD = {
+      student: ["Students", "#F4DA5B", "#FBEFB3"], women: ["Women", "#F2A3C0", "#F9D3E1"], lgbtq: ["LGBTQ+", "#A9A3F5", "#DAD7FB"],
+      bipoc: ["BIPOC", "#9FE3CF", "#D2F2E8"], everyone: ["Open to all", "#8EC5E8", "#D3E8F5"], other: ["Community", "#C8D3AA", "#E5EBD4"]
+    };
+    const { aud, region, off, sel } = this.state;
+    const START = 10, END = 22, HOUR = 52;
+    const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay() + 6) % 7) + off * 7);
+    const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const FULL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const ORD = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th", "-1": "Last", "-2": "2nd-to-last" };
+    const nthDow = (y, m, dow, n) => {
+      if (n > 0) { const f = new Date(y, m, 1); return new Date(y, m, 1 + ((dow - f.getDay() + 7) % 7) + (n - 1) * 7); }
+      const l = new Date(y, m + 1, 0); return new Date(y, m, l.getDate() - ((l.getDay() - dow + 7) % 7) + (n + 1) * 7);
+    };
+    const happens = (e, d) => e[3] === d.getDay() && (!e[4] || e[4].some(n => +nthDow(d.getFullYear(), d.getMonth(), e[3], n) === +d));
+    const hm = h => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60), ap = hh >= 12 ? "pm" : "am", h12 = ((hh + 11) % 12) + 1; return h12 + (mm ? ":" + String(mm).padStart(2, "0") : "") + ap; };
+    const timeOf = e => e[10] || (e[5] == null ? "All day" : hm(e[5]) + "–" + hm(e[6]));
+    const ok = e => (aud === "all" || e[8] === aud) && (region === "all" || e[1] === region);
+    let count = 0, selected = null;
+    const days = [0, 1, 2, 3, 4, 5, 6].map(i => {
+      const d = new Date(monday); d.setDate(monday.getDate() + i);
+      const isT = +d === +today;
+      // group the same deal across gyms (e.g. 3 Gravity Vaults)
+      const groups = [];
+      E.filter(e => ok(e) && happens(e, d)).forEach(e => {
+        const k = [e[2], e[5], e[6], e[8]].join("|");
+        let g = groups.find(x => x.k === k);
+        if (!g) { g = { k, e, items: [] }; groups.push(g); }
+        g.items.push(e);
+      });
+      count += groups.length;
+      const mk = (g, idx) => {
+        const e = g.e, id = d.getMonth() + "-" + d.getDate() + "-" + idx;
+        const sub = g.items.length > 1 ? g.items.length + " " + (e[0].startsWith("GV") ? "Gravity Vaults" : "gyms") : e[0];
+        const info = {
+          name: e[2], audLabel: AUD[e[8]][0], dot: "width: 9px; height: 9px; border-radius: 50%; background: " + AUD[e[8]][1],
+          dateLine: FULL[d.getDay()] + ", " + MON[d.getMonth()] + " " + d.getDate(), time: timeOf(e),
+          rule: e[4] ? e[4].map(n => ORD[n]).join(" & ") + " " + FULL[e[3]] + " of each month" : "Every " + FULL[e[3]],
+          gyms: g.items.map(x => ({ gym: x[0], price: x[7], member: memberPrice(x), src: x[9] }))
+        };
+        if (sel === id) selected = info;
+        return { id, e, sub, on: sel === id, pick: () => this.setState({ sel: sel === id ? null : id }) };
+      };
+      const all = groups.map(mk);
+      const allDay = all.filter(x => x.e[5] == null).map(x => ({
+        name: x.e[2], sub: x.sub, pick: x.pick,
+        style: "display: block; width: 100%; text-align: left; border: " + (x.on ? "2px solid #2B3A12" : "0") + "; border-radius: 6px; padding: 4px 6px; font: 11px/1.3 'Atkinson Hyperlegible', sans-serif; color: #2B3A12; background: " + AUD[x.e[8]][2]
+      }));
+      // side-by-side lanes for events that overlap in time
+      const timed = all.filter(x => x.e[5] != null).sort((a, b) => a.e[5] - b.e[5] || b.e[6] - a.e[6]);
+      const lanes = [], placed = [];
+      timed.forEach(x => {
+        let li = lanes.findIndex(end => end <= x.e[5]);
+        if (li < 0) { li = lanes.length; lanes.push(0); }
+        lanes[li] = x.e[6]; placed.push({ x, li });
+      });
+      const n = Math.max(1, lanes.length);
+      const blocks = placed.map(({ x, li }) => {
+        const top = (Math.max(x.e[5], START) - START) * HOUR, h = (Math.min(x.e[6], END) - Math.max(x.e[5], START)) * HOUR;
+        return {
+          name: x.e[2], sub: x.sub, time: timeOf(x.e), pick: x.pick, aria: x.e[2] + ", " + x.sub + ", " + timeOf(x.e),
+          style: "position: absolute; top: " + (top + 1) + "px; height: " + (h - 2) + "px; left: calc(" + (li / n * 100) + "% + 2px); width: calc(" + (100 / n) + "% - 4px); box-sizing: border-box; overflow: hidden; text-align: left; border: " + (x.on ? "2px solid #2B3A12" : "1px solid rgba(43,58,18,0.18)") + "; border-radius: 6px; padding: 4px 5px; font: 11px/1.3 'Atkinson Hyperlegible', sans-serif; color: #2B3A12; background: " + AUD[x.e[8]][2] + "; z-index: " + (x.on ? 3 : 1)
+        };
+      });
+      return {
+        dow: DAYS[d.getDay()], num: d.getDate(), allDay, timed: blocks,
+        headStyle: "display: flex; align-items: center; gap: 4px; padding: 10px 8px; border-left: 1px solid #E6EBDA; background: " + (isT ? "#E4EDD3" : "transparent"),
+        numStyle: "font-family: Anybody, sans-serif; font-stretch: 80%; font-weight: 850; font-size: 20px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; box-sizing: border-box; padding: 0 6px; border-radius: 999px; " + (isT ? "background: #3B5020; color: #F4F7EE" : "color: #2B3A12"),
+        colStyle: "position: relative; height: " + ((END - START) * HOUR) + "px; border-left: 1px solid #E6EBDA; background: " + (isT ? "#F6F9EE" : "transparent")
+      };
+    });
+    const hours = [], lines = [];
+    for (let h = START; h < END; h++) {
+      hours.push({ label: hm(h), style: "position: absolute; right: 8px; top: " + ((h - START) * HOUR - 7) + "px; font-size: 11px; font-weight: 700; color: #586B3A; display: " + (h === START ? "none" : "block") });
+      lines.push({ style: "position: absolute; left: 0; right: 0; top: " + ((h - START) * HOUR) + "px; border-top: 1px solid " + (h === START ? "transparent" : "#EEF1E6") });
+    }
+    const sun = new Date(monday); sun.setDate(monday.getDate() + 6);
+    const rangeLabel = MON[monday.getMonth()] + " " + monday.getDate() + " – " + (sun.getMonth() !== monday.getMonth() ? MON[sun.getMonth()] + " " : "") + sun.getDate() + ", " + sun.getFullYear();
+    const pill = on => "display: inline-flex; align-items: center; gap: 6px; min-height: 34px; border: 1.5px solid #3B5020; border-radius: 999px; padding: 4px 12px; font: 700 13px 'Atkinson Hyperlegible', sans-serif; background: " + (on ? "#3B5020" : "#FFFFFF") + "; color: " + (on ? "#F4F7EE" : "#3B5020");
+    return {
+      days, hours, lines, gridH: (END - START) * HOUR, rangeLabel, countText: count + (count === 1 ? " event" : " events") + " this week",
+      hasSel: !!selected, noSel: !selected, sel: selected || {},
+      prev: () => this.setState({ off: off - 1, sel: null }), next: () => this.setState({ off: off + 1, sel: null }), goToday: () => this.setState({ off: 0, sel: null }),
+      todayStyle: "min-height: 38px; border: 1.5px solid #3B5020; border-radius: 8px; padding: 6px 16px; font: 700 14px 'Atkinson Hyperlegible', sans-serif; background: " + (off === 0 ? "#3B5020" : "#FFFFFF") + "; color: " + (off === 0 ? "#F4F7EE" : "#3B5020"),
+      auds: [["all", "All"], ["student", "Students"], ["women", "Women"], ["lgbtq", "LGBTQ+"], ["bipoc", "BIPOC"], ["everyone", "Open to all"]].map(([v, l]) => ({
+        label: l, on: aud === v ? "true" : "false", style: pill(aud === v), pick: () => this.setState({ aud: v, sel: null }),
+        dot: v === "all" ? "display: none" : "width: 9px; height: 9px; border-radius: 50%; background: " + AUD[v][1] })),
+      regions: [["all", "Anywhere"], ["NY", "NYC"], ["NJ", "New Jersey"]].map(([v, l]) => ({ label: l, on: region === v ? "true" : "false", style: pill(region === v), pick: () => this.setState({ region: v, sel: null }) }))
+    };
+  }
+}
+
+window.Component = Component;
+</script>
+
+</body>
+</html>
