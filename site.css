@@ -41,3 +41,19 @@ html{-webkit-text-size-adjust:100%}
   .cgrid{grid-template-columns:1fr !important;gap:28px !important;padding:24px 16px 40px !important}
 }
 @media (max-width: 600px){.mapbox>button[aria-label]{scale:.75}}
+/* Static price table under the map: readable without JavaScript (search engines, AI assistants, screen readers). */
+.gymtab{max-width:1184px;margin:8px auto 24px;padding:0 0;box-sizing:border-box;color:#3B5020;font-family:'Atkinson Hyperlegible','PingFang SC',sans-serif}
+.gymtab h2{margin:0 0 8px;font-family:Anybody,sans-serif;font-stretch:75%;font-weight:850;font-size:32px;line-height:1.1}
+.gymtab>p{margin:0 0 16px;max-width:760px;font-size:15px;line-height:1.55;color:#586B3A}
+.gymtab-scroll{overflow-x:auto;background:#FFFFFF;border:1px solid #DDE3CF;border-radius:10px}
+.gymtab table{width:100%;min-width:980px;border-collapse:collapse;font-size:14px;line-height:1.35}
+.gymtab th,.gymtab td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #E3E8D6}
+.gymtab thead th{position:sticky;top:0;background:#EEF2E4;font-size:13px;white-space:nowrap}
+.gymtab tbody tr:last-child>*{border-bottom:0}
+.gymtab tbody th{font-weight:700;white-space:nowrap}
+.gymtab td:nth-child(2),.gymtab td:nth-child(3){white-space:nowrap}
+.gymtab td:nth-child(n+4){white-space:nowrap;font-variant-numeric:tabular-nums}
+.gymtab td:nth-child(4){font-weight:700}
+.gymtab td small{display:block;min-width:150px;max-width:190px;white-space:normal;font-size:12px;color:#586B3A;margin-top:2px}
+@media (max-width: 900px){.gymtab{margin:8px 16px 24px}.gymtab h2{font-size:26px}
+  .gymtab tbody th,.gymtab thead th:first-child{position:sticky;left:0;z-index:1;background:#FFFFFF;box-shadow:1px 0 0 #E3E8D6}.gymtab tbody th{white-space:normal;min-width:110px;max-width:130px}.gymtab thead th:first-child{background:#EEF2E4;z-index:2}}

@@ -8,18 +8,27 @@ TALLY = '''<div style="background: #FFFFFF; border: 1px solid #DDE3CF; border-ra
     </div>'''
 HERE = os.path.dirname(os.path.abspath(__file__))
 V = hashlib.md5(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ["dc-lite.js", "i18n.js", "site.css", "analytics.js", "likes.js"])).hexdigest()[:8]
+sys.path.insert(0, HERE)
+from seo import Site, ZH_TITLES
+SITE = Site(SRC, HERE)
+LANGS = ["en", "zh"]
 for src, dst in PAGES.items():
-    s = open(os.path.join(SRC, src), encoding="utf-8").read()
-    title = re.search(r"<title>(.*?)</title>", s, re.S).group(1)
-    xdc = "<template id=\"dc-tpl\">" + re.search(r"<x-dc>(.*?)</x-dc>", s, re.S).group(1) + "</template>"
-    js = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', s, re.S).group(1)
-    for a, b in PAGES.items():
-        xdc = xdc.replace('href="%s"' % a, 'href="%s"' % b)
-    extra = ""
-    if src == "Contact.dc.html":
-        xdc, n = re.subn(r"<form .*?</form>", TALLY, xdc, flags=re.S)
-        assert n == 1
-        extra = '''<script>
+    for lang in LANGS:
+        P = "../" if lang == "zh" else ""
+        s = open(os.path.join(SRC, src), encoding="utf-8").read()
+        title = re.search(r"<title>(.*?)</title>", s, re.S).group(1)
+        xdc = "<template id=\"dc-tpl\">" + re.search(r"<x-dc>(.*?)</x-dc>", s, re.S).group(1) + "</template>"
+        js = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', s, re.S).group(1)
+        for a, b in PAGES.items():
+            xdc = xdc.replace('href="%s"' % a, 'href="%s"' % b)
+        toggle = "../" + dst if lang == "zh" else "zh/" + dst
+        xdc = xdc.replace('href="#" data-lang-toggle', 'href="%s" hreflang="%s" data-lang-toggle' % (toggle, "en" if lang == "zh" else "zh-Hans"))
+        title_txt = ZH_TITLES[dst] if lang == "zh" else TITLES[dst]
+        extra = SITE.gym_table(lang) if dst == "index.html" else ""
+        if src == "Contact.dc.html":
+            xdc, n = re.subn(r"<form .*?</form>", TALLY, xdc, flags=re.S)
+            assert n == 1
+            extra += '''<script>
 (function () {
   // Pass ?gym=... from this page's address on to the form, so it opens with that gym picked.
   var q = location.search.replace(/^\\?/, "");
@@ -34,18 +43,19 @@ for src, dst in PAGES.items():
   window.addEventListener("load", go);
 })();
 </script>'''
-    page = f'''<!doctype html>
-<html lang="en">
+        page = f'''<!doctype html>
+<html lang="{"zh-Hans" if lang == "zh" else "en"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="site.css?v={V}">
-<title>{TITLES[dst]}</title>
+<link rel="stylesheet" href="{P}site.css?v={V}">
+<title>{title_txt}</title>
+{SITE.head(lang, dst, title_txt)}
 <style>x-dc{{display:none}} body{{margin:0;background:#F4F7EE}} #dc-root>div{{margin:0 auto}}</style>
-<script src="i18n.js?v={V}"></script>
-<script src="analytics.js?v={V}"></script>
-<script src="likes.js?v={V}"></script>
-<script src="dc-lite.js?v={V}"></script>
+<script src="{P}i18n.js?v={V}"></script>
+<script src="{P}analytics.js?v={V}"></script>
+<script src="{P}likes.js?v={V}"></script>
+<script src="{P}dc-lite.js?v={V}"></script>
 </head>
 <body>
 {xdc}
@@ -57,8 +67,12 @@ window.Component = Component;
 </body>
 </html>
 '''
-    open(os.path.join(OUT, dst), "w", encoding="utf-8").write(page)
+        d = os.path.join(OUT, "zh") if lang == "zh" else OUT
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, dst), "w", encoding="utf-8").write(page)
 for fn in ["dc-lite.js", "i18n.js", "site.css", "analytics.js", "likes.js"]:
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), fn), OUT)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
-print("built", os.listdir(OUT))
+open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(SITE.sitemap(list(PAGES.values())))
+open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(SITE.robots())
+print("built", sorted(os.listdir(OUT)), sorted(os.listdir(os.path.join(OUT, "zh"))))

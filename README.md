@@ -8,8 +8,17 @@ Live site: https://chudy-rolling.github.io/nynj-climbing-gym-guide/
 ## How the site is built
 1. `source/design/*.dc.html` are the confirmed designs, copied from the Claude Design canvas.
 2. `python3 source/prepare.py source/design source/src` adds the site hooks (phone layout classes, language switch, likes).
-3. `python3 source/build.py source/src .` writes `index.html`, `calendar.html` and `contact.html`.
+3. `python3 source/build.py source/src .` writes `index.html`, `calendar.html` and `contact.html` (and the `zh/` copies).
 
-`source/dc-lite.js` renders the pages, `source/i18n.js` holds the Chinese translations (open any page with `?lang=zh`),
-`source/site.css` holds the phone layout, `source/analytics.js` counts visits with GoatCounter and
-`source/likes.js` handles the like button.
+`source/dc-lite.js` renders the pages, `source/i18n.js` holds the Chinese translations, `source/site.css` holds the
+phone layout, `source/analytics.js` counts visits with GoatCounter and `source/likes.js` handles the like button.
+
+## Chinese pages, search engines and AI assistants
+The build writes every page twice: English at the root and Chinese under `zh/` (old `?lang=zh` links redirect there).
+`source/seo.py` adds what crawlers need, because most AI crawlers don't run JavaScript:
+- a plain-HTML table of every gym's prices under the map (English and Chinese), built from the gym data in `WallColor.dc.html`
+- meta description, canonical and `hreflang` links, and schema.org structured data on each page
+- `sitemap.xml` and `robots.txt` (welcomes AI crawlers; note GitHub Pages only reads robots.txt at a domain root,
+  so it takes effect once the site has its own domain)
+
+Rebuild after any data change so the table, structured data and sitemap dates stay in step with the map.
