@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact: help update the guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3B5020}a:hover{color:#4743B8}
+button{cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #4743B8;outline-offset:2px}
+</style>
+</helmet>
+<div class="pg" style="width: 1280px; min-height: auto; box-sizing: border-box; background: #F4F7EE; color: #3B5020; font-family: 'Atkinson Hyperlegible', 'PingFang SC', sans-serif; display: flex; flex-direction: column">
+  <header class="hd" style="display: flex; align-items: center; gap: 28px; padding: 18px 48px; border-bottom: 1px solid #DDE3CF">
+    <span style="font-family: Anybody, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px">NYNJ Climbing Gym Guide</span>
+    <nav class="nav" style="display: flex; gap: 22px; margin-left: auto; font-size: 15px">
+      <a href="WallColor.dc.html" style="text-decoration: none; color: #586B3A">Map</a>
+      <a href="Calendar.dc.html" style="text-decoration: none; color: #586B3A">Calendar</a>
+    </nav>
+    <a href="#" aria-current="page" style="display: inline-flex; align-items: center; min-height: 30px; box-sizing: border-box; border: 1.5px solid #3B5020; border-radius: 8px; background: none; color: #3B5020; padding: 4px 14px; font-size: 14px; font-weight: 700; text-decoration: none">Contact</a>
+    <a class="lang" href="#" data-lang-toggle style="font-size: 14px; font-weight: 700; color: #3B5020; text-decoration: none; border: 1.5px solid #3B5020; border-radius: 999px; padding: 4px 12px">中文</a>
+  </header>
+
+  <div class="cgrid" style="flex: 1; display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 56px; padding: 48px 48px 56px">
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <h1 class="h1" style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 70%; font-weight: 850; font-size: 58px; line-height: 0.95">Help keep this guide right</h1>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 38ch">Prices and community nights change all the time. This guide stays accurate because climbers tell us when something's off.</p>
+
+      <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 6px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 700">What happens after you send it</h2>
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+          <div style="display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start">
+            <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; border: 1.5px solid #3B5020; display: grid; place-items: center; font-family: Anybody, sans-serif; font-weight: 850; font-size: 15px">{{ s.n }}</span>
+            <span style="font-size: 15px; line-height: 1.5; padding-top: 4px">{{ s.text }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="margin-top: 8px; padding: 16px 18px; border-radius: 10px; background: #E7EDD9; font-size: 14px; line-height: 1.5">
+        <b>Independent, no ads.</b> Gyms can't pay to be listed or to change what's here. If you work at a gym, you're welcome to send updates too, with a link to your official page.
+      </div>
+    </div>
+
+    <form onSubmit="{{ submit }}" style="background: #FFFFFF; border: 1px solid #DDE3CF; border-radius: 12px; padding: 32px 36px; display: flex; flex-direction: column; gap: 26px; align-self: start">
+      <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+        <legend style="padding: 0; margin-bottom: 10px; font-size: 16px; font-weight: 700">What would you like to share?</legend>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ types }}" as="t" hint-placeholder-count="4">
+            <button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+          </sc-for>
+        </div>
+      </fieldset>
+
+      <label style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 16px; font-weight: 700">Which gym is it about?</span>
+        <span style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; box-sizing: border-box; padding: 0 14px; border: 1.5px solid #C9D3B5; border-radius: 8px; font-size: 15px; color: #7C8A63">Pick a gym<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B5020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+      </label>
+
+      <label style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 16px; font-weight: 700">What should we add or change?</span>
+        <textarea rows="4" placeholder="{{ placeholder }}" style="box-sizing: border-box; padding: 12px 14px; border: 1.5px solid #C9D3B5; border-radius: 8px; font-size: 15px; line-height: 1.5; resize: vertical; background: #FFFFFF"></textarea>
+      </label>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+        <label style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 16px; font-weight: 700">Where did you see it? <span style="font-weight: 400; color: #7C8A63">Optional</span></span>
+          <input type="url" placeholder="Link to the gym's page or post" style="min-height: 44px; box-sizing: border-box; padding: 0 14px; border: 1.5px solid #C9D3B5; border-radius: 8px; font-size: 15px">
+        </label>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 16px; font-weight: 700">Or a photo&nbsp;<span style="font-weight: 400; color: rgb(124, 138, 99)">Optional</span></span>
+          <button type="button" style="min-height: 44px; box-sizing: border-box; padding: 0 14px; border: 1.5px dashed #A9B78C; border-radius: 8px; background: #F7F9F2; color: #3B5020; font: inherit; font-size: 15px; text-align: left; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M4 20h16"></path></svg>Upload a photo or PDF</button>
+        </div>
+      </div>
+      <p style="margin: -14px 0 0; font-size: 13px; line-height: 1.45; color: #586B3A">We only publish what we can check, so a link or photo gets your update in much faster.</p>
+
+      <label style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 16px; font-weight: 700">Your email <span style="font-weight: 400; color: #7C8A63">Optional</span></span>
+        <input type="email" placeholder="you@example.com" style="min-height: 44px; box-sizing: border-box; padding: 0 14px; border: 1.5px solid #C9D3B5; border-radius: 8px; font-size: 15px">
+        <span style="font-size: 13px; color: #586B3A">Only if you'd like to hear back when it's updated. We won't share it.</span>
+      </label>
+
+      <div style="display: flex; align-items: center; gap: 16px; padding-top: 4px">
+        <button type="submit" style="min-height: 46px; padding: 0 28px; border: 0; border-radius: 8px; background: #3B5020; color: #F4F7EE; font: inherit; font-size: 16px; font-weight: 700">Send update</button>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <span role="status" style="font-size: 15px; font-weight: 700; color: #2F7A5F">Thanks! We'll check it and update the guide.</span>
+        </sc-if>
+      </div>
+    </form>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { type: 0, sent: false }; }
+  renderVals() {
+    const { type, sent } = this.state;
+    const T = [
+      ["A price changed", "e.g. Day pass at Movement Gowanus is now $36, not $34"],
+      ["A new or changed event", "e.g. Queer Climb Night moved to the 1st Friday, 7–9pm"],
+      ["A gym that's missing", "e.g. Name, neighborhood and website of the gym"],
+      ["Something else", "Tell us anything you'd like to share"]
+    ];
+    const chip = on => "min-height: 38px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; border: 1.5px solid #3B5020; " + (on ? "background: #3B5020; color: #F4F7EE" : "background: #FFFFFF; color: #3B5020");
+    return {
+      steps: [
+        { n: "1", text: "Tell us what changed and, if you can, where you saw it." },
+        { n: "2", text: "We check it against the gym's own website or posts." },
+        { n: "3", text: "We update the guide and the \"Data updated\" date at the top." }
+      ],
+      types: T.map((t, i) => ({ label: t[0], on: type === i ? "true" : "false", style: chip(type === i), pick: () => this.setState({ type: i, sent: false }) })),
+      placeholder: T[type][1],
+      sent,
+      submit: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

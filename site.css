@@ -1,0 +1,29 @@
+html{-webkit-text-size-adjust:100%}
+@media (max-width: 900px){
+  .pg{width:100% !important}
+  .hd{padding:12px 16px !important;gap:10px 16px !important;flex-wrap:wrap}
+  .hd>span:first-child{flex:1 1 100%;font-size:17px !important}
+  .nav{margin-left:0 !important;margin-right:auto}
+  .h1{font-size:36px !important}
+  /* map page */
+  .mapgrid{grid-template-columns:1fr !important;height:auto !important}
+  .side{padding:20px 16px 4px !important;gap:14px !important}
+  .tg{flex-wrap:wrap !important}
+  .mapbox{margin:12px 16px calc(var(--cardH, 260px) + 84px) !important;aspect-ratio:812/673;overflow:visible !important}
+  .mapbox>svg{border-radius:8px}
+  .card{position:absolute !important;left:0 !important;right:0 !important;top:calc(100% + 12px) !important;box-shadow:none !important;border:1px solid #DDE3CF}
+  .attrib{left:0 !important;right:0 !important;bottom:auto !important;top:calc(100% + var(--cardH, 260px) + 24px) !important}
+  /* calendar */
+  .pad{padding-left:16px !important;padding-right:16px !important;flex-wrap:wrap}
+  .pad>div{flex-wrap:wrap}
+  .pg{overflow-x:hidden}
+  .detail{margin:0 16px 12px !important;padding:14px !important}
+  .dgrid{grid-template-columns:1fr !important;gap:14px !important}
+  .dgrid>div:first-child{border-right:0 !important;padding-right:0 !important;border-bottom:1px solid #DDE3CF;padding-bottom:12px}
+  .calwrap{margin:0 16px !important;overflow-x:auto !important}
+  .calwrap>div{min-width:860px}
+  .foot{white-space:normal !important}
+  /* contact */
+  .cgrid{grid-template-columns:1fr !important;gap:28px !important;padding:24px 16px 40px !important}
+}
+@media (max-width: 600px){.mapbox>button[aria-label]{scale:.75}}

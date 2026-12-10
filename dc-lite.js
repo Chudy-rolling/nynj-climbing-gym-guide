@@ -112,9 +112,12 @@
     const render = () => {
       const fresh = document.createElement("div");
       build(tpl.content, comp.renderVals(), []).forEach(n => fresh.appendChild(n));
+      if (window.dcTranslate) window.dcTranslate(fresh);
       morphKids(root, fresh);
+      if (window.dcAfterRender) window.dcAfterRender(root);
     };
     comp._render = render;
+    window.dcRender = render;
     render();
     if (comp.componentDidMount) comp.componentDidMount();
   });

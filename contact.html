@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1280">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="site.css">
 <title>Contact · NYNJ Climbing Gym Guide</title>
 <style>x-dc{display:none} body{margin:0;background:#F4F7EE} #dc-root>div{margin:0 auto}</style>
+<script src="i18n.js"></script>
 <script src="dc-lite.js"></script>
 </head>
 <body>
@@ -19,19 +21,20 @@ input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid #4743B8;outline-offset:2px}
 </style>
 </helmet>
-<div style="width: 1280px; min-height: 1000px; box-sizing: border-box; background: #F4F7EE; color: #3B5020; font-family: 'Atkinson Hyperlegible', 'PingFang SC', sans-serif; display: flex; flex-direction: column">
-  <header style="display: flex; align-items: center; gap: 28px; padding: 18px 48px; border-bottom: 1px solid #DDE3CF">
+<div class="pg" style="width: 1280px; min-height: auto; box-sizing: border-box; background: #F4F7EE; color: #3B5020; font-family: 'Atkinson Hyperlegible', 'PingFang SC', sans-serif; display: flex; flex-direction: column">
+  <header class="hd" style="display: flex; align-items: center; gap: 28px; padding: 18px 48px; border-bottom: 1px solid #DDE3CF">
     <span style="font-family: Anybody, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px">NYNJ Climbing Gym Guide</span>
-    <nav style="display: flex; gap: 22px; margin-left: auto; font-size: 15px">
+    <nav class="nav" style="display: flex; gap: 22px; margin-left: auto; font-size: 15px">
       <a href="index.html" style="text-decoration: none; color: #586B3A">Map</a>
       <a href="calendar.html" style="text-decoration: none; color: #586B3A">Calendar</a>
     </nav>
     <a href="#" aria-current="page" style="display: inline-flex; align-items: center; min-height: 30px; box-sizing: border-box; border: 1.5px solid #3B5020; border-radius: 8px; background: none; color: #3B5020; padding: 4px 14px; font-size: 14px; font-weight: 700; text-decoration: none">Contact</a>
+    <a class="lang" href="#" data-lang-toggle style="font-size: 14px; font-weight: 700; color: #3B5020; text-decoration: none; border: 1.5px solid #3B5020; border-radius: 999px; padding: 4px 12px">中文</a>
   </header>
 
-  <div style="flex: 1; display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 56px; padding: 48px 48px 56px">
+  <div class="cgrid" style="flex: 1; display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 56px; padding: 48px 48px 56px">
     <div style="display: flex; flex-direction: column; gap: 22px">
-      <h1 style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 70%; font-weight: 850; font-size: 58px; line-height: 0.95">Help keep this guide right</h1>
+      <h1 class="h1" style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 70%; font-weight: 850; font-size: 58px; line-height: 0.95">Help keep this guide right</h1>
       <p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 38ch">Prices and community nights change all the time. This guide stays accurate because climbers tell us when something's off.</p>
 
       <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 6px">

@@ -4,3 +4,8 @@ Compare climbing gyms in NYC and North Jersey: day passes, memberships, student 
 Prices are as listed by each gym. No ads, no affiliate links.
 
 Live site: https://chudy-rolling.github.io/nynj-climbing-gym-guide/
+
+## How the site is built
+`source/src/*.dc.html` hold each page's markup and logic. Run `python3 source/build.py source/src .` to rebuild
+`index.html`, `calendar.html` and `contact.html`. `dc-lite.js` renders the pages, `i18n.js` holds the Chinese
+translations (open any page with `?lang=zh`), and `site.css` holds the phone layout.
