@@ -24,7 +24,7 @@ for src, dst in PAGES.items():
         toggle = "../" + dst if lang == "zh" else "zh/" + dst
         xdc = xdc.replace('href="#" data-lang-toggle', 'href="%s" hreflang="%s" data-lang-toggle' % (toggle, "en" if lang == "zh" else "zh-Hans"))
         title_txt = ZH_TITLES[dst] if lang == "zh" else TITLES[dst]
-        extra = SITE.gym_table(lang) if dst == "index.html" else ""
+        extra = SITE.gym_table(lang) if dst == "index.html" else (SITE.events_section(lang) if dst == "calendar.html" else "")
         if src == "Contact.dc.html":
             xdc, n = re.subn(r"<form .*?</form>", TALLY, xdc, flags=re.S)
             assert n == 1
@@ -77,4 +77,7 @@ open(os.path.join(OUT, ".nojekyll"), "w").close()
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(SITE.sitemap(list(PAGES.values())))
 open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(SITE.robots())
 open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(SITE.llms())
+from seo import INDEXNOW_KEY
+open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w", encoding="utf-8").write(INDEXNOW_KEY)
+open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8").write(SITE.llms_full())
 print("built", sorted(os.listdir(OUT)), sorted(os.listdir(os.path.join(OUT, "zh"))))

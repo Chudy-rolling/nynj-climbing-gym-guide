@@ -24,6 +24,7 @@ Built files at the root (`index.html`, `calendar.html`, `contact.html`, `zh/`, `
 3. Rebuild: `python3 source/prepare.py source/design source/src`, then `python3 source/build.py source/src .`
 4. Check the pages locally (desktop and phone width, English and `zh/`).
 5. Commit and push. If the push is rejected, fetch, rebase and rebuild again. Never force-push and never copy older built files over newer ones.
+6. GEO: once the deploy is live, `python3 source/indexnow.py` tells Bing what changed (if this environment can reach api.indexnow.org).
 
 ## One source for the data
 - Gym prices and details live in the `G` array in `source/design/WallColor.dc.html`. Calendar events live in the `E` array in

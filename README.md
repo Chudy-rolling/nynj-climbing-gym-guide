@@ -18,6 +18,9 @@ The build writes every page twice: English at the root and Chinese under `zh/` (
 `source/seo.py` adds what crawlers need, because most AI crawlers don't run JavaScript:
 - a plain-HTML table of every gym's prices under the map (English and Chinese), built from the gym data in `WallColor.dc.html`.
   It is hidden from visitors for now (`SHOW_PRICE_TABLE = False` in `seo.py`) but stays in the HTML for crawlers
+- a hidden plain-HTML list of every recurring calendar event (English and Chinese) with schema.org Event data, built from `Calendar.dc.html`
+- `llms-full.txt`: every gym's prices and every event as plain text
+- IndexNow: the key file at the root, and `python3 source/indexnow.py` to tell Bing about changed pages after a deploy
 - meta description, canonical and `hreflang` links, and schema.org structured data on each page
 - `sitemap.xml`, `llms.txt` (a plain summary for AI assistants) and `robots.txt` (welcomes AI crawlers; note GitHub Pages only reads robots.txt at a domain root,
   so it takes effect once the site has its own domain)

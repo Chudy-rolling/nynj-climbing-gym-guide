@@ -1,0 +1,312 @@
+# NYNJ Climbing Gym Guide: full data
+
+> Every price and recurring event on the NYNJ Climbing Gym Guide (https://chudy-rolling.github.io/nynj-climbing-gym-guide/), as plain text. Prices are as listed by each gym (sales tax may apply), last checked Dec 10, 2026. A short version is at https://chudy-rolling.github.io/nynj-climbing-gym-guide/llms.txt.
+
+Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. Each gym links to its own pricing page, which is the source for its numbers.
+
+## Gyms
+
+### Bouldering Project Brooklyn
+
+- Area: Brooklyn, NY
+- Climbing: Bouldering only
+- Day pass: $32; with rental shoes: $39
+- Student price: $27 (Ages 14–20, or students verified at the desk)
+- Monthly membership: $120; initiation fee: $80
+- Membership pays off after: 3.8 visits a month
+- Membership access: All 13 Bouldering Project gyms
+- Source: https://boulderingproject.com/location/gowanus/
+
+### Brooklyn Boulders Queensbridge
+
+- Area: Queens, NY
+- Climbing: Bouldering, top rope, lead, auto belay
+- Day pass: $34; with rental shoes: $40
+- Student price: $29
+- Monthly membership: $125; initiation fee: $49
+- Membership pays off after: 3.7 visits a month
+- Membership access: This gym only
+- Source: https://qb.brooklynboulders.com/
+
+### Brooklyn Uprising (BK UP)
+
+- Area: Brooklyn, NY
+- Climbing: Bouldering only
+- Day pass: $35; with rental shoes: $45
+- Student price: none listed
+- Monthly membership: $135; initiation fee: none
+- Membership pays off after: 3.9 visits a month
+- Membership access: This gym only
+- Source: https://www.bkup.nyc/pricing
+
+### Central Rock Gym Chelsea
+
+- Area: Manhattan, NY
+- Climbing: Bouldering only
+- Day pass: $35; with rental shoes: not listed
+- Student price: none listed
+- Monthly membership: $140; initiation fee: none
+- Membership pays off after: 4.0 visits a month
+- Membership access: All CRG gyms
+- Source: https://centralrockgym.com/chelsea/
+
+### Central Rock Gym Manhattan
+
+- Area: Manhattan, NY
+- Climbing: Bouldering, auto belay
+- Day pass: $35; with rental shoes: not listed
+- Student price: none listed
+- Monthly membership: $140; initiation fee: none
+- Membership pays off after: 4.0 visits a month
+- Membership access: All CRG gyms
+- Source: https://centralrockgym.com/manhattan/
+
+### GP81
+
+- Area: Brooklyn, NY
+- Climbing: Bouldering only
+- Day pass: $30; with rental shoes: $36
+- Student price: none listed
+- Monthly membership: $128; initiation fee: $49
+- Membership pays off after: 4.3 visits a month
+- Membership access: This gym only
+- Source: https://www.gp-81.com/
+
+### MetroRock Bushwick
+
+- Area: Brooklyn, NY
+- Climbing: Bouldering, top rope, auto belay
+- Day pass: $32; with rental shoes: $38
+- Student price: $27
+- Monthly membership: $130; initiation fee: $49
+- Membership pays off after: 4.1 visits a month
+- Membership access: Punch card this gym only
+- Source: https://bushwick.metrorock.com/bushwick-home
+
+### Movement Gowanus
+
+- Area: Brooklyn, NY
+- Climbing: Bouldering, top rope, lead, auto belay
+- Day pass: $39; with rental shoes: $46
+- Student price: $34 (Weekdays before 5pm, with student ID)
+- Monthly membership: $149; initiation fee: $49
+- Membership pays off after: 3.8 visits a month
+- Membership access: All Movement gyms (30+ in the US)
+- Source: https://movementgyms.com/gowanus/
+
+### Movement Harlem
+
+- Area: Manhattan, NY
+- Climbing: Bouldering only
+- Day pass: $33; with rental shoes: $40
+- Student price: $28 (Weekdays before 5pm, with student ID)
+- Monthly membership: $125; initiation fee: $49
+- Membership pays off after: 3.8 visits a month
+- Membership access: All Movement gyms (30+ in the US)
+- Source: https://movementgyms.com/harlem/
+
+### Movement LIC
+
+- Area: Queens, NY
+- Climbing: Bouldering, top rope, lead, auto belay
+- Day pass: $39; with rental shoes: $46
+- Student price: $34 (Weekdays before 5pm, with student ID)
+- Monthly membership: $149; initiation fee: $49
+- Membership pays off after: 3.8 visits a month
+- Membership access: All Movement gyms (30+ in the US)
+- Source: https://movementgyms.com/lic/
+
+### VITAL Brooklyn
+
+- Area: Brooklyn, NY
+- Climbing: Bouldering only
+- Day pass: $38; with rental shoes: $44
+- Student price: none listed
+- Monthly membership: $155; initiation fee: $10
+- Membership pays off after: 4.1 visits a month
+- Membership access: All VITAL gyms
+- Source: https://vitalclimbinggym.com/brooklyn
+
+### VITAL Lower East Side
+
+- Area: Manhattan, NY
+- Climbing: Bouldering only
+- Day pass: $38; with rental shoes: $44
+- Student price: none listed
+- Monthly membership: $155; initiation fee: $10
+- Membership pays off after: 4.1 visits a month
+- Membership access: All VITAL gyms
+- Source: https://vitalclimbinggym.com/lower-east-side
+
+### VITAL Upper East Side
+
+- Area: Manhattan, NY
+- Climbing: Bouldering only
+- Day pass: $28; with rental shoes: $34
+- Student price: none listed
+- Monthly membership: $125; initiation fee: $10
+- Membership pays off after: 4.5 visits a month
+- Membership access: All VITAL gyms
+- Source: https://vitalclimbinggym.com/wh-ues
+
+### VITAL West Harlem
+
+- Area: Manhattan, NY
+- Climbing: Bouldering only
+- Day pass: $28; with rental shoes: $34
+- Student price: none listed
+- Monthly membership: $125; initiation fee: $10
+- Membership pays off after: 4.5 visits a month
+- Membership access: All VITAL gyms
+- Source: https://vitalclimbinggym.com/wh-ues
+
+### Goat Climbing Gym
+
+- Area: Hackensack, NJ
+- Climbing: Bouldering, top rope, lead
+- Day pass: $28; with rental shoes: $33
+- Student price: $18 (College students, Tuesdays and Thursdays)
+- Monthly membership: $87; initiation fee: $35
+- Membership pays off after: 3.1 visits a month
+- Membership access: This gym only
+- Source: https://goatclimbinggym.com/plan-a-visit/pricing/
+
+### Gravity Vault Chatham
+
+- Area: Chatham, NJ
+- Climbing: Bouldering, roped climbing
+- Day pass: $28; with rental shoes: $34
+- Student price: $14 (Wednesdays only (student day))
+- Monthly membership: $89; initiation fee: none
+- Membership pays off after: 3.2 visits a month
+- Membership access: Gravity Vault gyms
+- Source: https://gravityvault.com/locations/chatham-nj/pricing
+
+### Gravity Vault Hoboken
+
+- Area: Hoboken, NJ
+- Climbing: Bouldering, roped climbing
+- Day pass: $30; with rental shoes: $36
+- Student price: $15 (Wednesdays only (student day))
+- Monthly membership: $95; initiation fee: none
+- Membership pays off after: 3.2 visits a month
+- Membership access: Gravity Vault gyms
+- Source: https://gravityvault.com/locations/hoboken-nj/pricing
+
+### Gravity Vault Montclair
+
+- Area: Montclair, NJ
+- Climbing: Bouldering, roped climbing
+- Day pass: $28; with rental shoes: $34
+- Student price: $14 (Wednesdays only (student day))
+- Monthly membership: $89; initiation fee: none
+- Membership pays off after: 3.2 visits a month
+- Membership access: Gravity Vault gyms
+- Source: https://gravityvault.com/locations/montclair-nj/pricing
+
+### Gravity Vault Upper Saddle River
+
+- Area: Upper Saddle River, NJ
+- Climbing: Bouldering, roped climbing
+- Day pass: $28; with rental shoes: $34
+- Student price: $14 (Wednesdays only (student day))
+- Monthly membership: $89; initiation fee: none
+- Membership pays off after: 3.2 visits a month
+- Membership access: Gravity Vault gyms
+- Source: https://gravityvault.com/locations/upper-saddle-river-nj/pricing
+
+### Method Climbing
+
+- Area: Newark, NJ
+- Climbing: Bouldering, top rope, auto belay
+- Day pass: $23; with rental shoes: $30
+- Student price: $20 (Full-time students only)
+- Monthly membership: $90; initiation fee: $50
+- Membership pays off after: 3.9 visits a month
+- Membership access: This gym only
+- Source: https://methodclimb.com/pricing
+
+### New Jersey Rock Gym
+
+- Area: Fairfield, NJ
+- Climbing: Bouldering, top rope, lead
+- Day pass: $24; with rental shoes: $30
+- Student price: $12 (Mondays only (student day))
+- Monthly membership: $86; initiation fee: none
+- Membership pays off after: 3.6 visits a month
+- Membership access: This gym only
+- Source: https://njrockgym.com/
+
+### Randolph Climbing Center
+
+- Area: Randolph, NJ
+- Climbing: Top rope, lead
+- Day pass: $22; with rental shoes: $27
+- Student price: $14 (College night, Thursdays from 4pm)
+- Monthly membership: $65; initiation fee: $20
+- Membership pays off after: 3.0 visits a month
+- Membership access: This gym only
+- Source: https://randolphclimbingcenter.com/
+
+## Recurring deals and community nights
+
+### Monday
+
+- Transcend Meetup, Goat Climbing Gym: The 2nd Monday of each month, time not listed. New Jersey. Price: $18 ($21 with gear). For: LGBTQ+. Source: https://goatclimbinggym.com/climbing/meetup/
+- BOGO adult day pass, Gravity Vault Hoboken: Every Monday, all day. New Jersey. Price: Buy one, get one. For: Open to all. Source: https://gravityvault.com/locations/hoboken-nj/events
+- BOGO adult day pass, Gravity Vault Montclair: Every Monday, all day. New Jersey. Price: Buy one, get one. For: Open to all. Source: https://gravityvault.com/locations/montclair-nj/events
+- BOGO adult day pass, Gravity Vault Upper Saddle River: Every Monday, all day. New Jersey. Price: Buy one, get one. For: Open to all. Source: https://gravityvault.com/locations/upper-saddle-river-nj/events
+- Student special, New Jersey Rock Gym: Every Monday, all day. New Jersey. Price: $12 ($17 with rental). For: Students. Source: https://njrockgym.com/
+- Beginner night: free rentals, Randolph Climbing Center: Every Monday, from 4pm. New Jersey. Price: Free rentals with a day pass. For: Open to all. Source: https://randolphclimbingcenter.com/
+- 50+ Climb Night, Movement LIC: The 2nd Monday of each month, 6:30pm–9:00pm. NYC. Price: $15. For: Community. Source: https://movementgyms.com/lic/events
+- Queer Climb Night, Movement LIC: The last Monday of each month, 6:30pm–9:00pm. NYC. Price: $15. For: LGBTQ+. Source: https://movementgyms.com/lic/events
+
+### Tuesday
+
+- Ladies special, New Jersey Rock Gym: Every Tuesday, all day. New Jersey. Price: $12 ($17 with rental). For: Women. Source: https://njrockgym.com/
+- BOGO day pass, Randolph Climbing Center: Every Tuesday, all day. New Jersey. Price: Buy one, get one. For: Open to all. Source: https://randolphclimbingcenter.com/
+- CLIMB/R social night, Goat Climbing Gym: Every Tuesday, 6:30pm–9:00pm. New Jersey. Price: $18 ($21 with gear). For: Open to all. Source: https://goatclimbinggym.com/climbing/meetup/
+- CRUX LGBTQIA+ Meetup, Movement Harlem: The 2nd & 4th Tuesday of each month, 7:00pm–9:00pm. NYC. Price: $15, rentals included. For: LGBTQ+. Source: https://movementgyms.com/harlem/events/
+
+### Wednesday
+
+- Student day pass, Gravity Vault Chatham: Every Wednesday, all day. New Jersey. Price: $14. For: Students. Source: https://gravityvault.com/locations/chatham-nj/events
+- Student day pass, Gravity Vault Hoboken: Every Wednesday, all day. New Jersey. Price: $15. For: Students. Source: https://gravityvault.com/locations/hoboken-nj/events
+- Student day pass, Gravity Vault Montclair: Every Wednesday, all day. New Jersey. Price: $14 (18 and under or student ID). For: Students. Source: https://gravityvault.com/locations/montclair-nj/events
+- Student day pass, Gravity Vault Upper Saddle River: Every Wednesday, all day. New Jersey. Price: $14. For: Students. Source: https://gravityvault.com/locations/upper-saddle-river-nj/events
+- BOGO day pass, New Jersey Rock Gym: Every Wednesday, all day. New Jersey. Price: Buy one, get one. For: Open to all. Source: https://njrockgym.com/
+- Ladies night, Randolph Climbing Center: Every Wednesday, from 4pm. New Jersey. Price: $14 + $6 rental. For: Women. Source: https://randolphclimbingcenter.com/
+- BIPOC Climb Night, Central Rock Gym Chelsea: The 1st Wednesday of each month, 6:00pm–8:00pm. NYC. Price: $17 with gear. For: BIPOC. Source: https://centralrockgym.com/chelsea/events/bipoc-climb-night/
+- Stonewall Senders, Goat Climbing Gym: The 1st Wednesday of each month, 6:30pm–9:00pm. New Jersey. Price: $18 ($21 with gear). For: LGBTQ+. Source: https://goatclimbinggym.com/climbing/meetup/
+- Crux Queer Femme, Movement Gowanus: The 3rd Wednesday of each month, 6:30pm–8:30pm. NYC. Price: $15. For: LGBTQ+. Source: https://movementgyms.com/gowanus/events/
+- BIPOC Meetup, Goat Climbing Gym: The 2nd-to-last Wednesday of each month, 7:00pm–9:00pm. New Jersey. Price: $18 ($21 with gear). For: BIPOC. Source: https://goatclimbinggym.com/climbing/meetup/
+- ParaCliffHangers adaptive, Movement LIC: Every Wednesday, 7:00pm–9:00pm. NYC. Price: $10. For: Community. Source: https://movementgyms.com/lic/events
+
+### Thursday
+
+- College student night, Randolph Climbing Center: Every Thursday, from 4pm. New Jersey. Price: $14 + $6 rental. For: Students. Source: https://randolphclimbingcenter.com/
+- Ladies Night, Goat Climbing Gym: The 3rd Thursday of each month, 7:00pm–9:00pm. New Jersey. Price: $18 ($21 with gear). For: Women. Source: https://goatclimbinggym.com/climbing/meetup/
+- Trans, Non-binary, Intersex Climbing, Movement Harlem: The 1st Thursday of each month, 7:00pm–9:00pm. NYC. Price: Price not listed. For: LGBTQ+. Source: https://movementgyms.com/harlem/events/
+- BIPOC Meetup, Movement Harlem: The 3rd Thursday of each month, 7:00pm–9:00pm. NYC. Price: $15, rentals included. For: BIPOC. Source: https://movementgyms.com/harlem/events/
+- Ladies Night, Movement Harlem: The last Thursday of each month, 7:00pm–9:00pm. NYC. Price: $15 (women and nonbinary, up to V2). For: Women. Source: https://movementgyms.com/harlem/events/
+
+### Friday
+
+- Happy hour day pass, Gravity Vault Hoboken: Every Friday, 5:00pm–10:00pm. New Jersey. Price: $15. For: Open to all. Source: https://gravityvault.com/locations/hoboken-nj/events
+- Happy hour day pass, Gravity Vault Montclair: Every Friday, 5:00pm–10:00pm. New Jersey. Price: $14. For: Open to all. Source: https://gravityvault.com/locations/montclair-nj/events
+- Happy hour day pass, Gravity Vault Upper Saddle River: Every Friday, 5:00pm–10:00pm. New Jersey. Price: $14. For: Open to all. Source: https://gravityvault.com/locations/upper-saddle-river-nj/events
+- Queer Climb Night, Central Rock Gym Manhattan: The 2nd & 4th Friday of each month, 6:30pm–8:30pm. NYC. Price: $15 with gear. For: LGBTQ+. Source: https://centralrockgym.com/manhattan/events/queer-climb-night/
+- CRUX Newbie Night, Movement LIC: The 3rd Friday of each month, 6:30pm–9:00pm. NYC. Price: $15. For: LGBTQ+. Source: https://movementgyms.com/lic/events
+- BIPOC Meetup, Movement Gowanus: The 2nd Friday of each month, 7:00pm–9:00pm. NYC. Price: $15. For: BIPOC. Source: https://movementgyms.com/gowanus/events/
+- Community Night, Movement Harlem: The 1st Friday of each month, 7:00pm–9:00pm. NYC. Price: BOGO day pass. For: Open to all. Source: https://movementgyms.com/harlem/events/
+- BIPOC Climb Night, Movement LIC: The 1st Friday of each month, 7:00pm–9:00pm. NYC. Price: $15. For: BIPOC. Source: https://movementgyms.com/lic/events
+- Asian Climbing Tribe, Movement LIC: The 2nd Friday of each month, 7:00pm–9:00pm. NYC. Price: $15. For: BIPOC. Source: https://movementgyms.com/lic/events
+
+### Saturday
+
+- Brown Girls Climb, Goat Climbing Gym: The 2nd Saturday of each month, 10:00am–12:00pm. New Jersey. Price: Price not listed. For: BIPOC. Source: https://goatclimbinggym.com/climbing/meetup/
+- The Phoenix (sober climbing), Movement Gowanus: The 2nd Saturday of each month, 5:00pm–7:00pm. NYC. Price: Free. For: Community. Source: https://movementgyms.com/gowanus/events/
+
+### Sunday
+
+- Adaptive Climbing Group, Goat Climbing Gym: The 1st Sunday of each month, 3:30pm–5:30pm. New Jersey. Price: Price not listed. For: Community. Source: https://goatclimbinggym.com/climbing/meetup/

@@ -38,4 +38,5 @@ No ads, no affiliate links, and gyms cannot pay to be listed. Corrections come f
 
 ## Optional
 
+- [Full data](https://chudy-rolling.github.io/nynj-climbing-gym-guide/llms-full.txt): every gym's prices and every recurring event, as plain text
 - [Sitemap](https://chudy-rolling.github.io/nynj-climbing-gym-guide/sitemap.xml)
