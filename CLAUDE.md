@@ -12,7 +12,7 @@ More than one Claude conversation works on this repo at the same time. Follow th
 ## Who works on what
 | Conversation | Owns |
 | --- | --- |
-| Design & features | `source/design/`, `source/prepare.py`, `source/dc-lite.js`, `source/likes.js`, `source/analytics.js`; page layout, phone layout, likes, visit stats, the interface's Chinese text |
+| Design & features | `source/design/`, `source/prepare.py`, `source/dc-lite.js`, `source/likes.js`, `source/share.js`, `source/analytics.js`; page layout, phone layout, likes, share button, visit stats, the interface's Chinese text |
 | GEO (search engines & AI assistants) | `source/seo.py`, `robots.txt`, `sitemap.xml`, `llms.txt`, meta tags, structured data, the static price table under the map |
 | Shared: edit only your own part | `source/build.py`, `source/i18n.js`, `source/site.css`, `README.md`, this file |
 

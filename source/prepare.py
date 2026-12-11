@@ -13,6 +13,12 @@ for f in ["WallColor.dc.html", "Calendar.dc.html", "Contact.dc.html"]:
     s = s.replace('<h1 style="', '<h1 class="h1" style="', 1)
     s = re.sub(r'<a href="#"( aria-current="page")', lambda m: '<a href="%s"%s' % (f, m.group(1)), s)
     s = s.replace('<section aria-label="Like this guide" style="', '<section class="likecard" aria-label="Like this guide" style="', 1)
+    # Share button: the design's demo logic becomes the real one in share.js.
+    s, n = re.subn(r'      share: \{ open: this\.state\.shareOpen.*?sites: \[[^\]]*\] \},', '      share: window.siteShare(),', s, flags=re.S)
+    assert n == 1, (f, "share")
+    s = sub(s, '<a href="#" style="display: flex; align-items: center; justify-content: center; min-height: 34px;', '<a href="{{ x.href }}" target="_blank" rel="noopener" data-share="{{ x.id }}" style="display: flex; align-items: center; justify-content: center; min-height: 34px;', f)
+    s = sub(s, '>{{ x }}</a>', '>{{ x.label }}</a>', f)
+    s = s.replace('<div role="dialog" aria-label="Share this guide" style="', '<div class="sharebox" role="dialog" aria-label="Share this guide" style="', 1)
     kind = "bar" if f == "Calendar.dc.html" else "card"
     s, n = re.subn(r'      like: \(\(\) => \{.*?\}\)\(\),', '      like: window.siteLike("%s"),' % kind, s, flags=re.S)
     assert n == 1, (f, "like")

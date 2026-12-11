@@ -7,7 +7,7 @@ TALLY = '''<div style="background: #FFFFFF; border: 1px solid #DDE3CF; border-ra
       <iframe id="tally-form" data-tally-src="https://tally.so/embed/GervML?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Help update the NYNJ Climbing Gym Guide"></iframe>
     </div>'''
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = hashlib.md5(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ["dc-lite.js", "i18n.js", "site.css", "analytics.js", "likes.js"])).hexdigest()[:8]
+V = hashlib.md5(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ["dc-lite.js", "i18n.js", "site.css", "analytics.js", "likes.js", "share.js"])).hexdigest()[:8]
 sys.path.insert(0, HERE)
 from seo import Site, ZH_TITLES
 SITE = Site(SRC, HERE)
@@ -55,6 +55,7 @@ for src, dst in PAGES.items():
 <script src="{P}i18n.js?v={V}"></script>
 <script src="{P}analytics.js?v={V}"></script>
 <script src="{P}likes.js?v={V}"></script>
+<script src="{P}share.js?v={V}"></script>
 <script src="{P}dc-lite.js?v={V}"></script>
 </head>
 <body>
@@ -70,7 +71,7 @@ window.Component = Component;
         d = os.path.join(OUT, "zh") if lang == "zh" else OUT
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, dst), "w", encoding="utf-8").write(page)
-for fn in ["dc-lite.js", "i18n.js", "site.css", "analytics.js", "likes.js"]:
+for fn in ["dc-lite.js", "i18n.js", "site.css", "analytics.js", "likes.js", "share.js"]:
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), fn), OUT)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(SITE.sitemap(list(PAGES.values())))

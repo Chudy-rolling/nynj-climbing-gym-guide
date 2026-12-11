@@ -32,7 +32,7 @@
     var text = (a.textContent || "").trim();
     var lang = window.siteLang || "en";
     if (a.hasAttribute("data-lang-toggle")) return send("switch-language-to-" + (lang === "zh" ? "en" : "zh"));
-    if (/goatcounter/.test(a.href || "")) return;
+    if (/goatcounter/.test(a.href || "") || a.hasAttribute("data-share")) return;
     if (a.target === "_blank" && a.href) {
       var card = a.closest("div");
       var where = location.pathname.indexOf("calendar") > -1 ? "calendar" : "map";

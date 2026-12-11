@@ -16,13 +16,28 @@ button{cursor:pointer}
 </style>
 </helmet>
 <div style="width: 1280px; height: 800px; box-sizing: border-box; background: #F4F7EE; color: #3B5020; font-family: 'Atkinson Hyperlegible', 'PingFang SC', sans-serif; display: flex; flex-direction: column">
-  <header style="display: flex; align-items: center; gap: 28px; padding: 18px 48px; border-bottom: 1px solid #DDE3CF">
+  <header style="position: relative; display: flex; align-items: center; gap: 28px; padding: 18px 48px; border-bottom: 1px solid #DDE3CF">
     <span style="font-family: Anybody, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 19px">NYNJ Climbing Gym Guide</span>
     <nav style="display: flex; gap: 22px; margin-left: auto; font-size: 15px">
       <a href="#" aria-current="page" style="text-decoration: none; color: #3B5020; font-weight: 700">Map</a>
       <a href="Calendar.dc.html" style="text-decoration: none; color: #586B3A">Calendar</a>
     </nav>
     <a href="Contact.dc.html" style="display: inline-flex; align-items: center; min-height: 30px; box-sizing: border-box; border: 1.5px solid #3B5020; border-radius: 8px; background: #3B5020; color: #F4F7EE; padding: 4px 14px; font-size: 14px; font-weight: 700; text-decoration: none">Contact</a>
+    <button type="button" onClick="{{ share.toggle }}" aria-expanded="{{ share.expanded }}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 30px; box-sizing: border-box; padding: 4px 12px; border-radius: 8px; border: 1.5px solid #3B5020; background: #FFFFFF; color: #3B5020; font: inherit; font-size: 14px; font-weight: 700"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>Share</button>
+    <sc-if value="{{ share.open }}" hint-placeholder-val="{{ true }}">
+      <div role="dialog" aria-label="Share this guide" style="position: absolute; right: 48px; top: calc(100% - 6px); z-index: 30; width: 360px; padding: 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDE3CF; box-shadow: 0 10px 30px rgba(43, 58, 18, 0.16); display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; justify-content: space-between"><b style="font-size: 15px">Share this guide</b><button type="button" onClick="{{ share.toggle }}" aria-label="Close" style="border: 0; background: none; color: #586B3A; font-size: 20px; line-height: 1; padding: 2px 4px">×</button></div>
+        <div style="display: flex; gap: 8px">
+          <span style="flex: 1; min-width: 0; display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #F3F6EC; font-size: 13px; color: #586B3A; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">chudy-rolling.github.io/nynj-climbing-gym-guide</span>
+          <button type="button" onClick="{{ share.copy }}" style="flex-shrink: 0; min-height: 36px; padding: 0 14px; border-radius: 8px; border: 0; background: #3B5020; color: #F4F7EE; font: inherit; font-size: 13px; font-weight: 700">{{ share.copyLabel }}</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px">
+          <sc-for list="{{ share.sites }}" as="x" hint-placeholder-count="4">
+            <a href="#" style="display: flex; align-items: center; justify-content: center; min-height: 34px; border-radius: 8px; border: 1px solid #DDE3CF; font-size: 12px; font-weight: 700; color: #3B5020; text-decoration: none">{{ x }}</a>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
   </header>
   <div style="flex: 1; display: grid; grid-template-columns: 420px minmax(0, 1fr); min-height: 0">
     <div style="padding: 36px 32px 32px 48px; display: flex; flex-direction: column; gap: 18px">
@@ -118,7 +133,7 @@ button{cursor:pointer}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { region: "all", max: 39, student: false, nofee: false, ropes: false, sel: 0, hov: 0, liked: false }; }
+  constructor(p) { super(p); this.state = { region: "all", max: 39, student: false, nofee: false, ropes: false, sel: 0, hov: 0, liked: false, shareOpen: false, copied: false }; }
   renderVals() {
     const POS = {"all":[[49.68,72.79,16],[54.02,57.45,16],[52.76,65.09,16],[51.47,74.6,16],[52.78,67.91,16],[50.44,67.7,16],[52.35,55.47,16],[53.37,60.16,16],[54.66,63.45,16],[54.73,69.47,16],[56.85,70.66,16],[50.21,61.5,16],[49.75,64.55,16],[50.99,70.44,16],[46.2,64.07,36],[32.11,56.35,36],[19.1,65.8,36],[41.56,26.59,36],[46.0,48.09,36],[36.48,66.75,36],[26.08,47.64,36],[4.14,51.13,36]],"NY":[[20.02,89.77,36],[34.99,11.43,36],[34.19,49.86,36],[22.54,94.7,36],[33.69,66.67,36],[20.39,69.32,36],[31.71,6.9,36],[34.67,25.83,36],[38.04,46.13,36],[43.16,74.1,36],[47.43,76.75,36],[18.65,33.7,36],[13.19,48.47,36],[20.34,78.08,36],[1.83,46.94,16],[-71.57,8.05,16],[-136.45,55.13,16],[-24.47,-140.34,16],[-2.33,-33.18,16],[-49.79,59.87,16],[-101.63,-35.38,16],[-211.04,-18.02,16]],"NJ":[[59.74,81.44,16],[64.29,63.06,16],[63.28,72.32,16],[61.3,83.54,16],[63.51,75.89,16],[60.35,75.96,16],[62.75,60.94,16],[63.84,66.05,16],[65.1,70.55,16],[65.43,77.5,16],[67.51,78.78,16],[59.95,67.96,16],[59.02,71.6,16],[60.51,78.78,16],[55.47,71.13,36],[38.02,61.73,36],[22.26,73.17,36],[49.47,25.68,36],[54.85,51.71,36],[43.32,74.32,36],[30.72,51.18,36],[4.14,55.4,36]]};
 const VB = {"all": "19183.18 24508.54 229.37 190.1", "NY": "19289.77 24612.6 46.01 38.13", "NJ": "19184.84 24518.79 189.35 156.94"};
@@ -158,6 +173,10 @@ const G = [["Movement Gowanus","Brooklyn, NY","NY",46,39,34,149,1,"All Movement 
     const places = PLACES[view]
       .map(([n, x, y]) => ({ name: n, style: "position: absolute; left: " + x + "%; top: " + y + "%; transform: translate(-50%, -50%); font-size: " + (/River|Sound/.test(n) ? "11px; font-style: italic; color: #5D87A3" : "12px; color: #8A9870") + "; font-weight: 700; white-space: nowrap; pointer-events: none" }));
     return {
+      share: { open: this.state.shareOpen, expanded: this.state.shareOpen ? "true" : "false",
+        toggle: () => this.setState({ shareOpen: !this.state.shareOpen, copied: false }),
+        copy: () => this.setState({ copied: true }), copyLabel: this.state.copied ? "Copied!" : "Copy link",
+        sites: ["Reddit", "X", "Facebook", "WhatsApp"] },
       like: (() => { const on = this.state.liked; return {
         label: on ? "Thanks!" : "Like", sub: on ? "You and 23 other climbers liked this." : "A like tells me it's worth keeping up. 23 climbers liked it so far.", pressed: on ? "true" : "false",
         fill: on ? "#E46F9B" : "none", stroke: on ? "#E46F9B" : "currentColor",

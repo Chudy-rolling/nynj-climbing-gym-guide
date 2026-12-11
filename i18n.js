@@ -86,6 +86,8 @@
     "We update the guide and the \"Data updated\" date at the top.": "我们更新指南，并更新页面顶部的数据更新日期。",
     "Independent, no ads.": "独立运营，没有广告。",
     "Gyms can't pay to be listed or to change what's here. If you work at a gym, you're welcome to send updates too, with a link to your official page.": "岩馆不能付费上榜或修改这里的内容。如果你在岩馆工作，也欢迎附上官方页面链接来提交更新。",
+    // share
+    "Share": "分享", "Share this guide": "分享这份指南", "Copy link": "复制链接", "Copied!": "已复制！", "Close": "关闭",
     // likes
     "Found this guide useful?": "觉得这份指南有用？",
     "Found this guide useful? A like tells me it's worth keeping up.": "觉得这份指南有用？点个赞，鼓励我继续更新。",
