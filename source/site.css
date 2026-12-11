@@ -1,4 +1,9 @@
 html{-webkit-text-size-adjust:100%}
+/* Contact on wide screens: the Tally form is taller than the design's form, so the left column keeps the design's
+   spacing from the top and stays in view while the form scrolls, instead of stretching into big gaps. */
+@media (min-width: 901px){
+  .cgrid>div:first-child{align-self:start;position:sticky;top:24px;justify-content:flex-start !important}
+}
 
 @media (max-width: 900px){
   .pg{width:100% !important}
