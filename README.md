@@ -16,7 +16,8 @@ phone layout, `source/analytics.js` counts visits with GoatCounter and `source/l
 ## Chinese pages, search engines and AI assistants
 The build writes every page twice: English at the root and Chinese under `zh/` (old `?lang=zh` links redirect there).
 `source/seo.py` adds what crawlers need, because most AI crawlers don't run JavaScript:
-- a plain-HTML table of every gym's prices under the map (English and Chinese), built from the gym data in `WallColor.dc.html`
+- a plain-HTML table of every gym's prices under the map (English and Chinese), built from the gym data in `WallColor.dc.html`.
+  It is hidden from visitors for now (`SHOW_PRICE_TABLE = False` in `seo.py`) but stays in the HTML for crawlers
 - meta description, canonical and `hreflang` links, and schema.org structured data on each page
 - `sitemap.xml`, `llms.txt` (a plain summary for AI assistants) and `robots.txt` (welcomes AI crawlers; note GitHub Pages only reads robots.txt at a domain root,
   so it takes effect once the site has its own domain)

@@ -6,6 +6,9 @@ AI crawlers and many search bots do not run JavaScript, so everything they shoul
 import re, os, json, html as H
 
 BASE = "https://chudy-rolling.github.io/nynj-climbing-gym-guide/"
+# The price table under the map stays in the HTML for search engines and AI assistants either way.
+# False hides it from visitors (owner hasn't approved showing it yet); set True once it's confirmed in the design canvas.
+SHOW_PRICE_TABLE = False
 MON = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 CLIMB_ZH = {"Bouldering": "抱石", "top rope": "顶绳", "lead": "先锋", "auto belay": "自动保护", "roped climbing": "绳索攀岩", "Top rope": "顶绳"}
 STATE_ZH = {"NY": "纽约", "NJ": "新泽西"}
@@ -143,7 +146,7 @@ class Site:
                      "Prices are as listed by each gym and sales tax may apply. “Pays off after” is the monthly price divided by the day pass price.") % (
                 n_ny, n_nj, mo, day, yr, nyc[0], nyc[1], nj[0], nj[1])
         return "\n".join([
-            '<section id="all-gyms" class="gymtab" aria-labelledby="all-gyms-h">',
+            '<section id="all-gyms" class="gymtab%s" aria-labelledby="all-gyms-h">' % ("" if SHOW_PRICE_TABLE else " gymtab-hidden"),
             '<h2 id="all-gyms-h">%s</h2>' % H.escape(title),
             "<p>%s</p>" % H.escape(intro),
             '<div class="gymtab-scroll"><table>',
