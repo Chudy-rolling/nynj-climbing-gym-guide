@@ -45,6 +45,7 @@
     "Bouldering only": "仅抱石", "Top rope, lead": "顶绳、先锋",
     "Weekdays before 5pm, with student ID": "工作日 5pm 前，需学生证",
     "Ages 14–20, or students verified at the desk": "14–20 岁，或在前台验证的学生",
+    "Ages 22 & under — age-based, not a student discount": "22 岁及以下（按年龄，非学生价）",
     "Wednesdays only (student day)": "仅周三（学生日）",
     "Ages 20 and under": "20 岁及以下",
     "College students, Tuesdays and Thursdays": "大学生，周二和周四",
