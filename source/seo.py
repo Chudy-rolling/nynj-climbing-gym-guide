@@ -54,6 +54,13 @@ class Site:
         full = g[13] if len(g) > 13 and isinstance(g[13], str) else g[1]
         return "https://www.google.com/maps/search/?api=1&query=" + quote(g[0] + ", " + full, safe="-_.!~*'()")
 
+    @staticmethod
+    def geo(g):
+        """Latitude and longitude: the last two items of the gym's G row, or None."""
+        if len(g) > 15 and isinstance(g[14], (int, float)) and isinstance(g[15], (int, float)):
+            return {"@type": "GeoCoordinates", "latitude": g[14], "longitude": g[15]}
+        return None
+
     def postal(self, g):
         full, street, city, state, zp = self.addr(g)
         a = {"@type": "PostalAddress", "addressLocality": city or g[1].rsplit(", ", 1)[0], "addressRegion": state or g[1].rsplit(", ", 1)[1], "addressCountry": "US"}
@@ -109,7 +116,7 @@ class Site:
                 if g[6] is not None: offers.append({"@type": "Offer", "name": "Monthly membership", "price": g[6], "priceCurrency": "USD"})
                 items.append({"@type": "ListItem", "position": i + 1, "item": {
                     "@type": "ExerciseGym", "name": g[0], "url": self.url.get(g[0]), "description": g[12],
-                    "address": self.postal(g), "hasMap": self.map_url(g),
+                    "address": self.postal(g), "hasMap": self.map_url(g), **({"geo": self.geo(g)} if self.geo(g) else {}),
                     "makesOffer": offers}})
             graph.append({"@type": "ItemList", "name": "Climbing gyms in NYC and North Jersey", "numberOfItems": len(items), "itemListElement": items})
         if dst == "calendar.html":
@@ -303,6 +310,7 @@ def _events_ld(self):
         if e["end"] is not None: sched["endTime"] = "%02d:%02d:00" % (int(e["end"]), round(e["end"] % 1 * 60))
         loc = {"@type": "Place", "name": e["gym"], "address": self.postal(g) if g else {"@type": "PostalAddress", "addressRegion": e["region"], "addressCountry": "US"}}
         if g: loc["hasMap"] = self.map_url(g)
+        if g and self.geo(g): loc["geo"] = self.geo(g)
         items.append({"@type": "ListItem", "position": i + 1, "item": {
             "@type": "Event", "name": "%s at %s" % (e["name"], e["gym"]), "url": e["url"], "eventSchedule": sched,
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": loc,
@@ -326,6 +334,7 @@ def _llms_full(self):
         out += ["### %s" % g[0], "",
                 "- Area: %s" % g[1],
                 "- Address: %s" % (self.addr(g)[0] or "not listed"),
+                "- Coordinates: %s" % ("%s, %s" % (g[14], g[15]) if self.geo(g) else "not listed"),
                 "- Climbing: %s" % g[12],
                 "- Day pass: %s; with rental shoes: %s" % (money(g[4]), money(g[3])),
                 "- Student price: %s" % (money(g[5]) + (" (%s)" % cond if cond and g[5] is not None else "") if g[5] is not None else "none listed"),

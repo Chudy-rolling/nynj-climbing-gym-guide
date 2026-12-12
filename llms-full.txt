@@ -10,6 +10,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Brooklyn, NY
 - Address: 575 Degraw St, Brooklyn, NY 11217
+- Coordinates: 40.679661, -73.98424
 - Climbing: Bouldering only
 - Day pass: $32; with rental shoes: $39
 - Student price: $27 (Ages 14–20, or students verified at the desk)
@@ -22,6 +23,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Queens, NY
 - Address: 23-10 41st Ave, Long Island City, NY 11101
+- Coordinates: 40.75264, -73.940091
 - Climbing: Bouldering, top rope, lead, auto belay
 - Day pass: $34; with rental shoes: $40
 - Student price: $29
@@ -34,6 +36,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Brooklyn, NY
 - Address: 20 John St, Brooklyn, NY 11201
+- Coordinates: 40.704407, -73.987793
 - Climbing: Bouldering only
 - Day pass: $35; with rental shoes: $45
 - Student price: none listed
@@ -46,6 +49,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Manhattan, NY
 - Address: 537 W 27th St, New York, NY 10001
+- Coordinates: 40.751098, -74.004166
 - Climbing: Bouldering only
 - Day pass: $35; with rental shoes: not listed
 - Student price: $26 (Ages 22 & under — age-based, not a student discount)
@@ -58,6 +62,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Manhattan, NY
 - Address: 21 West End Ave, New York, NY 10069
+- Coordinates: 40.772548, -73.990375
 - Climbing: Bouldering, auto belay
 - Day pass: $35; with rental shoes: not listed
 - Student price: $26 (Ages 22 & under — age-based, not a student discount)
@@ -70,6 +75,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Brooklyn, NY
 - Address: 379 Jefferson St, Brooklyn, NY 11237
+- Coordinates: 40.70691, -73.924
 - Climbing: Bouldering only
 - Day pass: $30; with rental shoes: $36
 - Student price: none listed
@@ -82,6 +88,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Brooklyn, NY
 - Address: 321 Starr St, Brooklyn, NY 11237
+- Coordinates: 40.708061, -73.92033
 - Climbing: Bouldering, top rope, auto belay
 - Day pass: $32; with rental shoes: $38
 - Student price: $27
@@ -94,6 +101,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Brooklyn, NY
 - Address: 242 Butler St, Brooklyn, NY 11217
+- Coordinates: 40.681352, -73.985426
 - Climbing: Bouldering, top rope, lead, auto belay
 - Day pass: $39; with rental shoes: $46
 - Student price: $34 (Weekdays before 5pm, with student ID)
@@ -106,6 +114,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Manhattan, NY
 - Address: 256 W 125th St, New York, NY 10027
+- Coordinates: 40.809577, -73.950264
 - Climbing: Bouldering only
 - Day pass: $33; with rental shoes: $40
 - Student price: $28 (Weekdays before 5pm, with student ID)
@@ -118,6 +127,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Queens, NY
 - Address: 11-11 44th Dr, Long Island City, NY 11101
+- Coordinates: 40.7486, -73.948741
 - Climbing: Bouldering, top rope, lead, auto belay
 - Day pass: $39; with rental shoes: $46
 - Student price: $34 (Weekdays before 5pm, with student ID)
@@ -130,6 +140,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Brooklyn, NY
 - Address: 221 N 14th St, Brooklyn, NY 11249
+- Coordinates: 40.722717, -73.954776
 - Climbing: Bouldering only
 - Day pass: $38; with rental shoes: $44
 - Student price: none listed
@@ -142,6 +153,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Manhattan, NY
 - Address: 182 Broome St, New York, NY 10002
+- Coordinates: 40.717064, -73.986426
 - Climbing: Bouldering only
 - Day pass: $38; with rental shoes: $44
 - Student price: none listed
@@ -154,6 +166,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Manhattan, NY
 - Address: 1506 Lexington Ave, New York, NY 10029
+- Coordinates: 40.786807, -73.950441
 - Climbing: Bouldering only
 - Day pass: $28; with rental shoes: $34
 - Student price: none listed
@@ -166,6 +179,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Manhattan, NY
 - Address: 3225 Broadway, New York, NY 10027
+- Coordinates: 40.816725, -73.95804
 - Climbing: Bouldering only
 - Day pass: $28; with rental shoes: $34
 - Student price: none listed
@@ -178,6 +192,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Hackensack, NJ
 - Address: 77 River St, Hackensack, NJ 07601
+- Coordinates: 40.880169, -74.041867
 - Climbing: Bouldering, top rope, lead
 - Day pass: $28; with rental shoes: $33
 - Student price: $18 (College students, Tuesdays and Thursdays)
@@ -190,6 +205,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Chatham, NJ
 - Address: 40 Watchung Ave, Chatham, NJ 07928
+- Coordinates: 40.731669, -74.380991
 - Climbing: Bouldering, roped climbing
 - Day pass: $28; with rental shoes: $34
 - Student price: $14 (Wednesdays only (student day))
@@ -202,6 +218,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Hoboken, NJ
 - Address: 1423 Clinton St, Hoboken, NJ 07030
+- Coordinates: 40.754843, -74.030226
 - Climbing: Bouldering, roped climbing
 - Day pass: $30; with rental shoes: $36
 - Student price: $15 (Wednesdays only (student day))
@@ -214,6 +231,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Montclair, NJ
 - Address: 8 Seymour St, Montclair, NJ 07042
+- Coordinates: 40.812383, -74.216292
 - Climbing: Bouldering, roped climbing
 - Day pass: $28; with rental shoes: $34
 - Student price: $14 (Wednesdays only (student day))
@@ -226,6 +244,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Upper Saddle River, NJ
 - Address: 107 Pleasant Ave, Upper Saddle River, NJ 07458
+- Coordinates: 41.051551, -74.117355
 - Climbing: Bouldering, roped climbing
 - Day pass: $28; with rental shoes: $34
 - Student price: $14 (Wednesdays only (student day))
@@ -238,6 +257,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Newark, NJ
 - Address: 16 Lombardy St, Newark, NJ 07102
+- Coordinates: 40.743107, -74.168646
 - Climbing: Bouldering, top rope, auto belay
 - Day pass: $23; with rental shoes: $30
 - Student price: $20 (Full-time students only)
@@ -250,6 +270,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Fairfield, NJ
 - Address: 373 US-46 Suite D 120, Fairfield, NJ 07004
+- Coordinates: 40.882298, -74.294386
 - Climbing: Bouldering, top rope, lead
 - Day pass: $24; with rental shoes: $30
 - Student price: $12 (Mondays only (student day))
@@ -262,6 +283,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 
 - Area: Randolph, NJ
 - Address: 3 Middlebury Blvd, Randolph, NJ 07869
+- Coordinates: 40.862594, -74.615076
 - Climbing: Top rope, lead
 - Day pass: $22; with rental shoes: $27
 - Student price: $14 (College night, Thursdays from 4pm)
