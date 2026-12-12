@@ -47,6 +47,13 @@ class Site:
         m = re.match(r"^(.*), ([^,]+), ([A-Z]{2}) (\d{5})$", full or "")
         return (full,) + (m.groups() if m else (None, None, None, None))
 
+    @staticmethod
+    def map_url(g):
+        """Same Google Maps link the page shows: name + address, as encodeURIComponent would encode it."""
+        from urllib.parse import quote
+        full = g[13] if len(g) > 13 and isinstance(g[13], str) else g[1]
+        return "https://www.google.com/maps/search/?api=1&query=" + quote(g[0] + ", " + full, safe="-_.!~*'()")
+
     def postal(self, g):
         full, street, city, state, zp = self.addr(g)
         a = {"@type": "PostalAddress", "addressLocality": city or g[1].rsplit(", ", 1)[0], "addressRegion": state or g[1].rsplit(", ", 1)[1], "addressCountry": "US"}
@@ -102,7 +109,7 @@ class Site:
                 if g[6] is not None: offers.append({"@type": "Offer", "name": "Monthly membership", "price": g[6], "priceCurrency": "USD"})
                 items.append({"@type": "ListItem", "position": i + 1, "item": {
                     "@type": "ExerciseGym", "name": g[0], "url": self.url.get(g[0]), "description": g[12],
-                    "address": self.postal(g),
+                    "address": self.postal(g), "hasMap": self.map_url(g),
                     "makesOffer": offers}})
             graph.append({"@type": "ItemList", "name": "Climbing gyms in NYC and North Jersey", "numberOfItems": len(items), "itemListElement": items})
         if dst == "calendar.html":
@@ -295,6 +302,7 @@ def _events_ld(self):
         if e["start"] is not None: sched["startTime"] = "%02d:%02d:00" % (int(e["start"]), round(e["start"] % 1 * 60))
         if e["end"] is not None: sched["endTime"] = "%02d:%02d:00" % (int(e["end"]), round(e["end"] % 1 * 60))
         loc = {"@type": "Place", "name": e["gym"], "address": self.postal(g) if g else {"@type": "PostalAddress", "addressRegion": e["region"], "addressCountry": "US"}}
+        if g: loc["hasMap"] = self.map_url(g)
         items.append({"@type": "ListItem", "position": i + 1, "item": {
             "@type": "Event", "name": "%s at %s" % (e["name"], e["gym"]), "url": e["url"], "eventSchedule": sched,
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": loc,
