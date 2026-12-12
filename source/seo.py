@@ -122,6 +122,8 @@ class Site:
             graph.append({"@type": "ItemList", "name": "Climbing gyms in NYC and North Jersey", "numberOfItems": len(items), "itemListElement": items})
         if dst == "calendar.html":
             graph.append(self.events_ld())
+        if dst == "students.html":
+            graph.append(self.student_ld())
         s = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
         return '<script type="application/ld+json">%s</script>' % s.replace("</", "<\\/")
 
@@ -370,8 +372,7 @@ Site.events_ld = _events_ld
 Site.llms_full = _llms_full
 
 # ---- Student prices page (students.html, zh/students.html) -------------------
-# Built straight from the gym data. Not linked from the navigation yet (the owner hasn't approved showing it);
-# it is still a real page that search engines find through the sitemap.
+# Built straight from the gym data (day passes) and STUDENT_MONTHLY (monthly memberships). Linked from the navigation.
 STUDENT_PAGE = "students.html"
 STUDENT_TITLES = {"en": "Climbing gym student discounts in NYC & New Jersey (2026) · NYNJ Climbing Gym Guide",
                   "zh": "纽约和新泽西攀岩馆学生优惠一览（2026）· 纽约新泽西岩馆指南"}
@@ -523,3 +524,40 @@ def _student_page(self, lang):
 
 
 Site.student_page = _student_page
+
+
+def _student_ld(self):
+    """schema.org Offers for every student day pass (from G) and student monthly membership (from STUDENT_MONTHLY)."""
+    by = {g[0]: g for g in self.gyms}
+    def seller(name):
+        g = by.get(name)
+        o = {"@type": "ExerciseGym", "name": name}
+        if g:
+            o["address"] = self.postal(g)
+            if self.geo(g): o["geo"] = self.geo(g)
+        return o
+    items = []
+    for g in sorted([g for g in self.gyms if g[5] is not None], key=lambda g: (g[5], g[0])):
+        o = {"@type": "Offer", "name": "Student day pass", "price": g[5], "priceCurrency": "USD",
+             "url": self.url.get(g[0]), "offeredBy": seller(g[0]),
+             "description": "Regular day pass $%s. %s" % (g[4], self.cond.get(g[0]) or "Terms not listed")}
+        items.append(o)
+    for n, u, ae, az, s_, r_, ce, cz in STUDENT_MONTHLY:
+        items.append({"@type": "Offer", "name": "Student or youth monthly membership", "price": s_, "priceCurrency": "USD",
+                      "url": u, "offeredBy": seller(n), "description": "Regular monthly $%s. %s" % (r_, ce)})
+    return {"@type": "ItemList", "name": "Climbing gym student discounts in NYC and North Jersey", "numberOfItems": len(items),
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": o} for i, o in enumerate(items)]}
+
+
+def _llms_full_with_students(orig):
+    def full(self):
+        out = [orig(self).rstrip("\n"), "", "## Student and youth monthly memberships", "",
+               "Checked by hand on each gym's own website. Day-pass student prices are listed under each gym above.", ""]
+        for n, u, ae, az, s_, r_, ce, cz in STUDENT_MONTHLY:
+            out.append("- %s (%s): $%d a month, regular $%d. %s. Source: %s" % (n, ae, s_, r_, ce, u))
+        return "\n".join(out) + "\n"
+    return full
+
+
+Site.student_ld = _student_ld
+Site.llms_full = _llms_full_with_students(Site.llms_full)
