@@ -109,3 +109,39 @@ body.sp{margin:0;background:#F4F7EE;color:#3B5020;font-family:'Atkinson Hyperleg
 .sp-sb-sites{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .sp-sb-sites a{display:flex;align-items:center;justify-content:center;min-height:34px;border-radius:8px;border:1px solid #DDE3CF;font-size:12px;font-weight:700;color:#3B5020;text-decoration:none}
 @media (max-width: 900px){.sp-sharebox{right:16px}}
+
+/* Phones: header in one row with a menu button (the button is added by i18n.js). */
+.menubtn{display:none}
+@media (max-width: 900px){
+  .menubtn{position:absolute;top:10px;right:12px;z-index:40;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;padding:0;border:1.5px solid #3B5020;border-radius:10px;background:#FFFFFF;color:#3B5020;cursor:pointer}
+  html.menu-open .menubtn{background:#3B5020;color:#F4F7EE}
+  .hd,.sp-hd{flex-wrap:wrap !important;align-items:center !important;gap:8px !important;padding:10px 16px !important;min-height:64px;box-sizing:border-box}
+  .hd>span:first-child,.sp-hd>.sp-brand{flex:1 1 0 !important;min-width:0;font-size:17px !important}
+  .hd>.lang,.sp-hd>.sp-lang{order:1;display:inline-flex;align-items:center;min-height:36px;box-sizing:border-box;margin-right:52px}
+  .hd>.nav,.sp-hd>nav,.hd>a[href$="contact.html"],.sp-contact,.hd>button,.sp-share{display:none !important}
+  html.menu-open .hd,html.menu-open .sp-hd{background:#FFFFFF;box-shadow:0 10px 24px rgba(43,58,18,.14);position:relative;z-index:35}
+  html.menu-open .hd>.nav,html.menu-open .sp-hd>nav{display:flex !important;order:2;flex:1 1 100%;flex-direction:column;gap:0 !important;margin:6px 0 0 !important}
+  html.menu-open .hd>.nav a,html.menu-open .sp-hd>nav a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid #E3E8D6;font-size:18px !important}
+  html.menu-open .hd>a[href$="contact.html"],html.menu-open .sp-contact,html.menu-open .hd>button,html.menu-open .sp-share{display:inline-flex !important;order:3;flex:1 1 calc(50% - 4px);justify-content:center;align-items:center;min-height:46px !important;font-size:15px !important;border-radius:10px !important;margin:8px 0 6px}
+  /* map page: filters fold behind one button */
+  .frow{display:flex !important}
+  .fshow{display:none !important}
+  .filters:has(.fbtn[aria-expanded="false"])>div:not(.frow),.filters:has(.fbtn[aria-expanded="false"])>span{display:none !important}
+  /* student discounts page: each table row becomes a card */
+  .sp-scroll{overflow:visible !important;background:none !important;border:0 !important}
+  .sp table{display:block;min-width:0 !important}
+  .sp thead{display:none}
+  .sp tbody{display:flex;flex-direction:column;gap:10px}
+  .sp tbody tr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"name name name price" "area area area price" "reg save . ." "cond cond cond cond";column-gap:8px;row-gap:6px;padding:14px 16px;background:#FFFFFF;border:1px solid #DDE3CF;border-radius:12px}
+  .sp tbody th,.sp tbody td{padding:0 !important;border:0 !important;position:static !important;box-shadow:none !important;background:none !important;min-width:0 !important;max-width:none !important}
+  .sp tbody th{grid-area:name;font-size:17px}
+  .sp tbody td:nth-child(2){grid-area:area;font-size:14px;margin-top:-4px}
+  .sp tbody td.big{grid-area:price;font-size:28px !important;text-align:right}
+  .sp tbody td:nth-child(4){grid-area:reg;font-size:14px;color:#586B3A;align-self:center}
+  .sp tbody td:nth-child(4)::before{content:"Regular "}
+  .sp tbody td:nth-child(5){grid-area:save;font-size:14px;font-weight:700;padding:2px 8px !important;border-radius:999px;background:#DDF1E8 !important}
+  .sp tbody td:nth-child(5)::before{content:"Save "}
+  .sp tbody td:nth-child(6){grid-area:cond;font-size:14px;line-height:1.45}
+  :lang(zh) .sp tbody td:nth-child(4)::before{content:"原价 "}
+  :lang(zh) .sp tbody td:nth-child(5)::before{content:"省 "}
+}

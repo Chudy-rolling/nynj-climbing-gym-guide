@@ -28,7 +28,7 @@
     // map page
     "Find your climbing gym in NYC & New Jersey": "找到适合你的纽约和新泽西岩馆",
     "Where": "地区", "Anywhere": "全部", "NYC": "纽约市", "New Jersey": "新泽西",
-    "Day pass": "日票", "Gyms with": "筛选", "Ropes": "有绳索攀岩", "Student discount*": "有学生优惠*", "No initiation fee": "无入会费",
+    "Filters": "筛选", "Day pass": "日票", "Gyms with": "筛选", "Ropes": "有绳索攀岩", "Student discount*": "有学生优惠*", "No initiation fee": "无入会费",
     "* Some student discounts only apply on certain days or to certain ages. Tap a gym to see the terms.": "* 部分学生优惠只限特定日期或年龄，点开岩馆可看具体条件。",
     "Showing": "显示", "of 22 gyms": "/ 22 家岩馆",
     "Reset map": "重置地图", "N": "北",
@@ -170,4 +170,30 @@
     if (!a) return;
     try { localStorage.setItem("lang", lang === "zh" ? "en" : "zh"); } catch (err) {}
   });
+})();
+
+/* Phone header: one menu button holds the page links, Contact and Share (shown by site.css under 900px). */
+(function () {
+  var M = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>';
+  var X = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>';
+  function init() {
+    if (document.querySelector(".menubtn")) return;
+    var zh = window.siteLang === "zh", root = document.documentElement;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "menubtn";
+    function set(o) {
+      root.classList.toggle("menu-open", o);
+      b.setAttribute("aria-expanded", o ? "true" : "false");
+      b.setAttribute("aria-label", o ? (zh ? "关闭菜单" : "Close menu") : (zh ? "菜单" : "Menu"));
+      b.innerHTML = o ? X : M;
+    }
+    set(false);
+    b.addEventListener("click", function (e) { e.stopPropagation(); set(!root.classList.contains("menu-open")); });
+    document.addEventListener("click", function (e) {
+      if (root.classList.contains("menu-open") && !(e.target.closest && e.target.closest("header, .sharebox"))) set(false);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("menu-open")) { set(false); b.focus(); } });
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

@@ -46,6 +46,10 @@ button{cursor:pointer}
       <h1 class="h1" style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 70%; font-weight: 850; font-size: 44px; line-height: 1.1; text-wrap: balance; color: #3B5020">Find your climbing gym in NYC &amp; New Jersey</h1>
       <p style="margin: -8px 0 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #3B5020"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #4BA88A"></span>Data updated Dec 12, 2026</p>
       <div class="filters" style="flex: 1; display: flex; flex-direction: column; gap: 20px; margin-top: 10px">
+        <div class="frow" style="display: none; align-items: center; gap: 10px">
+          <button type="button" class="fbtn" aria-expanded="{{ fOpen }}" onClick="{{ toggleF }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid #3B5020; border-radius: 10px; background: #FFFFFF; color: #3B5020; font: inherit; font-size: 15px; font-weight: 700"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg><span>Filters</span><span>{{ fCount }}</span></button>
+          <span style="font-size: 15px; color: #586B3A">Showing <b style="color: #3B5020">{{ count }}</b> of 22 gyms</span>
+        </div>
         <div style="display: flex; flex-direction: column; gap: 9px">
           <span style="font-size: 14px; font-weight: 700">Where</span>
           <div style="display: flex; gap: 6px">
@@ -68,7 +72,7 @@ button{cursor:pointer}
           </div>
         </div>
         <span style="font-size: 13px; line-height: 1.55; color: #586B3A; margin-top: -8px">* Some student discounts only apply on certain days or to certain ages. Tap a gym to see the terms.</span>
-        <span style="font-size: 15px; color: #586B3A">Showing <b style="color: #3B5020">{{ count }}</b> of 22 gyms</span>
+        <span class="fshow" style="font-size: 15px; color: #586B3A">Showing <b style="color: #3B5020">{{ count }}</b> of 22 gyms</span>
         <section class="likecard" aria-label="Like this guide" style="margin-top: auto; padding: 12px 14px 12px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #DDE3CF; display: flex; align-items: center; gap: 14px">
           <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
             <p style="margin: 0; font-size: 14px; line-height: 1.4; font-weight: 700">Found this guide useful?</p>
@@ -135,7 +139,7 @@ button{cursor:pointer}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { region: "all", max: 39, student: false, nofee: false, ropes: false, sel: 0, hov: 0, liked: false, shareOpen: false, copied: false }; }
+  constructor(p) { super(p); this.state = { region: "all", max: 39, student: false, nofee: false, ropes: false, sel: 0, hov: 0, liked: false, shareOpen: false, copied: false, fOpen: false }; }
   renderVals() {
     const POS = {"all":[[49.68,72.79,16],[54.02,57.45,16],[52.76,65.09,16],[51.47,74.6,16],[52.78,67.91,16],[50.44,67.7,16],[52.35,55.47,16],[53.37,60.16,16],[54.66,63.45,16],[54.73,69.47,16],[56.85,70.66,16],[50.21,61.5,16],[49.75,64.55,16],[50.99,70.44,16],[46.2,64.07,36],[32.11,56.35,36],[19.1,65.8,36],[41.56,26.59,36],[46.0,48.09,36],[36.48,66.75,36],[26.08,47.64,36],[4.14,51.13,36]],"NY":[[20.02,89.77,36],[34.99,11.43,36],[34.19,49.86,36],[22.54,94.7,36],[33.69,66.67,36],[20.39,69.32,36],[31.71,6.9,36],[34.67,25.83,36],[38.04,46.13,36],[43.16,74.1,36],[47.43,76.75,36],[18.65,33.7,36],[13.19,48.47,36],[20.34,78.08,36],[1.83,46.94,16],[-71.57,8.05,16],[-136.45,55.13,16],[-24.47,-140.34,16],[-2.33,-33.18,16],[-49.79,59.87,16],[-101.63,-35.38,16],[-211.04,-18.02,16]],"NJ":[[59.74,81.44,16],[64.29,63.06,16],[63.28,72.32,16],[61.3,83.54,16],[63.51,75.89,16],[60.35,75.96,16],[62.75,60.94,16],[63.84,66.05,16],[65.1,70.55,16],[65.43,77.5,16],[67.51,78.78,16],[59.95,67.96,16],[59.02,71.6,16],[60.51,78.78,16],[55.47,71.13,36],[38.02,61.73,36],[22.26,73.17,36],[49.47,25.68,36],[54.85,51.71,36],[43.32,74.32,36],[30.72,51.18,36],[4.14,55.4,36]]};
 const VB = {"all": "19183.18 24508.54 229.37 190.1", "NY": "19289.77 24612.6 46.01 38.13", "NJ": "19184.84 24518.79 189.35 156.94"};
@@ -177,7 +181,8 @@ const G = [["Movement Gowanus","Brooklyn, NY","NY",46,39,34,149,1,"All Movement 
     return {
       share: window.siteShare(),
       like: window.siteLike("card"),
-      vb: VB[view], strokeW: (view === "NY" ? 0.08 : 0.35), showCall: view === "all", zoomNY: () => this.setState({ region: "NY" }), holds, tags, hasTip: !!h, tipText, tipStyle, places, count, hasSel: !!s, hasCond: !!cond, resetMap: () => this.setState({ region: "all", sel: 0, hov: 0 }), isZoomed: region !== "all", noSel: !s, sel: selV,
+      vb: VB[view], strokeW: (view === "NY" ? 0.08 : 0.35), showCall: view === "all", zoomNY: () => this.setState({ region: "NY" }), holds, tags, hasTip: !!h, tipText, tipStyle, places, count, hasSel: !!s, hasCond: !!cond, fOpen: this.state.fOpen ? "true" : "false", toggleF: () => this.setState({ fOpen: !this.state.fOpen }),
+      fCount: (() => { const n = (region !== "all") + (this.state.max < 39) + this.state.ropes + this.state.student + this.state.nofee; return n ? "· " + n : ""; })(), resetMap: () => this.setState({ region: "all", sel: 0, hov: 0 }), isZoomed: region !== "all", noSel: !s, sel: selV,
       regionOpts: [["all", "Anywhere"], ["NY", "NYC"], ["NJ", "New Jersey"]].map(([v, l]) => ({ label: l, style: chip(region === v), pick: () => this.setState({ region: v }) })),
       max, maxLabel: "Up to $" + max,
       setMax: e => this.setState({ max: Number(e.target.value) }),
