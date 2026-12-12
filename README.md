@@ -26,3 +26,7 @@ The build writes every page twice: English at the root and Chinese under `zh/` (
   so it takes effect once the site has its own domain)
 
 Rebuild after any data change so the table, structured data and sitemap dates stay in step with the map.
+
+## Gym row layout (the `G` array)
+Each gym is one row in `source/design/WallColor.dc.html`. Position 13 (the last item, index 13) is the street address, e.g. `"242 Butler St, Brooklyn, NY 11217"`.
+GEO: use it for `streetAddress` in structured data, the hidden price table, `llms.txt` and `llms-full.txt` (keep the price table hidden).
