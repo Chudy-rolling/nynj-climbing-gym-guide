@@ -41,6 +41,19 @@ class Site:
 
     # ---- helpers -------------------------------------------------------
     @staticmethod
+    def addr(g):
+        """The gym's street address (last item of its G row), split for schema.org: (full, street, city, state, zip)."""
+        full = g[13] if len(g) > 13 and isinstance(g[13], str) else None
+        m = re.match(r"^(.*), ([^,]+), ([A-Z]{2}) (\d{5})$", full or "")
+        return (full,) + (m.groups() if m else (None, None, None, None))
+
+    def postal(self, g):
+        full, street, city, state, zp = self.addr(g)
+        a = {"@type": "PostalAddress", "addressLocality": city or g[1].rsplit(", ", 1)[0], "addressRegion": state or g[1].rsplit(", ", 1)[1], "addressCountry": "US"}
+        if street: a["streetAddress"] = street
+        if zp: a["postalCode"] = zp
+        return a
+    @staticmethod
     def page_url(lang, dst):
         return BASE + ("zh/" if lang == "zh" else "") + ("" if dst == "index.html" else dst)
 
@@ -89,7 +102,7 @@ class Site:
                 if g[6] is not None: offers.append({"@type": "Offer", "name": "Monthly membership", "price": g[6], "priceCurrency": "USD"})
                 items.append({"@type": "ListItem", "position": i + 1, "item": {
                     "@type": "ExerciseGym", "name": g[0], "url": self.url.get(g[0]), "description": g[12],
-                    "address": {"@type": "PostalAddress", "addressLocality": city, "addressRegion": state, "addressCountry": "US"},
+                    "address": self.postal(g),
                     "makesOffer": offers}})
             graph.append({"@type": "ItemList", "name": "Climbing gyms in NYC and North Jersey", "numberOfItems": len(items), "itemListElement": items})
         if dst == "calendar.html":
@@ -116,8 +129,8 @@ class Site:
             if f: return "$%s" % f
             return t("None") if f == 0 else t("None listed")
 
-        cols = (["岩馆", "地区", "攀岩类型", "日票", "含租鞋", "学生价", "月会员", "入会费", "月会员回本次数"] if zh else
-                ["Gym", "Area", "Climbing", "Day pass", "With rental shoes", "Student", "Monthly", "Initiation fee", "Pays off after"])
+        cols = (["岩馆", "地区", "地址", "攀岩类型", "日票", "含租鞋", "学生价", "月会员", "入会费", "月会员回本次数"] if zh else
+                ["Gym", "Area", "Address", "Climbing", "Day pass", "With rental shoes", "Student", "Monthly", "Initiation fee", "Pays off after"])
         rows = []
         order = sorted(self.gyms, key=lambda g: (g[2] != "NY", g[4] if g[4] is not None else 999, g[0]))
         for g in order:
@@ -125,8 +138,8 @@ class Site:
             cond = self.cond.get(name) if stu is not None else None
             stu_cell = money(stu) + ("<small>%s</small>" % H.escape(t(cond)) if cond else "")
             be = ((("%s 次" if zh else "%s visits") % round(mon / day, 1)) if mon and day else "—")
-            rows.append('<tr><th scope="row"><a href="%s" rel="noopener">%s</a></th><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
-                H.escape(self.url.get(name, "#")), H.escape(name), H.escape(area(ar)), H.escape(climb(g[12])),
+            rows.append('<tr><th scope="row"><a href="%s" rel="noopener">%s</a></th><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+                H.escape(self.url.get(name, "#")), H.escape(name), H.escape(area(ar)), H.escape(self.addr(g)[0] or "—"), H.escape(climb(g[12])),
                 money(day), money(first), stu_cell, money(mon), H.escape(fee(g[11])), be))
 
         priced = [g for g in self.gyms if g[4] is not None]
@@ -190,7 +203,7 @@ class Site:
                "## Gym prices", ""]
         for g in sorted(self.gyms, key=lambda g: (g[2] != "NY", g[4] if g[4] is not None else 999, g[0])):
             stu = money(g[5]) + (" (%s)" % self.cond[g[0]] if g[5] is not None and self.cond.get(g[0]) else "")
-            out.append("- %s, %s: day pass %s, student %s, monthly %s; %s" % (g[0], g[1], money(g[4]), stu if g[5] is not None else "n/a", money(g[6]), g[12].lower()))
+            out.append("- %s, %s: day pass %s, student %s, monthly %s; %s. Address: %s" % (g[0], g[1], money(g[4]), stu if g[5] is not None else "n/a", money(g[6]), g[12].lower(), self.addr(g)[0] or "not listed"))
         out += ["", "## Optional", "", "- [Full data](%sllms-full.txt): every gym's prices and every recurring event, as plain text" % BASE,
                 "- [Sitemap](%ssitemap.xml)" % BASE, ""]
         return "\n".join(out)
@@ -281,8 +294,7 @@ def _events_ld(self):
         if e["weeks"]: sched["byMonthWeek"] = e["weeks"][0] if len(e["weeks"]) == 1 else e["weeks"]
         if e["start"] is not None: sched["startTime"] = "%02d:%02d:00" % (int(e["start"]), round(e["start"] % 1 * 60))
         if e["end"] is not None: sched["endTime"] = "%02d:%02d:00" % (int(e["end"]), round(e["end"] % 1 * 60))
-        loc = {"@type": "Place", "name": e["gym"], "address": {"@type": "PostalAddress", "addressRegion": e["region"], "addressCountry": "US"}}
-        if g: loc["address"]["addressLocality"] = g[1].rsplit(", ", 1)[0]
+        loc = {"@type": "Place", "name": e["gym"], "address": self.postal(g) if g else {"@type": "PostalAddress", "addressRegion": e["region"], "addressCountry": "US"}}
         items.append({"@type": "ListItem", "position": i + 1, "item": {
             "@type": "Event", "name": "%s at %s" % (e["name"], e["gym"]), "url": e["url"], "eventSchedule": sched,
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": loc,
@@ -305,6 +317,7 @@ def _llms_full(self):
         cond = self.cond.get(g[0])
         out += ["### %s" % g[0], "",
                 "- Area: %s" % g[1],
+                "- Address: %s" % (self.addr(g)[0] or "not listed"),
                 "- Climbing: %s" % g[12],
                 "- Day pass: %s; with rental shoes: %s" % (money(g[4]), money(g[3])),
                 "- Student price: %s" % (money(g[5]) + (" (%s)" % cond if cond and g[5] is not None else "") if g[5] is not None else "none listed"),

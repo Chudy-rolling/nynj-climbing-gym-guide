@@ -51,14 +51,15 @@ html{-webkit-text-size-adjust:100%}
 .gymtab h2{margin:0 0 8px;font-family:Anybody,sans-serif;font-stretch:75%;font-weight:850;font-size:32px;line-height:1.1}
 .gymtab>p{margin:0 0 16px;max-width:760px;font-size:15px;line-height:1.55;color:#586B3A}
 .gymtab-scroll{overflow-x:auto;background:#FFFFFF;border:1px solid #DDE3CF;border-radius:10px}
-.gymtab table{width:100%;min-width:980px;border-collapse:collapse;font-size:14px;line-height:1.35}
+.gymtab table{width:100%;min-width:1160px;border-collapse:collapse;font-size:14px;line-height:1.35}
 .gymtab th,.gymtab td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #E3E8D6}
 .gymtab thead th{position:sticky;top:0;background:#EEF2E4;font-size:13px;white-space:nowrap}
 .gymtab tbody tr:last-child>*{border-bottom:0}
 .gymtab tbody th{font-weight:700;white-space:nowrap}
-.gymtab td:nth-child(2),.gymtab td:nth-child(3){white-space:nowrap}
-.gymtab td:nth-child(n+4){white-space:nowrap;font-variant-numeric:tabular-nums}
-.gymtab td:nth-child(4){font-weight:700}
+.gymtab td:nth-child(2),.gymtab td:nth-child(4){white-space:nowrap}
+.gymtab td:nth-child(3){min-width:180px;color:#586B3A}
+.gymtab td:nth-child(n+5){white-space:nowrap;font-variant-numeric:tabular-nums}
+.gymtab td:nth-child(5){font-weight:700}
 .gymtab td small{display:block;min-width:150px;max-width:190px;white-space:normal;font-size:12px;color:#586B3A;margin-top:2px}
 /* Not shown to visitors yet; still readable by crawlers and screen readers. */
 .gymtab.gymtab-hidden{position:absolute !important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
