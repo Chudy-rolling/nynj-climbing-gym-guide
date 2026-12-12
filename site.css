@@ -96,3 +96,4 @@ body.sp{margin:0;background:#F4F7EE;color:#3B5020;font-family:'Atkinson Hyperleg
   .sp tbody th{position:sticky;left:0;background:#FFFFFF;box-shadow:1px 0 0 #E3E8D6;min-width:110px;white-space:normal}}
 .sp section>p.sp-mp{margin:14px 0 0}
 .sp section>p.sp-note+p.sp-mp{margin-top:18px}
+.sp-hd nav a[aria-current]{color:#3B5020;font-weight:700}

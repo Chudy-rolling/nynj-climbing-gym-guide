@@ -17,10 +17,10 @@ STATE_ZH = {"NY": "纽约", "NJ": "新泽西"}
 CITY_ZH = {"Hoboken": "霍博肯", "Montclair": "蒙特克莱尔", "Chatham": "查塔姆", "Upper Saddle River": "上萨德尔里弗",
            "Hackensack": "哈肯萨克", "Fairfield": "费尔菲尔德", "Randolph": "伦道夫"}
 DESC = {
-    "en": {"index.html": "Compare all {n} climbing gyms in NYC and North Jersey: day pass, rental shoes, student prices, monthly memberships, initiation fees and how many visits a membership pays off after. Prices as listed by each gym, no ads.",
+    "en": {"index.html": "Compare all {n} climbing gyms in NYC and North Jersey: day pass, rental shoes, student discounts, monthly memberships, initiation fees and how many visits a membership pays off after. Prices as listed by each gym, no ads.",
            "calendar.html": "Weekly climbing deals and community nights at NYC and New Jersey gyms: student days, BOGO passes, ladies nights, LGBTQ+ and BIPOC meetups.",
            "contact.html": "Send a correction or update for the NYNJ Climbing Gym Guide, an independent, ad-free guide to climbing gyms in NYC and New Jersey."},
-    "zh": {"index.html": "对比纽约市和北新泽西全部 {n} 家岩馆：日票、含租鞋价格、学生价、月会员、入会费，以及月会员几次回本。价格以各岩馆标价为准，无广告。",
+    "zh": {"index.html": "对比纽约市和北新泽西全部 {n} 家岩馆：日票、含租鞋价格、学生优惠、月会员、入会费，以及月会员几次回本。价格以各岩馆标价为准，无广告。",
            "calendar.html": "纽约和新泽西岩馆每周优惠和社群活动：学生日、日票买一送一、女士夜、LGBTQ+ 和 BIPOC 聚会。",
            "contact.html": "给纽约新泽西岩馆指南提交更正或更新。这是一份独立、无广告的纽约和新泽西岩馆指南。"}}
 ZH_TITLES = {"index.html": "纽约新泽西岩馆指南 · 找到适合你的纽约和新泽西岩馆",
@@ -205,7 +205,7 @@ class Site:
         mo, day, yr = self.upd
         out = ["# NYNJ Climbing Gym Guide", "",
                "> Independent, ad-free comparison of %d indoor climbing gyms in New York City and North New Jersey: "
-               "day pass, rental shoes, student prices, monthly memberships, initiation fees, how many visits a membership "
+               "day pass, rental shoes, student discounts, monthly memberships, initiation fees, how many visits a membership "
                "pays off after, and a weekly calendar of climbing deals and community nights. Prices are as listed by each gym "
                "(sales tax may apply), last updated %s %d, %d. Available in English and Chinese (纽约新泽西岩馆指南)." % (len(self.gyms), mo, day, yr), "",
                "No ads, no affiliate links, and gyms cannot pay to be listed. Corrections come from climbers and are checked "
@@ -213,7 +213,7 @@ class Site:
                "## Pages", "",
                "- [Gym map and price table](%s): all gyms with day pass, student and membership prices" % BASE,
                "- [Calendar](%scalendar.html): weekly deals (student days, BOGO passes) and community nights (women, LGBTQ+, BIPOC, beginners)" % BASE,
-               "- [Student discounts](%sstudents.html): every student price in NYC and North Jersey, cheapest first, with the days and ages each applies to" % BASE,
+               "- [Student discounts](%sstudents.html): every student discount in NYC and North Jersey, cheapest first, with the days and ages each applies to" % BASE,
                "- [Contact](%scontact.html): send a correction or update" % BASE,
                "- [中文版](%szh/): 同样内容的中文页面" % BASE, "",
                "## Gym prices", ""]
@@ -374,9 +374,9 @@ Site.llms_full = _llms_full
 # it is still a real page that search engines find through the sitemap.
 STUDENT_PAGE = "students.html"
 STUDENT_TITLES = {"en": "Climbing gym student discounts in NYC & New Jersey (2026) · NYNJ Climbing Gym Guide",
-                  "zh": "纽约和新泽西攀岩馆学生价一览（2026）· 纽约新泽西岩馆指南"}
+                  "zh": "纽约和新泽西攀岩馆学生优惠一览（2026）· 纽约新泽西岩馆指南"}
 STUDENT_DESC = {"en": "Every climbing gym student discount in NYC and North Jersey, cheapest first: price, regular day pass, savings, and which days or ages it applies to.",
-                "zh": "纽约市和北新泽西所有岩馆的学生价，从便宜到贵：学生价、普通日票、能省多少，以及限哪天、限什么人。"}
+                "zh": "纽约市和北新泽西所有岩馆的学生优惠，从便宜到贵：学生价、普通日票、能省多少，以及限哪天、限什么人。"}
 WEEKDAY_ZH = {"Monday": "周一", "Tuesday": "周二", "Wednesday": "周三", "Thursday": "周四", "Weekdays before 5pm": "工作日 5pm 前"}
 
 
@@ -395,7 +395,7 @@ STUDENT_MONTHLY = [
     ("Gravity Vault Hoboken", "https://gravityvault.com/locations/hoboken-nj/pricing", "Hoboken, NJ", "新泽西 Hoboken", 90, 95,
      "Age-based: 20 & under. 1 to 12 month contract", "按年龄：20 岁及以下，合约 1 至 12 个月"),
     ("Bouldering Project Brooklyn", "https://boulderingproject.com/gowanus-pricing-membership/", "Brooklyn, NY", "纽约布鲁克林", 99, 120,
-     "Age-based: 14 to 20. $80 activation fee. A separate student rate exists but its price is not listed", "按年龄：14–20 岁，激活费 $80。另有学生价，但官网没写金额"),
+     "Age-based: 14 to 20. $80 activation fee. A separate student discount exists but its price is not listed", "按年龄：14–20 岁，激活费 $80。另有学生优惠，但官网没写金额"),
     ("Brooklyn Boulders Queensbridge", "https://qb.brooklynboulders.com/products/student-monthly-membership", "Queens, NY", "纽约皇后区", 115, 125,
      "Students verified online. Re-verify every 6 months. $49 activation fee", "在线验证学生身份，每 6 个月重新验证，激活费 $49"),
     ("MetroRock Bushwick", "https://bushwick.metrorock.com/membership", "Brooklyn, NY", "纽约布鲁克林", 115, 130,
@@ -425,48 +425,48 @@ def _student_page(self, lang):
         cond = t(cond) if cond else ("条件未列出，请到前台询问" if zh else "Terms not listed. Ask at the desk")
         city, s_ = g[1].rsplit(", ", 1)
         area = "%s，%s" % (self.zh.get(city, CITY_ZH.get(city, city)), STATE_ZH[s_]) if zh else g[1]
-        rows.append('<tr><th scope="row"><a href="%s" rel="noopener">%s</a></th><td>%s</td><td class="big">$%d</td><td>$%d</td><td>$%d</td><td>%s</td></tr>' % (
-            E(self.url.get(g[0], "#")), E(g[0]), E(area), g[5], g[4], g[4] - g[5], E(cond)))
+        rows.append('<tr><th scope="row"><a href="%s" rel="noopener">%s</a></th><td>%s</td><td class="big">$%d</td><td>$%d</td><td>%d%%</td><td>%s</td></tr>' % (
+            E(self.url.get(g[0], "#")), E(g[0]), E(area), g[5], g[4], round(100.0 * (g[4] - g[5]) / g[4]), E(cond)))
     mrows = []
     for n, u, ae, az, s_, r_, ce, cz in STUDENT_MONTHLY:
-        mrows.append('<tr><th scope="row"><a href="%s" rel="noopener">%s</a></th><td>%s</td><td class="big">$%d</td><td>$%d</td><td>$%d</td><td>%s</td></tr>' % (
-            E(u), E(n), E(az if zh else ae), s_, r_, r_ - s_, E(cz if zh else ce)))
+        mrows.append('<tr><th scope="row"><a href="%s" rel="noopener">%s</a></th><td>%s</td><td class="big">$%d</td><td>$%d</td><td>%d%%</td><td>%s</td></tr>' % (
+            E(u), E(n), E(az if zh else ae), s_, r_, round(100.0 * (r_ - s_) / r_), E(cz if zh else ce)))
     day_rows = []
     for label, gs in groups:
         if not gs: continue
         names = ("、" if zh else ", ").join(g[0] for g in gs)
         day_rows.append('<div class="sp-day"><b>%s</b><span>%s · %s</span></div>' % (E(WEEKDAY_ZH[label] if zh else label), E(names), rng([g[5] for g in gs])))
     if zh:
-        h1 = "纽约和新泽西攀岩馆学生价一览（2026）"
+        h1 = "纽约和新泽西攀岩馆学生优惠一览（2026）"
         upd = "数据更新于 %d 年 %d 月 %d 日 · 价格来自各岩馆官网" % (yr, MON[mo], day)
-        short = ("<b>简单说：</b>%d 家岩馆里有 %d 家列出了学生价。最便宜的是 %s，%s $%d。"
-                 "纽约市的学生价在 %s 之间，而且大多有条件，比如 Movement 只限工作日 5pm 前。"
-                 "%s 没有列出学生价。") % (len(self.gyms), len(st), E(cheapest[0]), E(t(self.cond.get(cheapest[0], ""))).replace("（学生日）", ""), cheapest[5], rng(nyc), E("、".join(none)))
-        h_tab, h_days, h_none = "所有学生价，从便宜到贵", "按星期几找学生日", "没有列出学生价的岩馆"
-        cols = ["岩馆", "地区", "学生价", "普通日票", "省下", "限哪天、限什么人"]
+        short = ("<b>简单说：</b>%d 家岩馆里有 %d 家列出了学生优惠或按年龄的优惠。最便宜的是 %s，%s $%d。"
+                 "纽约市的学生日票在 %s 之间，而且大多有条件，比如 Movement 只限工作日 5pm 前。"
+                 "%s 没有列出学生优惠。") % (len(self.gyms), len(st), E(cheapest[0]), E(t(self.cond.get(cheapest[0], ""))).replace("（学生日）", ""), cheapest[5], rng(nyc), E("、".join(none)))
+        h_tab, h_days, h_none = "所有学生优惠，从便宜到贵", "按星期几找学生日", "没有列出学生优惠的岩馆"
+        cols = ["岩馆", "地区", "学生日票", "普通日票", "省下", "限哪天、限什么人"]
         note = "价格以各岩馆标价为准，可能另加销售税。记得带学生证，出发前请查看岩馆官网。"
         none_p = "%s。其中一些岩馆有其他优惠，可以在日历页查看。" % E("、".join(none))
         h_mon = "学生月会员，从便宜到贵"
-        mcols = ["岩馆", "地区", "学生月费", "普通月费", "每月省下", "谁能用"]
-        mnote = "价格以各岩馆 2026 年 12 月 12 日官网标价为准，可能另加销售税。“每月省下”是和该岩馆普通月费相比。"
-        mp1 = "<b>有学生价，但官网没写金额：</b>Movement Gowanus、Harlem、LIC（全日制本科生和研究生，入会后 21 天内交证明）和 Method Climbing（全日制学生）。请向岩馆询问当前价格。"
-        mp2 = "<b>没有列出学生月费：</b>VITAL（四家）、GP81、Central Rock Gym（两家）和 New Jersey Rock Gym。"
+        mcols = ["岩馆", "地区", "学生月费", "普通月费", "省下", "谁能用"]
+        mnote = "价格以各岩馆 2026 年 12 月 12 日官网标价为准，可能另加销售税。“省下”是和该岩馆普通月费相比。"
+        mp1 = "<b>有学生优惠，但官网没写金额：</b>Movement Gowanus、Harlem、LIC（全日制本科生和研究生，入会后 21 天内交证明）和 Method Climbing（全日制学生）。请向岩馆询问当前价格。"
+        mp2 = "<b>没有列出学生月会员优惠：</b>VITAL（四家）、GP81、Central Rock Gym（两家）和 New Jersey Rock Gym。"
         links = '<a href="index.html">在地图上对比全部岩馆</a> · <a href="calendar.html">查看本周优惠日历</a>'
     else:
         h1 = "Climbing gym student discounts in NYC &amp; New Jersey (2026)"
         upd = "Data updated %s %d, %d · Prices from each gym's own website" % (mo, day, yr)
-        short = ("<b>In short:</b> %d of %d gyms list a student or age-based price. The cheapest is %s at $%d (%s). "
-                 "In NYC, student prices run %s and most come with conditions; Movement's only applies on weekdays before 5pm. "
-                 "%s list no student price.") % (len(st), len(self.gyms), E(cheapest[0]), cheapest[5], E((self.cond.get(cheapest[0]) or "terms not listed").replace(" (student day)", ", on its student day")), rng(nyc), E(", ".join(none)))
-        h_tab, h_days, h_none = "Every student price, cheapest first", "Student days by weekday", "No student price listed"
-        cols = ["Gym", "Area", "Student price", "Regular day pass", "You save", "When and who"]
+        short = ("<b>In short:</b> %d of %d gyms list a student or age-based discount. The cheapest is %s at $%d (%s). "
+                 "In NYC, student day passes run %s and most come with conditions; Movement's only applies on weekdays before 5pm. "
+                 "%s list no student discount.") % (len(st), len(self.gyms), E(cheapest[0]), cheapest[5], E((self.cond.get(cheapest[0]) or "terms not listed").replace(" (student day)", ", on its student day")), rng(nyc), E(", ".join(none)))
+        h_tab, h_days, h_none = "Every student discount, cheapest first", "Student days by weekday", "No student discount listed"
+        cols = ["Gym", "Area", "Student day pass", "Regular day pass", "You save", "When and who"]
         note = "Prices as listed by each gym; sales tax may apply. Bring a student ID, and check the gym's page before you go."
         none_p = "%s. Some of them run other deals, which show up on the calendar." % E(", ".join(none))
         h_mon = "Student monthly memberships, cheapest first"
-        mcols = ["Gym", "Area", "Student monthly", "Regular monthly", "Saved per month", "Who qualifies"]
-        mnote = "Prices as listed by each gym on Dec 12, 2026; sales tax may apply. \"Saved per month\" compares with the gym's regular monthly price."
-        mp1 = "<b>Student rate offered, price not listed:</b> Movement Gowanus, Harlem and LIC (full-time undergrad and grad students, proof within 21 days of joining) and Method Climbing (full-time students). Ask the gym for the current rate."
-        mp2 = "<b>No student monthly price listed:</b> VITAL (all four), GP81, Central Rock Gym (both) and New Jersey Rock Gym."
+        mcols = ["Gym", "Area", "Student monthly", "Regular monthly", "You save", "Who qualifies"]
+        mnote = "Prices as listed by each gym on Dec 12, 2026; sales tax may apply. \"You save\" compares with the gym's regular monthly price."
+        mp1 = "<b>Student discount offered, price not listed:</b> Movement Gowanus, Harlem and LIC (full-time undergrad and grad students, proof within 21 days of joining) and Method Climbing (full-time students). Ask the gym for the current rate."
+        mp2 = "<b>No student monthly discount listed:</b> VITAL (all four), GP81, Central Rock Gym (both) and New Jersey Rock Gym."
         links = '<a href="index.html">Compare every gym on the map</a> · <a href="calendar.html">See this week\'s deals</a>'
     title = STUDENT_TITLES[lang]
     toggle = ("../" if zh else "zh/") + STUDENT_PAGE
@@ -486,7 +486,7 @@ def _student_page(self, lang):
 <body class="sp">
 <header class="sp-hd">
 <span class="sp-brand">%s</span>
-<nav><a href="index.html">%s</a><a href="calendar.html">%s</a></nav>
+<nav><a href="index.html">%s</a><a href="students.html" aria-current="page">%s</a><a href="calendar.html">%s</a></nav>
 <a class="sp-contact" href="contact.html">%s</a>
 <a class="sp-lang" href="%s" hreflang="%s" data-lang-toggle>%s</a>
 </header>
@@ -515,7 +515,7 @@ def _student_page(self, lang):
 </body>
 </html>
 """ % ("zh-Hans" if zh else "en", E(title), head, P, P, P,
-       "纽约新泽西岩馆指南" if zh else "NYNJ Climbing Gym Guide", "地图" if zh else "Map", "日历" if zh else "Calendar",
+       "纽约新泽西岩馆指南" if zh else "NYNJ Climbing Gym Guide", "地图" if zh else "Map", "学生优惠" if zh else "Student discounts", "日历" if zh else "Calendar",
        "联系我们" if zh else "Contact", toggle, "en" if zh else "zh-Hans", "EN" if zh else "中文",
        h1, E(upd), short, E(h_tab), "".join('<th scope="col">%s</th>' % E(c) for c in cols), "\n".join(rows), E(note),
        E(h_mon), "".join('<th scope="col">%s</th>' % E(c) for c in mcols), "\n".join(mrows), E(mnote), mp1, mp2,

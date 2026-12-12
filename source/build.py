@@ -19,7 +19,7 @@ for src, dst in PAGES.items():
         title = re.search(r"<title>(.*?)</title>", s, re.S).group(1)
         xdc = "<template id=\"dc-tpl\">" + re.search(r"<x-dc>(.*?)</x-dc>", s, re.S).group(1) + "</template>"
         js = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', s, re.S).group(1)
-        for a, b in PAGES.items():
+        for a, b in list(PAGES.items()) + [("StudentPrices.dc.html", "students.html")]:
             xdc = xdc.replace('href="%s"' % a, 'href="%s"' % b)
         toggle = "../" + dst if lang == "zh" else "zh/" + dst
         xdc = xdc.replace('href="#" data-lang-toggle', 'href="%s" hreflang="%s" data-lang-toggle' % (toggle, "en" if lang == "zh" else "zh-Hans"))

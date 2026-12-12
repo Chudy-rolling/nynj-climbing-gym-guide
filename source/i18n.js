@@ -23,13 +23,13 @@
   var T = {
     // header and shared
     "中文": "EN",
-    "Map": "地图", "Calendar": "日历", "Contact": "联系我们",
+    "Map": "地图", "Calendar": "日历", "Student discounts": "学生优惠", "Contact": "联系我们",
     "NYNJ Climbing Gym Guide": "纽约新泽西岩馆指南",
     // map page
     "Find your climbing gym in NYC & New Jersey": "找到适合你的纽约和新泽西岩馆",
     "Where": "地区", "Anywhere": "全部", "NYC": "纽约市", "New Jersey": "新泽西",
-    "Day pass": "日票", "Gyms with": "筛选", "Ropes": "有绳索攀岩", "Student price*": "有学生价*", "No initiation fee": "无入会费",
-    "* Some student prices only apply on certain days or to certain ages. Tap a gym to see the terms.": "* 部分学生价只限特定日期或年龄，点开岩馆可看具体条件。",
+    "Day pass": "日票", "Gyms with": "筛选", "Ropes": "有绳索攀岩", "Student discount*": "有学生优惠*", "No initiation fee": "无入会费",
+    "* Some student discounts only apply on certain days or to certain ages. Tap a gym to see the terms.": "* 部分学生优惠只限特定日期或年龄，点开岩馆可看具体条件。",
     "Showing": "显示", "of 22 gyms": "/ 22 家岩馆",
     "Reset map": "重置地图", "N": "北",
     "Tap a hold to see more information.": "点地图上的岩点查看详情。",
@@ -45,7 +45,7 @@
     "Bouldering only": "仅抱石", "Top rope, lead": "顶绳、先锋",
     "Weekdays before 5pm, with student ID": "工作日 5pm 前，需学生证",
     "Ages 14–20, or students verified at the desk": "14–20 岁，或在前台验证的学生",
-    "Ages 22 & under — age-based, not a student discount": "22 岁及以下（按年龄，非学生价）",
+    "Ages 22 & under — age-based, not a student discount": "22 岁及以下（按年龄，非学生优惠）",
     "College or grad students, with a .edu email or student ID": "大学生或研究生，用 .edu 邮箱或学生证验证",
     "Wednesdays only (student day)": "仅周三（学生日）",
     "Ages 20 and under": "20 岁及以下",
@@ -123,7 +123,7 @@
     [/^A like tells me it's worth keeping up\. (\d+) climbers? liked it so far\.$/, function (m) { return "点个赞，鼓励我继续更新。已有 " + m[1] + " 位岩友点赞。"; }],
     [/^You and (\d+) other climbers? liked this\.$/, function (m) { return "你和另外 " + m[1] + " 位岩友点了赞。"; }],
     [/^(\d+) climbers? liked this$/, function (m) { return m[1] + " 位岩友点了赞"; }],
-    [/^\* Student price: (.+)$/, function (m) { return "* 学生价条件：" + (T[m[1]] || m[1]); }],
+    [/^\* Student discount: (.+)$/, function (m) { return "* 学生优惠条件：" + (T[m[1]] || m[1]); }],
     [/^(Bouldering|Top rope)(, .+)$/, function (m) { return (m[1] + m[2]).split(", ").map(function (x) { return CLIMB[x] || x; }).join("、"); }]
   ];
   function tr(s) {

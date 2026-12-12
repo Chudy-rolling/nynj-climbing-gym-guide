@@ -1,6 +1,6 @@
 # NYNJ Climbing Gym Guide
 
-> Independent, ad-free comparison of 22 indoor climbing gyms in New York City and North New Jersey: day pass, rental shoes, student prices, monthly memberships, initiation fees, how many visits a membership pays off after, and a weekly calendar of climbing deals and community nights. Prices are as listed by each gym (sales tax may apply), last updated Dec 10, 2026. Available in English and Chinese (纽约新泽西岩馆指南).
+> Independent, ad-free comparison of 22 indoor climbing gyms in New York City and North New Jersey: day pass, rental shoes, student discounts, monthly memberships, initiation fees, how many visits a membership pays off after, and a weekly calendar of climbing deals and community nights. Prices are as listed by each gym (sales tax may apply), last updated Dec 12, 2026. Available in English and Chinese (纽约新泽西岩馆指南).
 
 No ads, no affiliate links, and gyms cannot pay to be listed. Corrections come from climbers and are checked against each gym's own website.
 
@@ -8,7 +8,7 @@ No ads, no affiliate links, and gyms cannot pay to be listed. Corrections come f
 
 - [Gym map and price table](https://chudy-rolling.github.io/nynj-climbing-gym-guide/): all gyms with day pass, student and membership prices
 - [Calendar](https://chudy-rolling.github.io/nynj-climbing-gym-guide/calendar.html): weekly deals (student days, BOGO passes) and community nights (women, LGBTQ+, BIPOC, beginners)
-- [Student discounts](https://chudy-rolling.github.io/nynj-climbing-gym-guide/students.html): every student price in NYC and North Jersey, cheapest first, with the days and ages each applies to
+- [Student discounts](https://chudy-rolling.github.io/nynj-climbing-gym-guide/students.html): every student discount in NYC and North Jersey, cheapest first, with the days and ages each applies to
 - [Contact](https://chudy-rolling.github.io/nynj-climbing-gym-guide/contact.html): send a correction or update
 - [中文版](https://chudy-rolling.github.io/nynj-climbing-gym-guide/zh/): 同样内容的中文页面
 

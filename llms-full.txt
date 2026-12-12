@@ -1,6 +1,6 @@
 # NYNJ Climbing Gym Guide: full data
 
-> Every price and recurring event on the NYNJ Climbing Gym Guide (https://chudy-rolling.github.io/nynj-climbing-gym-guide/), as plain text. Prices are as listed by each gym (sales tax may apply), last checked Dec 10, 2026. A short version is at https://chudy-rolling.github.io/nynj-climbing-gym-guide/llms.txt.
+> Every price and recurring event on the NYNJ Climbing Gym Guide (https://chudy-rolling.github.io/nynj-climbing-gym-guide/), as plain text. Prices are as listed by each gym (sales tax may apply), last checked Dec 12, 2026. A short version is at https://chudy-rolling.github.io/nynj-climbing-gym-guide/llms.txt.
 
 Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. Each gym links to its own pricing page, which is the source for its numbers.
 
