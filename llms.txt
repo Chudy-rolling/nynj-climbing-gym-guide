@@ -8,6 +8,7 @@ No ads, no affiliate links, and gyms cannot pay to be listed. Corrections come f
 
 - [Gym map and price table](https://chudy-rolling.github.io/nynj-climbing-gym-guide/): all gyms with day pass, student and membership prices
 - [Calendar](https://chudy-rolling.github.io/nynj-climbing-gym-guide/calendar.html): weekly deals (student days, BOGO passes) and community nights (women, LGBTQ+, BIPOC, beginners)
+- [Student discounts](https://chudy-rolling.github.io/nynj-climbing-gym-guide/students.html): every student price in NYC and North Jersey, cheapest first, with the days and ages each applies to
 - [Contact](https://chudy-rolling.github.io/nynj-climbing-gym-guide/contact.html): send a correction or update
 - [中文版](https://chudy-rolling.github.io/nynj-climbing-gym-guide/zh/): 同样内容的中文页面
 
@@ -20,7 +21,7 @@ No ads, no affiliate links, and gyms cannot pay to be listed. Corrections come f
 - MetroRock Bushwick, Brooklyn, NY: day pass $32, student $27, monthly $130; bouldering, top rope, auto belay. Address: 321 Starr St, Brooklyn, NY 11237
 - Movement Harlem, Manhattan, NY: day pass $33, student $28 (Weekdays before 5pm, with student ID), monthly $125; bouldering only. Address: 256 W 125th St, New York, NY 10027
 - Brooklyn Boulders Queensbridge, Queens, NY: day pass $34, student $29, monthly $125; bouldering, top rope, lead, auto belay. Address: 23-10 41st Ave, Long Island City, NY 11101
-- Brooklyn Uprising (BK UP), Brooklyn, NY: day pass $35, student n/a, monthly $135; bouldering only. Address: 20 John St, Brooklyn, NY 11201
+- Brooklyn Uprising (BK UP), Brooklyn, NY: day pass $35, student $19 (College or grad students, with a .edu email or student ID), monthly $135; bouldering only. Address: 20 John St, Brooklyn, NY 11201
 - Central Rock Gym Chelsea, Manhattan, NY: day pass $35, student $26 (Ages 22 & under — age-based, not a student discount), monthly $140; bouldering only. Address: 537 W 27th St, New York, NY 10001
 - Central Rock Gym Manhattan, Manhattan, NY: day pass $35, student $26 (Ages 22 & under — age-based, not a student discount), monthly $140; bouldering, auto belay. Address: 21 West End Ave, New York, NY 10069
 - VITAL Brooklyn, Brooklyn, NY: day pass $38, student n/a, monthly $155; bouldering only. Address: 221 N 14th St, Brooklyn, NY 11249

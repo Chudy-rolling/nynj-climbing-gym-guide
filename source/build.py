@@ -74,7 +74,10 @@ window.Component = Component;
 for fn in ["dc-lite.js", "i18n.js", "site.css", "analytics.js", "likes.js", "share.js"]:
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), fn), OUT)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
-open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(SITE.sitemap(list(PAGES.values())))
+for lang in LANGS:
+    d = os.path.join(OUT, "zh") if lang == "zh" else OUT
+    open(os.path.join(d, "students.html"), "w", encoding="utf-8").write(SITE.student_page(lang).replace("{V}", V))
+open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(SITE.sitemap(list(PAGES.values()) + ["students.html"]))
 open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(SITE.robots())
 open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(SITE.llms())
 from seo import INDEXNOW_KEY

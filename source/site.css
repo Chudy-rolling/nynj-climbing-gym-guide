@@ -65,3 +65,34 @@ html{-webkit-text-size-adjust:100%}
 .gymtab.gymtab-hidden{position:absolute !important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 @media (max-width: 900px){.gymtab{margin:8px 16px 24px}.gymtab h2{font-size:26px}
   .gymtab tbody th,.gymtab thead th:first-child{position:sticky;left:0;z-index:1;background:#FFFFFF;box-shadow:1px 0 0 #E3E8D6}.gymtab tbody th{white-space:normal;min-width:110px;max-width:130px}.gymtab thead th:first-child{background:#EEF2E4;z-index:2}}
+/* Student prices page (students.html): plain HTML built by source/seo.py, styled to match the design canvas. */
+body.sp{margin:0;background:#F4F7EE;color:#3B5020;font-family:'Atkinson Hyperlegible','PingFang SC',sans-serif}
+.sp a{color:#3B5020}.sp a:hover{color:#4743B8}
+.sp-hd{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;padding:18px 48px;border-bottom:1px solid #DDE3CF}
+.sp-brand{font-family:Anybody,sans-serif;font-stretch:80%;font-weight:800;font-size:19px}
+.sp-hd nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.sp-hd nav a{text-decoration:none;color:#586B3A}
+.sp-contact{display:inline-flex;align-items:center;min-height:30px;box-sizing:border-box;border:1.5px solid #3B5020;border-radius:8px;background:#3B5020;color:#F4F7EE !important;padding:4px 14px;font-size:14px;font-weight:700;text-decoration:none}
+.sp-lang{font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid #3B5020;border-radius:999px;padding:4px 12px}
+.sp-main{max-width:1184px;box-sizing:border-box;margin:0 auto;padding:44px 24px 56px;display:flex;flex-direction:column;gap:36px}
+.sp h1{margin:0;max-width:860px;font-family:Anybody,sans-serif;font-stretch:70%;font-weight:850;font-size:48px;line-height:1.1;text-wrap:balance}
+.sp h2{margin:0 0 14px;font-family:Anybody,sans-serif;font-stretch:75%;font-weight:850;font-size:30px}
+.sp-upd{margin:-22px 0 0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.sp-upd span{width:8px;height:8px;border-radius:50%;background:#4BA88A}
+.sp-short{margin:-12px 0 0;max-width:860px;font-size:18px;line-height:1.55}
+.sp-scroll{overflow-x:auto;background:#FFFFFF;border:1px solid #DDE3CF;border-radius:10px}
+.sp table{width:100%;min-width:900px;border-collapse:collapse;font-size:15px;line-height:1.4}
+.sp th,.sp td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #E3E8D6}
+.sp thead th{padding:10px 16px;background:#EEF2E4;font-size:13px;white-space:nowrap;border-bottom-color:#DDE3CF}
+.sp tbody tr:last-child>*{border-bottom:0}
+.sp td:nth-child(2),.sp td:nth-child(6){color:#586B3A}
+.sp td.big{font-family:Anybody,sans-serif;font-stretch:80%;font-weight:850;font-size:20px;line-height:1.1}
+.sp section>p.sp-note{margin:14px 0 0;font-size:13px;color:#586B3A}
+.sp-day{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid #E3E8D6;font-size:16px}
+.sp section>p{margin:0;font-size:16px;line-height:1.55}
+.sp-links{margin:0;font-size:15px;font-weight:700}
+@media (max-width: 900px){.sp-hd{padding:12px 16px}.sp-brand{flex:1 1 100%}.sp-hd nav{margin-left:0;margin-right:auto}
+  .sp-main{padding:24px 16px 40px;gap:28px}.sp h1{font-size:34px}.sp-day{grid-template-columns:1fr;gap:2px}
+  .sp tbody th{position:sticky;left:0;background:#FFFFFF;box-shadow:1px 0 0 #E3E8D6;min-width:110px;white-space:normal}}
+.sp section>p.sp-mp{margin:14px 0 0}
+.sp section>p.sp-note+p.sp-mp{margin-top:18px}

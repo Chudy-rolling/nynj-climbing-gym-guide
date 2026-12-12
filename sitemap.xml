@@ -42,4 +42,18 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chudy-rolling.github.io/nynj-climbing-gym-guide/zh/contact.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chudy-rolling.github.io/nynj-climbing-gym-guide/contact.html"/>
   </url>
+  <url>
+    <loc>https://chudy-rolling.github.io/nynj-climbing-gym-guide/students.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chudy-rolling.github.io/nynj-climbing-gym-guide/students.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chudy-rolling.github.io/nynj-climbing-gym-guide/zh/students.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chudy-rolling.github.io/nynj-climbing-gym-guide/students.html"/>
+  </url>
+  <url>
+    <loc>https://chudy-rolling.github.io/nynj-climbing-gym-guide/zh/students.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chudy-rolling.github.io/nynj-climbing-gym-guide/students.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chudy-rolling.github.io/nynj-climbing-gym-guide/zh/students.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chudy-rolling.github.io/nynj-climbing-gym-guide/students.html"/>
+  </url>
 </urlset>
