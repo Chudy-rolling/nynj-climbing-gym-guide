@@ -29,4 +29,5 @@ Rebuild after any data change so the table, structured data and sitemap dates st
 
 ## Gym row layout (the `G` array)
 Each gym is one row in `source/design/WallColor.dc.html`. Position 13 (the last item, index 13) is the street address, e.g. `"242 Butler St, Brooklyn, NY 11217"`.
+Positions 14 and 15 are latitude and longitude (decimal degrees, from Google Maps listings), e.g. `40.681352, -73.985426`.
 GEO: use it for `streetAddress` in structured data, the hidden price table, `llms.txt` and `llms-full.txt` (keep the price table hidden).
