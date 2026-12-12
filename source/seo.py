@@ -403,6 +403,37 @@ STUDENT_MONTHLY = [
      "Students, teachers, military, first responders, healthcare workers. 3-month commitment, $49 initiation fee", "学生、教师、军人、急救人员、医护人员。至少 3 个月，入会费 $49"),
 ]
 
+STUDENT_SHARE_ICON = ('<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+                      'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M7 8l5-5 5 5"></path>'
+                      '<path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>')
+def _share_html(share, title, copy, close):
+    return ('<button type="button" class="sp-share" data-sp-share aria-expanded="false">%s%s</button>\n'
+            '<div class="sp-sharebox sharebox" role="dialog" aria-label="%s" hidden>'
+            '<div class="sp-sb-top"><b>%s</b><button type="button" data-sp-close aria-label="%s">&times;</button></div>'
+            '<div class="sp-sb-url"><span data-sp-url></span><button type="button" data-sp-copy data-l="%s">%s</button></div>'
+            '<div class="sp-sb-sites"><a data-share="reddit" target="_blank" rel="noopener">Reddit</a><a data-share="x" target="_blank" rel="noopener">X</a>'
+            '<a data-share="facebook" target="_blank" rel="noopener">Facebook</a><a data-share="whatsapp" target="_blank" rel="noopener">WhatsApp</a></div></div>'
+            ) % (STUDENT_SHARE_ICON, share, title, title, close, copy, copy)
+STUDENT_SHARE_HTML = {"en": _share_html("Share", "Share this guide", "Copy link", "Close"),
+                      "zh": _share_html("分享", "分享这份指南", "复制链接", "关闭")}
+STUDENT_SHARE_JS = r"""<script>
+(function(){var b=document.querySelector("[data-sp-share]"),box=document.querySelector(".sp-sharebox");if(!b||!box)return;
+var u=location.origin+location.pathname,t=document.title,e=encodeURIComponent,touch=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches;
+function count(w){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"share-"+w,title:"Shared: "+w,event:true})}
+var hr={reddit:"https://www.reddit.com/submit?url="+e(u)+"&title="+e(t),x:"https://twitter.com/intent/tweet?url="+e(u)+"&text="+e(t),
+facebook:"https://www.facebook.com/sharer/sharer.php?u="+e(u),whatsapp:"https://wa.me/?text="+e(t)+"%20"+e(u)};
+box.querySelector("[data-sp-url]").textContent=u.replace(/^https?:\/\//,"");
+[].forEach.call(box.querySelectorAll("[data-share]"),function(a){a.href=hr[a.getAttribute("data-share")];a.addEventListener("click",function(){count(a.getAttribute("data-share"))})});
+function set(o){box.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false")}
+b.addEventListener("click",function(){if(box.hidden&&touch&&navigator.share){navigator.share({title:t,url:u}).then(function(){count("phone")}).catch(function(){});return}set(box.hidden)});
+box.querySelector("[data-sp-close]").addEventListener("click",function(){set(false)});
+var c=box.querySelector("[data-sp-copy]");c.addEventListener("click",function(){var d=function(){c.textContent=document.documentElement.lang==="zh-Hans"?"已复制！":"Copied!";count("copy");setTimeout(function(){c.textContent=c.getAttribute("data-l")},1800)};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(d,d);else d()});
+document.addEventListener("click",function(ev){if(!box.hidden&&!ev.target.closest(".sp-sharebox")&&!ev.target.closest("[data-sp-share]"))set(false)});
+document.addEventListener("keydown",function(ev){if(!box.hidden&&ev.key==="Escape")set(false)});})();
+</script>
+""" 
+
 def _student_page(self, lang):
     zh = lang == "zh"
     t = lambda s: self.t(lang, s)
@@ -472,7 +503,7 @@ def _student_page(self, lang):
     title = STUDENT_TITLES[lang]
     toggle = ("../" if zh else "zh/") + STUDENT_PAGE
     head = self.head(lang, STUDENT_PAGE, H.escape(title))
-    return """<!doctype html>
+    page = """<!doctype html>
 <html lang="%s">
 <head>
 <meta charset="utf-8">
@@ -489,6 +520,7 @@ def _student_page(self, lang):
 <span class="sp-brand">%s</span>
 <nav><a href="index.html">%s</a><a href="students.html" aria-current="page">%s</a><a href="calendar.html">%s</a></nav>
 <a class="sp-contact" href="contact.html">%s</a>
+@@SHARE@@
 <a class="sp-lang" href="%s" hreflang="%s" data-lang-toggle>%s</a>
 </header>
 <main class="sp-main">
@@ -521,6 +553,7 @@ def _student_page(self, lang):
        h1, E(upd), short, E(h_tab), "".join('<th scope="col">%s</th>' % E(c) for c in cols), "\n".join(rows), E(note),
        E(h_mon), "".join('<th scope="col">%s</th>' % E(c) for c in mcols), "\n".join(mrows), E(mnote), mp1, mp2,
        E(h_days), "".join(day_rows), E(h_none), none_p, links)
+    return page.replace("@@SHARE@@", STUDENT_SHARE_HTML[lang]).replace("</body>", STUDENT_SHARE_JS + "</body>")
 
 
 Site.student_page = _student_page

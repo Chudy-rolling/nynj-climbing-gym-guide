@@ -68,13 +68,13 @@ html{-webkit-text-size-adjust:100%}
 /* Student prices page (students.html): plain HTML built by source/seo.py, styled to match the design canvas. */
 body.sp{margin:0;background:#F4F7EE;color:#3B5020;font-family:'Atkinson Hyperlegible','PingFang SC',sans-serif}
 .sp a{color:#3B5020}.sp a:hover{color:#4743B8}
-.sp-hd{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;padding:18px 48px;border-bottom:1px solid #DDE3CF}
+.sp-hd{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;padding:18px 48px;border-bottom:1px solid #DDE3CF}
 .sp-brand{font-family:Anybody,sans-serif;font-stretch:80%;font-weight:800;font-size:19px}
 .sp-hd nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
 .sp-hd nav a{text-decoration:none;color:#586B3A}
 .sp-contact{display:inline-flex;align-items:center;min-height:30px;box-sizing:border-box;border:1.5px solid #3B5020;border-radius:8px;background:#3B5020;color:#F4F7EE !important;padding:4px 14px;font-size:14px;font-weight:700;text-decoration:none}
 .sp-lang{font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid #3B5020;border-radius:999px;padding:4px 12px}
-.sp-main{max-width:1184px;box-sizing:border-box;margin:0 auto;padding:44px 24px 56px;display:flex;flex-direction:column;gap:36px}
+.sp-main{max-width:1280px;box-sizing:border-box;margin:0 auto;padding:44px 48px 56px;display:flex;flex-direction:column;gap:36px}
 .sp h1{margin:0;max-width:860px;font-family:Anybody,sans-serif;font-stretch:70%;font-weight:850;font-size:48px;line-height:1.1;text-wrap:balance}
 .sp h2{margin:0 0 14px;font-family:Anybody,sans-serif;font-stretch:75%;font-weight:850;font-size:30px}
 .sp-upd{margin:-22px 0 0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
@@ -91,9 +91,21 @@ body.sp{margin:0;background:#F4F7EE;color:#3B5020;font-family:'Atkinson Hyperleg
 .sp-day{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid #E3E8D6;font-size:16px}
 .sp section>p{margin:0;font-size:16px;line-height:1.55}
 .sp-links{margin:0;font-size:15px;font-weight:700}
-@media (max-width: 900px){.sp-hd{padding:12px 16px}.sp-brand{flex:1 1 100%}.sp-hd nav{margin-left:0;margin-right:auto}
+@media (max-width: 900px){.sp-hd{padding:12px 16px}.sp-brand{flex:1 1 100%}.sp-hd{column-gap:12px}.sp-hd nav{gap:18px;margin-left:0;margin-right:auto}
   .sp-main{padding:24px 16px 40px;gap:28px}.sp h1{font-size:34px}.sp-day{grid-template-columns:1fr;gap:2px}
   .sp tbody th{position:sticky;left:0;background:#FFFFFF;box-shadow:1px 0 0 #E3E8D6;min-width:110px;white-space:normal}}
 .sp section>p.sp-mp{margin:14px 0 0}
 .sp section>p.sp-note+p.sp-mp{margin-top:18px}
 .sp-hd nav a[aria-current]{color:#3B5020;font-weight:700}
+
+.sp-share{display:inline-flex;align-items:center;gap:6px;min-height:30px;box-sizing:border-box;padding:4px 12px;border-radius:8px;border:1.5px solid #3B5020;background:#FFF;color:#3B5020;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sp-sharebox{position:absolute;right:48px;top:calc(100% - 6px);z-index:30;width:360px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:16px;border-radius:12px;background:#FFF;border:1px solid #DDE3CF;box-shadow:0 10px 30px rgba(43,58,18,.16);display:flex;flex-direction:column;gap:14px}
+.sp-sharebox[hidden]{display:none}
+.sp-sb-top{display:flex;align-items:center;justify-content:space-between;font-size:15px}
+.sp-sb-top button{border:0;background:none;color:#586B3A;font-size:20px;line-height:1;padding:2px 4px;cursor:pointer}
+.sp-sb-url{display:flex;gap:8px}
+.sp-sb-url span{flex:1;min-width:0;display:flex;align-items:center;min-height:36px;padding:0 10px;border-radius:8px;background:#F3F6EC;font-size:13px;color:#586B3A;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sp-sb-url button{flex-shrink:0;min-height:36px;padding:0 14px;border-radius:8px;border:0;background:#3B5020;color:#F4F7EE;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sp-sb-sites{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sp-sb-sites a{display:flex;align-items:center;justify-content:center;min-height:34px;border-radius:8px;border:1px solid #DDE3CF;font-size:12px;font-weight:700;color:#3B5020;text-decoration:none}
+@media (max-width: 900px){.sp-sharebox{right:16px}}
