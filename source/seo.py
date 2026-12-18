@@ -21,10 +21,10 @@ CITY_ZH = {"Hoboken": "霍博肯", "Montclair": "蒙特克莱尔", "Chatham": "�
 DESC = {
     "en": {"index.html": "Compare all {n} climbing gyms in NYC and North Jersey: day pass, rental shoes, student discounts, monthly memberships, initiation fees and how many visits a membership pays off after. Prices as listed by each gym, no ads.",
            "calendar.html": "Weekly climbing deals and community nights at NYC and New Jersey gyms: student days, BOGO passes, ladies nights, LGBTQ+ and BIPOC meetups.",
-           "contact.html": "Send a correction or update for Gym Topo, an independent, ad-free guide to climbing gyms in NYC and New Jersey."},
+           "contact.html": "Send a correction or update for " + SITE["brand"] + ", an independent, ad-free guide to climbing gyms in NYC and New Jersey."},
     "zh": {"index.html": "对比纽约市和北新泽西全部 {n} 家岩馆：日票、含租鞋价格、学生优惠、月会员、入会费，以及月会员几次回本。价格以各岩馆标价为准，无广告。",
            "calendar.html": "纽约和新泽西岩馆每周优惠和社群活动：学生日、日票买一送一、女士夜、LGBTQ+ 和 BIPOC 聚会。",
-           "contact.html": "给 Gym Topo 岩馆指南提交更正或更新。这是一份独立、无广告的纽约和新泽西岩馆指南。"}}
+           "contact.html": "给 " + SITE["brand_zh"] + "提交更正或更新。这是一份独立、无广告的纽约和新泽西岩馆指南。"}}
 ZH_TITLES = {"index.html": SITE["home_title_zh"],
              "calendar.html": "日历 · " + SITE["brand_zh"], "contact.html": "联系我们 · " + SITE["brand_zh"]}
 
@@ -91,7 +91,7 @@ class Site:
             '<link rel="alternate" hreflang="zh-Hans" href="%s">' % zh,
             '<link rel="alternate" hreflang="x-default" href="%s">' % en,
             '<meta property="og:type" content="website">',
-            '<meta property="og:site_name" content="Gym Topo">',
+            '<meta property="og:site_name" content="%s">' % H.escape(SITE["brand"]),
             '<meta property="og:title" content="%s">' % title,
             '<meta property="og:description" content="%s">' % d,
             '<meta property="og:url" content="%s">' % (zh if lang == "zh" else en),
@@ -101,7 +101,7 @@ class Site:
 
     def ld_json(self, lang, dst, title):
         graph = [
-            {"@type": "WebSite", "@id": BASE + "#site", "name": "Gym Topo", "alternateName": ["Gym Topo Climbing Gym Guide", "NYNJ Climbing Gym Guide", "岩馆指南 · 纽约新泽西"],
+            {"@type": "WebSite", "@id": BASE + "#site", "name": SITE["brand"], "alternateName": [SITE["brand"] + " Climbing Gym Guide", "NYNJ Climbing Gym Guide", "岩馆指南 · 纽约新泽西"],
              "url": BASE, "inLanguage": ["en", "zh-Hans"]},
             {"@type": "WebPage", "url": self.page_url(lang, dst), "name": H.unescape(title), "description": self.desc(lang, dst),
              "inLanguage": "zh-Hans" if lang == "zh" else "en", "isPartOf": {"@id": BASE + "#site"}, "dateModified": self.updated}]
@@ -207,7 +207,7 @@ class Site:
         """llms.txt: a short plain-Markdown map of the site for AI assistants (https://llmstxt.org)."""
         money = lambda v: "n/a" if v is None else "$%s" % (int(v) if float(v).is_integer() else v)
         mo, day, yr = self.upd
-        out = ["# Gym Topo: Climbing Gym Guide for NYC & North Jersey", "",
+        out = ["# %s: Climbing Gym Guide for %s" % (SITE["brand"], SITE["city_en"]), "",
                "> Independent, ad-free comparison of %d indoor climbing gyms in New York City and North New Jersey: "
                "day pass, rental shoes, student discounts, monthly memberships, initiation fees, how many visits a membership "
                "pays off after, and a weekly calendar of climbing deals and community nights. Prices are as listed by each gym "
@@ -330,8 +330,8 @@ def _llms_full(self):
     money = lambda v: "not listed" if v is None else "$%s" % (int(v) if float(v).is_integer() else v)
     def fee(f): return "varies" if f == -1 else ("$%s" % f if f else ("none" if f == 0 else "not listed"))
     mo, day, yr = self.upd
-    out = ["# Gym Topo: full data", "",
-           "> Every price and recurring event on Gym Topo (%s), as plain text. Prices are as listed by each gym "
+    out = ["# %s: full data" % SITE["brand"], "",
+           "> Every price and recurring event on " + SITE["brand"] + " (%s), as plain text. Prices are as listed by each gym "
            "(sales tax may apply), last checked %s %d, %d. A short version is at %sllms.txt." % (BASE, mo, day, yr, BASE), "",
            "Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. Each gym links to its own pricing page, "
            "which is the source for its numbers.", "", "## Gyms", ""]
@@ -376,8 +376,8 @@ Site.llms_full = _llms_full
 # ---- Student prices page (students.html, zh/students.html) -------------------
 # Built straight from the gym data (day passes) and STUDENT_MONTHLY (monthly memberships). Linked from the navigation.
 STUDENT_PAGE = "students.html"
-STUDENT_TITLES = {"en": "Climbing gym student discounts in NYC & New Jersey (2026) · Gym Topo",
-                  "zh": "纽约和新泽西攀岩馆学生优惠一览（2026）· Gym Topo 岩馆指南"}
+STUDENT_TITLES = {"en": "Climbing gym student discounts in NYC & New Jersey (2026) · " + SITE["brand"],
+                  "zh": "纽约和新泽西攀岩馆学生优惠一览（2026）· " + SITE["brand_zh"]}
 STUDENT_DESC = {"en": "Every climbing gym student discount in NYC and North Jersey, cheapest first: price, regular day pass, savings, and which days or ages it applies to.",
                 "zh": "纽约市和北新泽西所有岩馆的学生优惠，从便宜到贵：学生价、普通日票、能省多少，以及限哪天、限什么人。"}
 WEEKDAY_ZH = {"Monday": "周一", "Tuesday": "周二", "Wednesday": "周三", "Thursday": "周四", "Weekdays before 5pm": "工作日 5pm 前"}
