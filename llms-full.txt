@@ -15,7 +15,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $32; with rental shoes: $39
 - Student price: $27 (Ages 14–20, or students verified at the desk)
 - Monthly membership: $120; initiation fee: $80
-- Membership pays off after: 3.8 visits a month
+- Membership pays off: first month after 6.3 visits ((monthly price + initiation fee) ÷ day pass), then 3.8 visits a month (monthly price ÷ day pass)
 - Membership access: All 13 Bouldering Project gyms
 - Source: https://boulderingproject.com/location/gowanus/
 
@@ -28,7 +28,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $34; with rental shoes: $40
 - Student price: $29
 - Monthly membership: $125; initiation fee: $49
-- Membership pays off after: 3.7 visits a month
+- Membership pays off: first month after 5.1 visits ((monthly price + initiation fee) ÷ day pass), then 3.7 visits a month (monthly price ÷ day pass)
 - Membership access: This gym only
 - Source: https://qb.brooklynboulders.com/
 
@@ -41,7 +41,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $35; with rental shoes: $45
 - Student price: $19 (College or grad students, with a .edu email or student ID)
 - Monthly membership: $135; initiation fee: none
-- Membership pays off after: 3.9 visits a month
+- Membership pays off: after 3.9 visits a month (monthly price ÷ day pass)
 - Membership access: This gym only
 - Source: https://www.bkup.nyc/pricing
 
@@ -54,7 +54,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $35; with rental shoes: not listed
 - Student price: $26 (Ages 22 & under — age-based, not a student discount)
 - Monthly membership: $140; initiation fee: none
-- Membership pays off after: 4.0 visits a month
+- Membership pays off: after 4 visits a month (monthly price ÷ day pass)
 - Membership access: All CRG gyms
 - Source: https://centralrockgym.com/chelsea/
 
@@ -67,7 +67,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $35; with rental shoes: not listed
 - Student price: $26 (Ages 22 & under — age-based, not a student discount)
 - Monthly membership: $140; initiation fee: none
-- Membership pays off after: 4.0 visits a month
+- Membership pays off: after 4 visits a month (monthly price ÷ day pass)
 - Membership access: All CRG gyms
 - Source: https://centralrockgym.com/manhattan/
 
@@ -80,7 +80,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $30; with rental shoes: $36
 - Student price: none listed
 - Monthly membership: $128; initiation fee: $49
-- Membership pays off after: 4.3 visits a month
+- Membership pays off: first month after 5.9 visits ((monthly price + initiation fee) ÷ day pass), then 4.3 visits a month (monthly price ÷ day pass)
 - Membership access: This gym only. Members also get free entry to GP81 YTC (a separate youth training center at 218 Randolph St, open to the public Wed, Fri and Sun; guest day pass $30)
 - Source: https://www.gp-81.com/
 
@@ -93,7 +93,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $32; with rental shoes: $38
 - Student price: $27
 - Monthly membership: $130; initiation fee: $49
-- Membership pays off after: 4.1 visits a month
+- Membership pays off: first month after 5.6 visits ((monthly price + initiation fee) ÷ day pass), then 4.1 visits a month (monthly price ÷ day pass)
 - Membership access: Punch card this gym only
 - Source: https://bushwick.metrorock.com/bushwick-home
 
@@ -106,7 +106,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $39; with rental shoes: $46
 - Student price: $34 (Weekdays before 5pm, with student ID)
 - Monthly membership: $149; initiation fee: $49
-- Membership pays off after: 3.8 visits a month
+- Membership pays off: first month after 5.1 visits ((monthly price + initiation fee) ÷ day pass), then 3.8 visits a month (monthly price ÷ day pass)
 - Membership access: All Movement gyms (30+ in the US)
 - Source: https://movementgyms.com/gowanus/
 
@@ -119,7 +119,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $33; with rental shoes: $40
 - Student price: $28 (Weekdays before 5pm, with student ID)
 - Monthly membership: $125; initiation fee: $49
-- Membership pays off after: 3.8 visits a month
+- Membership pays off: first month after 5.3 visits ((monthly price + initiation fee) ÷ day pass), then 3.8 visits a month (monthly price ÷ day pass)
 - Membership access: All Movement gyms (30+ in the US)
 - Source: https://movementgyms.com/harlem/
 
@@ -132,7 +132,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $39; with rental shoes: $46
 - Student price: $34 (Weekdays before 5pm, with student ID)
 - Monthly membership: $149; initiation fee: $49
-- Membership pays off after: 3.8 visits a month
+- Membership pays off: first month after 5.1 visits ((monthly price + initiation fee) ÷ day pass), then 3.8 visits a month (monthly price ÷ day pass)
 - Membership access: All Movement gyms (30+ in the US)
 - Source: https://movementgyms.com/lic/
 
@@ -145,7 +145,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $38; with rental shoes: $44
 - Student price: none listed
 - Monthly membership: $155; initiation fee: $10
-- Membership pays off after: 4.1 visits a month
+- Membership pays off: first month after 4.3 visits ((monthly price + initiation fee) ÷ day pass), then 4.1 visits a month (monthly price ÷ day pass)
 - Membership access: All VITAL gyms
 - Source: https://vitalclimbinggym.com/brooklyn
 
@@ -158,7 +158,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $38; with rental shoes: $44
 - Student price: none listed
 - Monthly membership: $155; initiation fee: $10
-- Membership pays off after: 4.1 visits a month
+- Membership pays off: first month after 4.3 visits ((monthly price + initiation fee) ÷ day pass), then 4.1 visits a month (monthly price ÷ day pass)
 - Membership access: All VITAL gyms
 - Source: https://vitalclimbinggym.com/lower-east-side
 
@@ -171,7 +171,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $28; with rental shoes: $34
 - Student price: none listed
 - Monthly membership: $125; initiation fee: $10
-- Membership pays off after: 4.5 visits a month
+- Membership pays off: first month after 4.8 visits ((monthly price + initiation fee) ÷ day pass), then 4.5 visits a month (monthly price ÷ day pass)
 - Membership access: All VITAL gyms
 - Source: https://vitalclimbinggym.com/wh-ues
 
@@ -184,7 +184,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $28; with rental shoes: $34
 - Student price: none listed
 - Monthly membership: $125; initiation fee: $10
-- Membership pays off after: 4.5 visits a month
+- Membership pays off: first month after 4.8 visits ((monthly price + initiation fee) ÷ day pass), then 4.5 visits a month (monthly price ÷ day pass)
 - Membership access: All VITAL gyms
 - Source: https://vitalclimbinggym.com/wh-ues
 
@@ -197,7 +197,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $28; with rental shoes: $33
 - Student price: $18 (College students, Tuesdays and Thursdays)
 - Monthly membership: $87; initiation fee: $35
-- Membership pays off after: 3.1 visits a month
+- Membership pays off: first month after 4.4 visits ((monthly price + initiation fee) ÷ day pass), then 3.1 visits a month (monthly price ÷ day pass)
 - Membership access: This gym only
 - Source: https://goatclimbinggym.com/plan-a-visit/pricing/
 
@@ -210,7 +210,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $28; with rental shoes: $34
 - Student price: $14 (Wednesdays only (student day))
 - Monthly membership: $89; initiation fee: none
-- Membership pays off after: 3.2 visits a month
+- Membership pays off: after 3.2 visits a month (monthly price ÷ day pass)
 - Membership access: Gravity Vault gyms
 - Source: https://gravityvault.com/locations/chatham-nj/pricing
 
@@ -223,7 +223,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $30; with rental shoes: $36
 - Student price: $15 (Wednesdays only (student day))
 - Monthly membership: $95; initiation fee: none
-- Membership pays off after: 3.2 visits a month
+- Membership pays off: after 3.2 visits a month (monthly price ÷ day pass)
 - Membership access: Gravity Vault gyms
 - Source: https://gravityvault.com/locations/hoboken-nj/pricing
 
@@ -236,7 +236,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $28; with rental shoes: $34
 - Student price: $14 (Wednesdays only (student day))
 - Monthly membership: $89; initiation fee: none
-- Membership pays off after: 3.2 visits a month
+- Membership pays off: after 3.2 visits a month (monthly price ÷ day pass)
 - Membership access: Gravity Vault gyms
 - Source: https://gravityvault.com/locations/montclair-nj/pricing
 
@@ -249,7 +249,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $28; with rental shoes: $34
 - Student price: $14 (Wednesdays only (student day))
 - Monthly membership: $89; initiation fee: none
-- Membership pays off after: 3.2 visits a month
+- Membership pays off: after 3.2 visits a month (monthly price ÷ day pass)
 - Membership access: Gravity Vault gyms
 - Source: https://gravityvault.com/locations/upper-saddle-river-nj/pricing
 
@@ -262,7 +262,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $23; with rental shoes: $30
 - Student price: $20 (Full-time students only)
 - Monthly membership: $90; initiation fee: $50
-- Membership pays off after: 3.9 visits a month
+- Membership pays off: first month after 6.1 visits ((monthly price + initiation fee) ÷ day pass), then 3.9 visits a month (monthly price ÷ day pass)
 - Membership access: This gym only
 - Source: https://methodclimb.com/pricing
 
@@ -275,7 +275,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $24; with rental shoes: $30
 - Student price: $12 (Mondays only (student day))
 - Monthly membership: $86; initiation fee: none
-- Membership pays off after: 3.6 visits a month
+- Membership pays off: after 3.6 visits a month (monthly price ÷ day pass)
 - Membership access: This gym only
 - Source: https://njrockgym.com/
 
@@ -288,7 +288,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Day pass: $22; with rental shoes: $27
 - Student price: $14 (College night, Thursdays from 4pm)
 - Monthly membership: $65; initiation fee: $20
-- Membership pays off after: 3.0 visits a month
+- Membership pays off: first month after 3.9 visits ((monthly price + initiation fee) ÷ day pass), then 3 visits a month (monthly price ÷ day pass)
 - Membership access: This gym only
 - Source: https://randolphclimbingcenter.com/
 

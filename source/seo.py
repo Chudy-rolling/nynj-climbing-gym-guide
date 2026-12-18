@@ -63,6 +63,30 @@ class Site:
             return {"@type": "GeoCoordinates", "latitude": g[14], "longitude": g[15]}
         return None
 
+    @staticmethod
+    def payoff(g):
+        """Visits that pay off a membership, as on the map card: (first month incl. initiation fee or None, every month after).
+        The fee counts only when it is a number above 0; "varies" (-1) and none count as no fee."""
+        mon, day, fee = g[6], g[4], g[11]
+        if not mon or not day: return None, None
+        r = lambda v: (lambda x: int(x) if float(x).is_integer() else x)(round(v * 10 + 1e-9) / 10)
+        first = r((mon + fee) / day) if isinstance(fee, (int, float)) and fee > 0 else None
+        return first, r(mon / day)
+
+    def payoff_ld(self, g):
+        first, after = self.payoff(g)
+        if after is None: return {}
+        props = []
+        if first is not None:
+            props.append({"@type": "PropertyValue", "name": "Visits to pay off a membership, first month", "value": first,
+                          "description": "(monthly price + initiation fee) ÷ day pass price"})
+            props.append({"@type": "PropertyValue", "name": "Visits to pay off a membership, each month after", "value": after,
+                          "description": "monthly price ÷ day pass price"})
+        else:
+            props.append({"@type": "PropertyValue", "name": "Visits to pay off a membership, each month", "value": after,
+                          "description": "monthly price ÷ day pass price"})
+        return {"additionalProperty": props}
+
     def postal(self, g):
         full, street, city, state, zp = self.addr(g)
         a = {"@type": "PostalAddress", "addressLocality": city or g[1].rsplit(", ", 1)[0], "addressRegion": state or g[1].rsplit(", ", 1)[1], "addressCountry": "US"}
@@ -119,7 +143,7 @@ class Site:
                 if g[6] is not None: offers.append({"@type": "Offer", "name": "Monthly membership", "price": g[6], "priceCurrency": "USD"})
                 items.append({"@type": "ListItem", "position": i + 1, "item": {
                     "@type": "ExerciseGym", "name": g[0], "url": self.url.get(g[0]), "description": g[12],
-                    "address": self.postal(g), "hasMap": self.map_url(g), **({"geo": self.geo(g)} if self.geo(g) else {}),
+                    "address": self.postal(g), "hasMap": self.map_url(g), **self.payoff_ld(g), **({"geo": self.geo(g)} if self.geo(g) else {}),
                     "makesOffer": offers}})
             graph.append({"@type": "ItemList", "name": "Climbing gyms in NYC and North Jersey", "numberOfItems": len(items), "itemListElement": items})
         if dst == "calendar.html":
@@ -148,15 +172,18 @@ class Site:
             if f: return "$%s" % f
             return t("None") if f == 0 else t("None listed")
 
-        cols = (["岩馆", "地区", "地址", "攀岩类型", "日票", "含租鞋", "学生价", "月会员", "入会费", "月会员回本次数"] if zh else
-                ["Gym", "Area", "Address", "Climbing", "Day pass", "With rental shoes", "Student", "Monthly", "Initiation fee", "Pays off after"])
+        cols = (["岩馆", "地区", "地址", "攀岩类型", "日票", "含租鞋", "学生价", "月会员", "入会费", "回本次数"] if zh else
+                ["Gym", "Area", "Address", "Climbing", "Day pass", "With rental shoes", "Student", "Monthly", "Initiation fee", "Pays off"])
         rows = []
         order = sorted(self.gyms, key=lambda g: (g[2] != "NY", g[4] if g[4] is not None else 999, g[0]))
         for g in order:
             name, ar, _, first, day, stu, mon = g[:7]
             cond = self.cond.get(name) if stu is not None else None
             stu_cell = money(stu) + ("<small>%s</small>" % H.escape(t(cond)) if cond else "")
-            be = ((("%s 次" if zh else "%s visits") % round(mon / day, 1)) if mon and day else "—")
+            p1, p2 = self.payoff(g)
+            if p2 is None: be = "—"
+            elif p1 is None: be = ("回本次数：每月 %s 次" if zh else "Pays off after: %s visits/mo") % p2
+            else: be = ("首月回本：%s 次<br>之后每月回本：%s 次" if zh else "Pays off, 1st mo: %s visits<br>Pays off, after: %s visits/mo") % (p1, p2)
             rows.append('<tr><th scope="row"><a href="%s" rel="noopener">%s</a></th><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
                 H.escape(self.url.get(name, "#")), H.escape(name), H.escape(area(ar)), H.escape(self.addr(g)[0] or "—"), H.escape(climb(g[12])),
                 money(day), money(first), stu_cell, money(mon), H.escape(fee(g[11])), be))
@@ -173,13 +200,13 @@ class Site:
             title = "全部 %d 家岩馆价格一览" % len(self.gyms)
             intro = ("纽约市 %d 家、北新泽西 %d 家岩馆的日票、学生价和会员价格，数据更新于 %d 年 %d 月 %d 日。"
                      "纽约市日票最便宜的是 %s（$%s），新泽西日票最便宜的是 %s（$%s）。"
-                     "价格以各岩馆标价为准，可能另加销售税；“月会员回本次数”= 月会员价 ÷ 日票价。") % (
+                     "价格以各岩馆标价为准，可能另加销售税；有入会费时，“首月回本”=（月会员价 + 入会费）÷ 日票价，“之后每月回本”= 月会员价 ÷ 日票价；没有入会费（或金额不一）时只算月会员价 ÷ 日票价。") % (
                 n_ny, n_nj, yr, MON[mo], day, nyc[0], nyc[1], nj[0], nj[1])
         else:
             title = "All %d gyms at a glance" % len(self.gyms)
             intro = ("Day pass, student and membership prices for %d climbing gyms in NYC and %d in North Jersey, updated %s %d, %d. "
                      "The cheapest day pass in NYC is at %s ($%s); in New Jersey it is at %s ($%s). "
-                     "Prices are as listed by each gym and sales tax may apply. “Pays off after” is the monthly price divided by the day pass price.") % (
+                     "Prices are as listed by each gym and sales tax may apply. Where there is an initiation fee, “Pays off, 1st mo” is (monthly price + initiation fee) ÷ day pass, and “Pays off, after” is the monthly price ÷ day pass. With no fee (or one that varies), “Pays off after” is the monthly price ÷ day pass.") % (
                 n_ny, n_nj, mo, day, yr, nyc[0], nyc[1], nj[0], nj[1])
         return "\n".join([
             '<section id="all-gyms" class="gymtab%s" aria-labelledby="all-gyms-h">' % ("" if SHOW_PRICE_TABLE else " gymtab-hidden"),
@@ -345,7 +372,9 @@ def _llms_full(self):
                 "- Day pass: %s; with rental shoes: %s" % (money(g[4]), money(g[3])),
                 "- Student price: %s" % (money(g[5]) + (" (%s)" % cond if cond and g[5] is not None else "") if g[5] is not None else "none listed"),
                 "- Monthly membership: %s; initiation fee: %s" % (money(g[6]), fee(g[11])),
-                "- Membership pays off after: %s" % ("%s visits a month" % round(g[6] / g[4], 1) if g[6] and g[4] else "n/a"),
+                "- Membership pays off: %s" % (lambda f, a: "n/a" if a is None else (
+                    "after %s visits a month (monthly price ÷ day pass)" % a if f is None else
+                    "first month after %s visits ((monthly price + initiation fee) ÷ day pass), then %s visits a month (monthly price ÷ day pass)" % (f, a)))(*self.payoff(g)),
                 "- Membership access: %s" % g[8],
                 "- Source: %s" % self.url.get(g[0], "n/a"), ""]
     out += ["## Recurring deals and community nights", ""]
