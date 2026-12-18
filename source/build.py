@@ -1,7 +1,7 @@
 import re, sys, os, shutil, hashlib
 SRC, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
-TITLES = {"index.html": "NYNJ Climbing Gym Guide · Find your climbing gym in NYC &amp; New Jersey", "calendar.html": "Calendar · NYNJ Climbing Gym Guide", "contact.html": "Contact · NYNJ Climbing Gym Guide"}
+TITLES = {"index.html": "Gym Topo · Climbing Gym Guide for NYC &amp; North Jersey", "calendar.html": "Calendar · Gym Topo NYC &amp; North Jersey", "contact.html": "Contact · Gym Topo NYC &amp; North Jersey"}
 PAGES = {"WallColor.dc.html": "index.html", "Calendar.dc.html": "calendar.html", "Contact.dc.html": "contact.html"}
 TALLY = '''<div style="background: #FFFFFF; border: 1px solid #DDE3CF; border-radius: 12px; padding: 20px 28px; align-self: start">
       <iframe id="tally-form" data-tally-src="https://tally.so/embed/GervML?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Help update the NYNJ Climbing Gym Guide"></iframe>

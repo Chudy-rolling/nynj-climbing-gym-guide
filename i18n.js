@@ -1,4 +1,4 @@
-/* Language switch (English / 中文) and small layout helpers for the NYNJ Climbing Gym Guide. */
+/* Language switch (English / 中文) and small layout helpers for Gym Topo. */
 (function () {
   // English pages live at the site root, Chinese pages under /zh/ (separate addresses, so search engines and AI see both).
   var isZh = /\/zh\/[^\/]*$/.test(location.pathname);
@@ -24,7 +24,8 @@
     // header and shared
     "中文": "EN",
     "Map": "地图", "Calendar": "日历", "Student discounts": "学生优惠", "Contact": "联系我们",
-    "NYNJ Climbing Gym Guide": "纽约新泽西岩馆指南",
+    "Gym Topo": "Gym Topo 岩馆指南",
+    "NYC & North Jersey": "纽约 · 北新泽西",
     // map page
     "Find your climbing gym in NYC & New Jersey": "找到适合你的纽约和新泽西岩馆",
     "Where": "地区", "Anywhere": "全部", "NYC": "纽约市", "New Jersey": "新泽西",
@@ -139,9 +140,9 @@
     return s.replace(/day pass \$/, "日票 $").split(", ").map(function (p) { return tr(p); }).join("，");
   }
   var PAGE_TITLES = {
-    "NYNJ Climbing Gym Guide · Find your climbing gym in NYC & New Jersey": "纽约新泽西岩馆指南 · 找到适合你的岩馆",
-    "Calendar · NYNJ Climbing Gym Guide": "日历 · 纽约新泽西岩馆指南",
-    "Contact · NYNJ Climbing Gym Guide": "联系我们 · 纽约新泽西岩馆指南"
+    "Gym Topo · Climbing Gym Guide for NYC & North Jersey": "Gym Topo 岩馆指南 · 纽约新泽西",
+    "Calendar · Gym Topo NYC & North Jersey": "日历 · Gym Topo 岩馆指南",
+    "Contact · Gym Topo NYC & North Jersey": "联系我们 · Gym Topo 岩馆指南"
   };
   var enTitle = null;
 
