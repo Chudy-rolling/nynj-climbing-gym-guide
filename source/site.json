@@ -1,0 +1,11 @@
+{
+  "_note": "Everything that names the city lives here. To retarget the site, change these values and rebuild. Designs in source/design keep the literal English text; prepare.py swaps it for these values.",
+  "brand": "Gym Topo",
+  "brand_zh": "Gym Topo 岩馆指南",
+  "city_en": "NYC & North Jersey",
+  "city_zh": "纽约 · 北新泽西",
+  "home_h1_en": "Find your climbing gym in NYC & New Jersey",
+  "home_h1_zh": "找到适合你的纽约和新泽西岩馆",
+  "home_title_en": "Gym Topo · Climbing Gym Guide for NYC & North Jersey",
+  "home_title_zh": "Gym Topo 岩馆指南 · 纽约新泽西"
+}

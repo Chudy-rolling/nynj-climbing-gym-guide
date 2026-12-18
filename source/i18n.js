@@ -24,10 +24,10 @@
     // header and shared
     "中文": "EN",
     "Map": "地图", "Calendar": "日历", "Student discounts": "学生优惠", "Contact": "联系我们",
-    "Gym Topo": "Gym Topo 岩馆指南",
-    "NYC & North Jersey": "纽约 · 北新泽西",
+    "__BRAND__": "__BRAND_ZH__",
+    "__CITY_EN__": "__CITY_ZH__",
     // map page
-    "Find your climbing gym in NYC & New Jersey": "找到适合你的纽约和新泽西岩馆",
+    "__HOME_H1_EN__": "__HOME_H1_ZH__",
     "Where": "地区", "Anywhere": "全部", "NYC": "纽约市", "New Jersey": "新泽西",
     "Filters": "筛选", "Day pass": "日票", "Gyms with": "筛选", "Ropes": "有绳索攀岩", "Student discount*": "有学生优惠*", "No initiation fee": "无入会费",
     "* Some student discounts only apply on certain days or to certain ages. Tap a gym to see the terms.": "* 部分学生优惠只限特定日期或年龄，点开岩馆可看具体条件。",
@@ -140,9 +140,9 @@
     return s.replace(/day pass \$/, "日票 $").split(", ").map(function (p) { return tr(p); }).join("，");
   }
   var PAGE_TITLES = {
-    "Gym Topo · Climbing Gym Guide for NYC & North Jersey": "Gym Topo 岩馆指南 · 纽约新泽西",
-    "Calendar · Gym Topo NYC & North Jersey": "日历 · Gym Topo 岩馆指南",
-    "Contact · Gym Topo NYC & North Jersey": "联系我们 · Gym Topo 岩馆指南"
+    "__HOME_TITLE_EN__": "__HOME_TITLE_ZH__",
+    "Calendar · __BRAND__ __CITY_EN__": "日历 · __BRAND_ZH__",
+    "Contact · __BRAND__ __CITY_EN__": "联系我们 · __BRAND_ZH__"
   };
   var enTitle = null;
 

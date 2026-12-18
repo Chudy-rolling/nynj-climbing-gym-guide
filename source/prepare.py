@@ -1,12 +1,19 @@
 """Turn the design files (*.dc.html from the Claude Design canvas) into the site's page sources."""
-import re, sys, os
+import re, sys, os, json, html
 SRC, OUT = sys.argv[1], sys.argv[2]
+CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.json"), encoding="utf-8"))
+E = lambda t: html.escape(t, quote=False)
+# Literal text in the designs that the config replaces (the canvas keeps the literal text).
+CFG_SWAPS = [("Gym Topo<span class=\"brand-sub\"", E(CFG["brand"]) + "<span class=\"brand-sub\""), (">NYC &amp; North Jersey</span>", ">" + E(CFG["city_en"]) + "</span>"),
+             ("Find your climbing gym in NYC &amp; New Jersey", E(CFG["home_h1_en"]))]
 os.makedirs(OUT, exist_ok=True)
 def sub(s, old, new, f):
     assert s.count(old) == 1, (f, old[:70], s.count(old))
     return s.replace(old, new)
 for f in ["WallColor.dc.html", "Calendar.dc.html", "Contact.dc.html"]:
     s = open(os.path.join(SRC, f), encoding="utf-8").read()
+    for a, b in CFG_SWAPS:
+        s = s.replace(a, b)
     s = re.sub(r'^<div style="width: 1280px; (min-)?height: \d+px;', '<div class="pg" style="width: 1280px; height: auto;', s, count=1, flags=re.M)
     s = s.replace('<header style="', '<header class="hd" style="', 1).replace('<nav style="', '<nav class="nav" style="', 1)
     s = s.replace('  </header>', '    <a class="lang" href="#" data-lang-toggle style="font-size: 14px; font-weight: 700; color: #3B5020; text-decoration: none; border: 1.5px solid #3B5020; border-radius: 999px; padding: 4px 12px">中文</a>\n  </header>', 1)

@@ -4,6 +4,8 @@ AI crawlers and many search bots do not run JavaScript, so everything they shoul
 (the gym prices) is also written into the HTML here, in English and in Chinese.
 """
 import re, os, json, html as H
+import json as _json, os as _os
+SITE = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "site.json"), encoding="utf-8"))
 
 BASE = "https://chudy-rolling.github.io/nynj-climbing-gym-guide/"
 # The price table under the map stays in the HTML for search engines and AI assistants either way.
@@ -23,8 +25,8 @@ DESC = {
     "zh": {"index.html": "对比纽约市和北新泽西全部 {n} 家岩馆：日票、含租鞋价格、学生优惠、月会员、入会费，以及月会员几次回本。价格以各岩馆标价为准，无广告。",
            "calendar.html": "纽约和新泽西岩馆每周优惠和社群活动：学生日、日票买一送一、女士夜、LGBTQ+ 和 BIPOC 聚会。",
            "contact.html": "给 Gym Topo 岩馆指南提交更正或更新。这是一份独立、无广告的纽约和新泽西岩馆指南。"}}
-ZH_TITLES = {"index.html": "Gym Topo 岩馆指南 · 纽约新泽西",
-             "calendar.html": "日历 · Gym Topo 岩馆指南", "contact.html": "联系我们 · Gym Topo 岩馆指南"}
+ZH_TITLES = {"index.html": SITE["home_title_zh"],
+             "calendar.html": "日历 · " + SITE["brand_zh"], "contact.html": "联系我们 · " + SITE["brand_zh"]}
 
 
 class Site:
@@ -560,7 +562,7 @@ def _student_page(self, lang):
 </body>
 </html>
 """ % ("zh-Hans" if zh else "en", E(title), head, P, P, P,
-       ("Gym Topo 岩馆指南" if zh else "Gym Topo") + '<span class="brand-sub">%s</span>' % ("纽约 · 北新泽西" if zh else "NYC &amp; North Jersey"), "地图" if zh else "Map", "学生优惠" if zh else "Student discounts", "日历" if zh else "Calendar",
+       (SITE["brand_zh"] if zh else SITE["brand"]) + '<span class="brand-sub">%s</span>' % (SITE["city_zh"] if zh else SITE["city_en"].replace("&", "&amp;")), "地图" if zh else "Map", "学生优惠" if zh else "Student discounts", "日历" if zh else "Calendar",
        "联系我们" if zh else "Contact", toggle, "en" if zh else "zh-Hans", "EN" if zh else "中文",
        h1, E(upd), short, E(h_tab), "".join('<th scope="col">%s</th>' % E(c) for c in cols), "\n".join(rows), E(note),
        E(h_mon), "".join('<th scope="col">%s</th>' % E(c) for c in mcols), "\n".join(mrows), E(mnote), mp1, mp2,
