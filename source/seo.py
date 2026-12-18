@@ -382,7 +382,7 @@ WEEKDAY_ZH = {"Monday": "周一", "Tuesday": "周二", "Wednesday": "周三", "T
 
 
 
-# Student and youth monthly memberships. Not part of the G array: checked by hand on each gym's own website on Dec 12, 2026.
+# Student and youth monthly memberships. Not part of the G array: checked by hand on each gym's own website on Dec 14, 2026.
 # (name, url, area EN, area ZH, student monthly, regular monthly, who qualifies EN, who qualifies ZH)
 STUDENT_MONTHLY = [
     ("Randolph Climbing Center", "https://randolphclimbingcenter.com/", "Randolph, NJ", "新泽西 Randolph", 60, 65,
@@ -393,15 +393,25 @@ STUDENT_MONTHLY = [
      "Age-based: under 23 (also 65+, emergency workers, veterans). 2-month minimum, $35 initiation fee", "按年龄：23 岁以下（65 岁以上、急救人员、退伍军人也适用）。至少 2 个月，入会费 $35"),
     ("Gravity Vault Chatham, Montclair, Upper Saddle River", "https://gravityvault.com/locations/chatham-nj/pricing", "NJ", "新泽西", 85, 89,
      "Age-based: 20 & under. 1 to 12 month contract", "按年龄：20 岁及以下，合约 1 至 12 个月"),
+    ("Movement Harlem", "https://movementgyms.com/harlem/", "Manhattan, NY", "纽约曼哈顿", 89, 125,
+     "Full-time college or grad students (also under 18). Proof within 21 days, then every year. $49 initiation fee. Rate follows your home gym: climb more often at Gowanus or LIC and it moves to $125", "全日制本科生或研究生（以及 18 岁以下）。21 天内交证明，每年复核。入会费 $49。主场按到访最多的店算，常去 Gowanus 或 LIC 会变成 $125"),
     ("Gravity Vault Hoboken", "https://gravityvault.com/locations/hoboken-nj/pricing", "Hoboken, NJ", "新泽西 Hoboken", 90, 95,
      "Age-based: 20 & under. 1 to 12 month contract", "按年龄：20 岁及以下，合约 1 至 12 个月"),
     ("Bouldering Project Brooklyn", "https://boulderingproject.com/gowanus-pricing-membership/", "Brooklyn, NY", "纽约布鲁克林", 99, 120,
-     "Age-based: 14 to 20. $80 activation fee. A separate student discount exists but its price is not listed", "按年龄：14–20 岁，激活费 $80。另有学生优惠，但官网没写金额"),
+     "Age-based: 14 to 20. $80 activation fee. A separate student rate exists but its price is not listed", "按年龄：14–20 岁，激活费 $80。另有学生优惠，但官网没写金额"),
+    ("VITAL West Harlem & Upper East Side", "https://vitalclimbinggym.com/wh-ues", "Manhattan, NY", "纽约曼哈顿", 100, 125,
+     "High school, college or grad students, with a current class schedule. Sign up at the desk. At least half your visits must be at West Harlem or Upper East Side",
+     "高中生、本科生、研究生，需带当前课表，在前台办理。至少一半到访在 West Harlem 或 Upper East Side"),
     ("Brooklyn Boulders Queensbridge", "https://qb.brooklynboulders.com/products/student-monthly-membership", "Queens, NY", "纽约皇后区", 115, 125,
      "Students verified online. Re-verify every 6 months. $49 activation fee", "在线验证学生身份，每 6 个月重新验证，激活费 $49"),
     ("MetroRock Bushwick", "https://bushwick.metrorock.com/membership", "Brooklyn, NY", "纽约布鲁克林", 115, 130,
      "Students, teachers, military, first responders, healthcare workers. 3-month commitment, $49 initiation fee", "学生、教师、军人、急救人员、医护人员。至少 3 个月，入会费 $49"),
+    ("Movement Gowanus", "https://movementgyms.com/gowanus/", "Brooklyn, NY", "纽约布鲁克林", 125, 149, "Full-time college or grad students (also under 18). Proof within 21 days, then every year. $49 initiation fee", "全日制本科生或研究生（以及 18 岁以下）。21 天内交证明，每年复核。入会费 $49"),
+    ("Movement LIC", "https://movementgyms.com/lic/", "Queens, NY", "纽约皇后区", 125, 149, "Full-time college or grad students (also under 18). Proof within 21 days, then every year. $49 initiation fee", "全日制本科生或研究生（以及 18 岁以下）。21 天内交证明，每年复核。入会费 $49"),
 ]
+# Gyms in G that a STUDENT_MONTHLY row covers: they have a student discount even without a student day pass,
+# so they stay off the "no student discount" list.
+STUDENT_MONTHLY_GYMS = {"VITAL West Harlem", "VITAL Upper East Side"}
 
 STUDENT_SHARE_ICON = ('<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
                       'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M7 8l5-5 5 5"></path>'
@@ -440,7 +450,8 @@ def _student_page(self, lang):
     E = H.escape
     P = "../" if zh else ""
     st = sorted([g for g in self.gyms if g[5] is not None], key=lambda g: (g[5], g[0]))
-    none = [g[0] for g in self.gyms if g[5] is None]
+    none = [g[0] for g in self.gyms if g[5] is None and g[0] not in STUDENT_MONTHLY_GYMS]
+    n_disc = len(self.gyms) - len(none)  # gyms with a student day pass, or a student monthly membership in STUDENT_MONTHLY
     by = {g[0]: g for g in self.gyms}
     mo, day, yr = self.upd
     rng = lambda xs: "$%d" % min(xs) if min(xs) == max(xs) else "$%d–%d" % (min(xs), max(xs))
@@ -471,34 +482,35 @@ def _student_page(self, lang):
     if zh:
         h1 = "纽约和新泽西攀岩馆学生优惠一览（2026）"
         upd = "数据更新于 %d 年 %d 月 %d 日 · 价格来自各岩馆官网" % (yr, MON[mo], day)
-        short = ("<b>简单说：</b>%d 家岩馆里有 %d 家列出了学生优惠或按年龄的优惠。最便宜的是 %s，%s $%d。"
-                 "纽约市的学生日票在 %s 之间，而且大多有条件，比如 Movement 只限工作日 5pm 前。"
-                 "%s 没有列出学生优惠。") % (len(self.gyms), len(st), E(cheapest[0]), E(t(self.cond.get(cheapest[0], ""))).replace("（学生日）", ""), cheapest[5], rng(nyc), E("、".join(none)))
+        short = ("<b>简单说：</b>%d 家岩馆里有 %d 家列出了学生优惠或按年龄的优惠。最便宜的是 New Jersey Rock Gym，周一 $12；Gravity Vault 周三 $14–15。"
+                 "纽约市的学生日票在 %s 之间，而且大多有条件：Movement 只限工作日 5pm 前，Bouldering Project 限 14–20 岁或经验证的学生。"
+                 "VITAL 和 GP81 都没有学生日票。") % (len(self.gyms), n_disc, rng(nyc))
         h_tab, h_days, h_none = "所有学生优惠，从便宜到贵", "按星期几找学生日", "没有列出学生优惠的岩馆"
         cols = ["岩馆", "地区", "学生日票", "普通日票", "省下", "限哪天、限什么人"]
         note = "价格以各岩馆标价为准，可能另加销售税。记得带学生证，出发前请查看岩馆官网。"
         none_p = "%s。其中一些岩馆有其他优惠，可以在日历页查看。" % E("、".join(none))
         h_mon = "学生月会员，从便宜到贵"
         mcols = ["岩馆", "地区", "学生月费", "普通月费", "省下", "谁能用"]
-        mnote = "价格以各岩馆 2026 年 12 月 12 日官网标价为准，可能另加销售税。“省下”是和该岩馆普通月费相比。"
-        mp1 = "<b>有学生优惠，但官网没写金额：</b>Movement Gowanus、Harlem、LIC（全日制本科生和研究生，入会后 21 天内交证明）和 Method Climbing（全日制学生）。请向岩馆询问当前价格。"
-        mp2 = "<b>没有列出学生月会员优惠：</b>VITAL（四家）、GP81、Central Rock Gym（两家）和 New Jersey Rock Gym。"
+        mnote = "价格以各岩馆 2026 年 12 月 14 日官网标价为准，可能另加销售税。“省下”是和该岩馆普通月费相比。"
+        mp1 = "<b>有学生优惠，但官网没写金额：</b>Method Climbing（全日制学生）。请向岩馆询问当前价格。"
+        mp2 = "<b>没有列出学生月会员优惠：</b>VITAL Brooklyn 和 Lower East Side、GP81、Central Rock Gym（两家）和 New Jersey Rock Gym。"
         links = '<a href="index.html">在地图上对比全部岩馆</a> · <a href="calendar.html">查看本周优惠日历</a>'
     else:
         h1 = "Climbing gym student discounts in NYC &amp; New Jersey (2026)"
         upd = "Data updated %s %d, %d · Prices from each gym's own website" % (mo, day, yr)
-        short = ("<b>In short:</b> %d of %d gyms list a student or age-based discount. The cheapest is %s at $%d (%s). "
-                 "In NYC, student day passes run %s and most come with conditions; Movement's only applies on weekdays before 5pm. "
-                 "%s list no student discount.") % (len(st), len(self.gyms), E(cheapest[0]), cheapest[5], E((self.cond.get(cheapest[0]) or "terms not listed").replace(" (student day)", ", on its student day")), rng(nyc), E(", ".join(none)))
+        short = ("<b>In short:</b> %d of %d gyms list a student or age-based discount. The cheapest is New Jersey Rock Gym at $12 on Mondays, "
+                 "and Gravity Vault charges $14–15 on Wednesdays. In NYC, student day passes run %s, and most come with conditions: "
+                 "Movement's only applies on weekdays before 5pm, and Bouldering Project's is for ages 14–20 or verified students. "
+                 "No VITAL or GP81 location has a student day pass.") % (n_disc, len(self.gyms), rng(nyc))
         h_tab, h_days, h_none = "Every student discount, cheapest first", "Student days by weekday", "No student discount listed"
         cols = ["Gym", "Area", "Student day pass", "Regular day pass", "You save", "When and who"]
         note = "Prices as listed by each gym; sales tax may apply. Bring a student ID, and check the gym's page before you go."
         none_p = "%s. Some of them run other deals, which show up on the calendar." % E(", ".join(none))
         h_mon = "Student monthly memberships, cheapest first"
         mcols = ["Gym", "Area", "Student monthly", "Regular monthly", "You save", "Who qualifies"]
-        mnote = "Prices as listed by each gym on Dec 12, 2026; sales tax may apply. \"You save\" compares with the gym's regular monthly price."
-        mp1 = "<b>Student discount offered, price not listed:</b> Movement Gowanus, Harlem and LIC (full-time undergrad and grad students, proof within 21 days of joining) and Method Climbing (full-time students). Ask the gym for the current rate."
-        mp2 = "<b>No student monthly discount listed:</b> VITAL (all four), GP81, Central Rock Gym (both) and New Jersey Rock Gym."
+        mnote = "Prices as listed by each gym on Dec 14, 2026; sales tax may apply. \"You save\" compares with the gym's regular monthly price."
+        mp1 = "<b>Student discount offered, price not listed:</b> Method Climbing (full-time students). Ask the gym for the current rate."
+        mp2 = "<b>No student monthly discount listed:</b> VITAL Brooklyn and Lower East Side, GP81, Central Rock Gym (both) and New Jersey Rock Gym."
         links = '<a href="index.html">Compare every gym on the map</a> · <a href="calendar.html">See this week\'s deals</a>'
     title = STUDENT_TITLES[lang]
     toggle = ("../" if zh else "zh/") + STUDENT_PAGE
