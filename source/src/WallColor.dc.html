@@ -115,7 +115,10 @@ button{cursor:pointer}
               <span style="color: #586B3A">Student</span><b>{{ sel.student }}</b>
               <span style="color: #586B3A">Monthly</span><b>{{ sel.monthly }}</b>
               <span style="color: #586B3A">Initiation fee</span><b>{{ sel.fee }}</b>
-              <span style="color: #586B3A">Pays off after</span><b>{{ sel.be }}</b>
+              <span style="color: #586B3A">{{ sel.beLabel }}</span><b>{{ sel.be }}</b>
+              <sc-if value="{{ hasBe2 }}" hint-placeholder-val="{{ true }}">
+                <span style="color: #586B3A">Pays off, after</span><b>{{ sel.be2 }}</b>
+              </sc-if>
             </div>
             <sc-if value="{{ hasCond }}" hint-placeholder-val="{{ false }}">
               <p style="margin: 0; font-size: 12px; line-height: 1.4; color: #586B3A">* Student discount: {{ sel.cond }}</p>
@@ -170,18 +173,20 @@ const G = [["Movement Gowanus","Brooklyn, NY","NY",46,39,34,149,1,"All Movement 
     const tipStyle = h ? "position: absolute; left: " + hp[0] + "%; top: calc(" + hp[1] + "% - " + (hp[2] / 2 + 8) + "px); transform: translate(-50%, -100%); background: #3B5020; color: #F4F7EE; font-size: 13px; font-weight: 700; padding: 5px 9px; border-radius: 6px; white-space: nowrap; pointer-events: none; z-index: 5" : "";
     const s = sel ? G[sel - 1] : null;
     const money = v => v == null ? "—" : "$" + (Number.isInteger(v) ? v : v.toFixed(2));
+    const visits = v => Math.round(v * 10) / 10;
+    const fee1 = g => g && g[6] && g[11] > 0;
     const COND = { "Movement Gowanus": "Weekdays before 5pm, with student ID", "Movement Harlem": "Weekdays before 5pm, with student ID", "Movement LIC": "Weekdays before 5pm, with student ID", "Bouldering Project Brooklyn": "Ages 14–20, or students verified at the desk", "Central Rock Gym Manhattan": "Ages 22 & under — age-based, not a student discount", "Central Rock Gym Chelsea": "Ages 22 & under — age-based, not a student discount", "Brooklyn Uprising (BK UP)": "College or grad students, with a .edu email or student ID", "Gravity Vault Hoboken": "Wednesdays only (student day)", "Gravity Vault Montclair": "Wednesdays only (student day)", "Gravity Vault Chatham": "Wednesdays only (student day)", "Gravity Vault Upper Saddle River": "Wednesdays only (student day)", "Goat Climbing Gym": "College students, Tuesdays and Thursdays", "Method Climbing": "Full-time students only", "New Jersey Rock Gym": "Mondays only (student day)", "Randolph Climbing Center": "College night, Thursdays from 4pm" };
     const cond = s && s[5] != null ? COND[s[0]] : null;
     const URL = {"Movement Gowanus": "https://movementgyms.com/gowanus/", "Movement Harlem": "https://movementgyms.com/harlem/", "Movement LIC": "https://movementgyms.com/lic/", "Bouldering Project Brooklyn": "https://boulderingproject.com/location/gowanus/", "VITAL Brooklyn": "https://vitalclimbinggym.com/brooklyn", "VITAL Lower East Side": "https://vitalclimbinggym.com/lower-east-side", "VITAL West Harlem": "https://vitalclimbinggym.com/wh-ues", "VITAL Upper East Side": "https://vitalclimbinggym.com/wh-ues", "Brooklyn Boulders Queensbridge": "https://qb.brooklynboulders.com/", "GP81": "https://www.gp-81.com/", "MetroRock Bushwick": "https://bushwick.metrorock.com/bushwick-home", "Central Rock Gym Manhattan": "https://centralrockgym.com/manhattan/", "Central Rock Gym Chelsea": "https://centralrockgym.com/chelsea/", "Brooklyn Uprising (BK UP)": "https://www.bkup.nyc/pricing", "Gravity Vault Hoboken": "https://gravityvault.com/locations/hoboken-nj/pricing", "Gravity Vault Montclair": "https://gravityvault.com/locations/montclair-nj/pricing", "Gravity Vault Chatham": "https://gravityvault.com/locations/chatham-nj/pricing", "Gravity Vault Upper Saddle River": "https://gravityvault.com/locations/upper-saddle-river-nj/pricing", "Goat Climbing Gym": "https://goatclimbinggym.com/plan-a-visit/pricing/", "Method Climbing": "https://methodclimb.com/pricing", "New Jersey Rock Gym": "https://njrockgym.com/", "Randolph Climbing Center": "https://randolphclimbingcenter.com/"};
     const selV = s ? { url: URL[s[0]] || "#", name: s[0], area: s[1], addr: s[13] || s[1], mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s[0] + ", " + (s[13] || s[1])), first: money(s[3]), day: money(s[4]), student: money(s[5]) + (cond ? "*" : ""), cond: cond, monthly: money(s[6]),
-      be: s[6] ? (Math.round(s[6] / s[4] * 10) / 10) + " visits" : "—", climb: s[12], fee: s[11] === -1 ? "Yes, varies" : s[11] ? "$" + s[11] : (s[11] === 0 ? "None" : "None listed") } : {};
+      beLabel: fee1(s) ? "Pays off, 1st mo" : "Pays off after", be: !s[6] ? "—" : visits((s[6] + (fee1(s) ? s[11] : 0)) / s[4]) + (fee1(s) ? " visits" : " visits/mo"), be2: fee1(s) ? visits(s[6] / s[4]) + " visits/mo" : "", climb: s[12], fee: s[11] === -1 ? "Yes, varies" : s[11] ? "$" + s[11] : (s[11] === 0 ? "None" : "None listed") } : {};
     const chip = on => "border: 1.5px solid #3B5020; border-radius: 8px; padding: 7px 12px; font: 700 15px 'Atkinson Hyperlegible', sans-serif; min-height: 36px; background: " + (on ? "#3B5020" : "#FFFFFF") + "; color: " + (on ? "#F4F7EE" : "#3B5020");
     const places = PLACES[view]
       .map(([n, x, y]) => ({ name: n, style: "position: absolute; left: " + x + "%; top: " + y + "%; transform: translate(-50%, -50%); font-size: " + (/River|Sound/.test(n) ? "11px; font-style: italic; color: #5D87A3" : "12px; color: #8A9870") + "; font-weight: 700; white-space: nowrap; pointer-events: none" }));
     return {
       share: window.siteShare(),
       like: window.siteLike("card"),
-      vb: VB[view], strokeW: (view === "NY" ? 0.08 : 0.35), showCall: view === "all", zoomNY: () => this.setState({ region: "NY" }), holds, tags, hasTip: !!h, tipText, tipStyle, places, count, hasSel: !!s, hasCond: !!cond, fOpen: this.state.fOpen ? "true" : "false", toggleF: () => this.setState({ fOpen: !this.state.fOpen }),
+      vb: VB[view], strokeW: (view === "NY" ? 0.08 : 0.35), showCall: view === "all", zoomNY: () => this.setState({ region: "NY" }), holds, tags, hasTip: !!h, tipText, tipStyle, places, count, hasBe2: !!fee1(s), hasSel: !!s, hasCond: !!cond, fOpen: this.state.fOpen ? "true" : "false", toggleF: () => this.setState({ fOpen: !this.state.fOpen }),
       fCount: (() => { const n = (region !== "all") + (this.state.max < 39) + this.state.ropes + this.state.student + this.state.nofee; return n ? "· " + n : ""; })(), resetMap: () => this.setState({ region: "all", sel: 0, hov: 0 }), isZoomed: region !== "all", noSel: !s, sel: selV,
       regionOpts: [["all", "Anywhere"], ["NY", "NYC"], ["NJ", "New Jersey"]].map(([v, l]) => ({ label: l, style: chip(region === v), pick: () => this.setState({ region: v }) })),
       max, maxLabel: "Up to $" + max,
