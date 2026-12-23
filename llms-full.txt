@@ -1,6 +1,6 @@
 # Gym Topo: full data
 
-> Every price and recurring event on Gym Topo (https://chudy-rolling.github.io/nynj-climbing-gym-guide/), as plain text. Prices are as listed by each gym (sales tax may apply), last checked Dec 18, 2026. A short version is at https://chudy-rolling.github.io/nynj-climbing-gym-guide/llms.txt.
+> Every price and recurring event on Gym Topo (https://chudy-rolling.github.io/nynj-climbing-gym-guide/), as plain text. Prices are as listed by each gym (sales tax may apply), last checked Dec 22, 2026. A short version is at https://chudy-rolling.github.io/nynj-climbing-gym-guide/llms.txt.
 
 Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. Each gym links to its own pricing page, which is the source for its numbers.
 
@@ -89,9 +89,9 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Area: Brooklyn, NY
 - Address: 321 Starr St, Brooklyn, NY 11237
 - Coordinates: 40.708061, -73.92033
-- Climbing: Bouldering, top rope, auto belay
+- Climbing: Bouldering, top rope, lead, auto belay
 - Day pass: $32; with rental shoes: $38
-- Student price: $27
+- Student price: $27 (Students, with a valid student ID)
 - Monthly membership: $130; initiation fee: $49
 - Membership pays off: first month after 5.6 visits ((monthly price + initiation fee) ÷ day pass), then 4.1 visits a month (monthly price ÷ day pass)
 - Membership access: Punch card this gym only
@@ -193,7 +193,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Area: Hackensack, NJ
 - Address: 77 River St, Hackensack, NJ 07601
 - Coordinates: 40.880169, -74.041867
-- Climbing: Bouldering, top rope, lead
+- Climbing: Bouldering, top rope, lead, auto belay, speed wall
 - Day pass: $28; with rental shoes: $33
 - Student price: $18 (College students, Tuesdays and Thursdays)
 - Monthly membership: $87; initiation fee: $35
@@ -206,7 +206,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Area: Chatham, NJ
 - Address: 40 Watchung Ave, Chatham, NJ 07928
 - Coordinates: 40.731669, -74.380991
-- Climbing: Bouldering, roped climbing
+- Climbing: Bouldering, top rope, lead, auto belay
 - Day pass: $28; with rental shoes: $34
 - Student price: $14 (Wednesdays only (student day))
 - Monthly membership: $89; initiation fee: none
@@ -219,7 +219,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Area: Hoboken, NJ
 - Address: 1423 Clinton St, Hoboken, NJ 07030
 - Coordinates: 40.754843, -74.030226
-- Climbing: Bouldering, roped climbing
+- Climbing: Bouldering, top rope, lead, auto belay, speed wall
 - Day pass: $30; with rental shoes: $36
 - Student price: $15 (Wednesdays only (student day))
 - Monthly membership: $95; initiation fee: none
@@ -232,7 +232,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Area: Montclair, NJ
 - Address: 8 Seymour St, Montclair, NJ 07042
 - Coordinates: 40.812383, -74.216292
-- Climbing: Bouldering, roped climbing
+- Climbing: Bouldering only
 - Day pass: $28; with rental shoes: $34
 - Student price: $14 (Wednesdays only (student day))
 - Monthly membership: $89; initiation fee: none
@@ -245,7 +245,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Area: Upper Saddle River, NJ
 - Address: 107 Pleasant Ave, Upper Saddle River, NJ 07458
 - Coordinates: 41.051551, -74.117355
-- Climbing: Bouldering, roped climbing
+- Climbing: Bouldering, top rope, lead, auto belay, speed wall
 - Day pass: $28; with rental shoes: $34
 - Student price: $14 (Wednesdays only (student day))
 - Monthly membership: $89; initiation fee: none
@@ -271,7 +271,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Area: Fairfield, NJ
 - Address: 373 US-46 Suite D 120, Fairfield, NJ 07004
 - Coordinates: 40.882298, -74.294386
-- Climbing: Bouldering, top rope, lead
+- Climbing: Bouldering, top rope, lead, auto belay
 - Day pass: $24; with rental shoes: $30
 - Student price: $12 (Mondays only (student day))
 - Monthly membership: $86; initiation fee: none
@@ -284,7 +284,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Area: Randolph, NJ
 - Address: 3 Middlebury Blvd, Randolph, NJ 07869
 - Coordinates: 40.862594, -74.615076
-- Climbing: Top rope, lead
+- Climbing: Bouldering, top rope, lead, auto belay
 - Day pass: $22; with rental shoes: $27
 - Student price: $14 (College night, Thursdays from 4pm)
 - Monthly membership: $65; initiation fee: $20

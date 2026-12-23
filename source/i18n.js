@@ -52,6 +52,7 @@
     "Ages 20 and under": "20 岁及以下",
     "College students, Tuesdays and Thursdays": "大学生，周二和周四",
     "Full-time students only": "仅限全日制学生",
+    "Students, with a valid student ID": "学生，需有效学生证",
     "Mondays only (student day)": "仅周一（学生日）",
     "College night, Thursdays from 4pm": "大学生夜，周四 4pm 起",
     // calendar
@@ -102,7 +103,7 @@
   };
   var MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
   var DAYS = { Sunday: "周日", Monday: "周一", Tuesday: "周二", Wednesday: "周三", Thursday: "周四", Friday: "周五", Saturday: "周六" };
-  var CLIMB = { "Bouldering": "抱石", "top rope": "顶绳", "lead": "先锋", "auto belay": "自动保护", "roped climbing": "绳索攀岩", "Top rope": "顶绳" };
+  var CLIMB = { "Bouldering": "抱石", "top rope": "顶绳", "lead": "先锋", "auto belay": "自动保护", "speed wall": "速度墙", "roped climbing": "绳索攀岩", "Top rope": "顶绳" };
   var ORD = { "1st": "第 1 个", "2nd": "第 2 个", "3rd": "第 3 个", "4th": "第 4 个", "Last": "最后一个", "2nd-to-last": "倒数第 2 个" };
   function ords(s) { return s.split(" & ").map(function (o) { return (ORD[o] || o).replace(/ 个$/, ""); }).join("、") + " 个"; }
 

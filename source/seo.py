@@ -14,7 +14,7 @@ SHOW_PRICE_TABLE = False
 # IndexNow (Bing, Yandex and others): the key is public by design; it only proves the pings come from this site.
 INDEXNOW_KEY = "5d16a326d1ccaadd884f2f2650ad50b0"
 MON = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
-CLIMB_ZH = {"Bouldering": "抱石", "top rope": "顶绳", "lead": "先锋", "auto belay": "自动保护", "roped climbing": "绳索攀岩", "Top rope": "顶绳"}
+CLIMB_ZH = {"Bouldering": "抱石", "top rope": "顶绳", "lead": "先锋", "auto belay": "自动保护", "speed wall": "速度墙", "roped climbing": "绳索攀岩", "Top rope": "顶绳"}
 STATE_ZH = {"NY": "纽约", "NJ": "新泽西"}
 CITY_ZH = {"Hoboken": "霍博肯", "Montclair": "蒙特克莱尔", "Chatham": "查塔姆", "Upper Saddle River": "上萨德尔里弗",
            "Hackensack": "哈肯萨克", "Fairfield": "费尔菲尔德", "Randolph": "伦道夫"}
