@@ -1,7 +1,7 @@
 /* Language switch (English / 中文) and small layout helpers for Gym Topo. */
 (function () {
   // English pages live at the site root, Chinese pages under /zh/ (separate addresses, so search engines and AI see both).
-  var isZh = /\/zh\/[^\/]*$/.test(location.pathname);
+  var isZh = /\/zh\/(gyms\/)?[^\/]*$/.test(location.pathname), inGyms = /\/gyms\/[^\/]*$/.test(location.pathname);
   var file = location.pathname.split("/").pop() || "index.html";
   var params = new URLSearchParams(location.search);
   var q = params.get("lang"), saved = null;
@@ -12,7 +12,7 @@
     params.delete("lang");
     var rest = params.toString();
     try { localStorage.setItem("lang", want); } catch (e) {}
-    location.replace((isZh ? "../" : "zh/") + file + (rest ? "?" + rest : "") + location.hash);
+    location.replace((inGyms ? (isZh ? "../../gyms/" : "../zh/gyms/") : isZh ? "../" : "zh/") + file + (rest ? "?" + rest : "") + location.hash);
     return;
   }
   var lang = isZh ? "zh" : "en";
@@ -35,14 +35,19 @@
     "Reset map": "重置地图", "N": "北",
     "Tap a hold to see more information.": "点地图上的岩点查看详情。",
     "day pass": "日票", "With rental shoes": "含租鞋", "Student": "学生价", "Monthly": "月会员",
-    "Initiation fee": "入会费", "Pays off after": "回本次数", "Pays off, 1st mo": "首月回本", "Pays off, after": "之后每月回本", "See full details": "查看官网详情",
+    "Initiation fee": "入会费", "Pays off after": "回本次数", "Pays off, 1st mo": "首月回本", "Pays off, after": "之后每月回本", "See full details": "查看完整详情",
     "Under $25": "$25 以下",
     "Prices as listed by each gym; sales tax may apply.": "价格以各岩馆标价为准，可能另加销售税。",
-    "Map data © OpenStreetMap contributors.": "地图数据 © OpenStreetMap 贡献者",
+    "Outlines: NYC City Planning, US Census Bureau.": "轮廓：纽约市规划局、美国人口普查局",
     "None": "无", "None listed": "未列出", "Yes, varies": "有，金额不一",
     "Hudson River": "哈德逊河", "East River": "东河", "Long Island Sound": "长岛海峡",
     "Manhattan": "曼哈顿", "Brooklyn": "布鲁克林", "Queens": "皇后区", "Bronx": "布朗克斯",
     "Jersey City": "泽西市", "Newark": "纽瓦克", "Paterson": "帕特森", "Morristown": "莫里斯敦",
+    "Staten Island": "史泰登岛", "Harlem": "哈莱姆", "Upper East Side": "上东区", "Midtown": "中城", "Chelsea": "切尔西", "Lower East Side": "下东区",
+    "Financial District": "金融区", "Williamsburg": "威廉斯堡", "Greenpoint": "格林波因特", "Bushwick": "布什维克", "Downtown Brooklyn": "布鲁克林市中心",
+    "Park Slope": "公园坡", "Long Island City": "长岛市", "Astoria": "阿斯托里亚", "Hoboken": "霍博肯", "Central Park": "中央公园", "Prospect Park": "展望公园",
+    "Upper Bay": "上湾", "Harlem River": "哈莱姆河", "Newark Bay": "纽瓦克湾", "Atlantic Ocean": "大西洋", "Westchester": "韦斯特切斯特", "Connecticut": "康涅狄格",
+    "Long Island": "长岛", "Yonkers": "扬克斯", "White Plains": "白原市", "Paramus": "帕拉默斯", "Elizabeth": "伊丽莎白", "Summit": "萨米特", "Bayonne": "贝永", "Wayne": "韦恩",
     "Bouldering only": "仅抱石", "Top rope, lead": "顶绳、先锋",
     "Weekdays before 5pm, with student ID": "工作日 5pm 前，需学生证",
     "Ages 14–20, or students verified at the desk": "14–20 岁，或在前台验证的学生",
@@ -180,7 +185,7 @@
   var M = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>';
   var X = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>';
   function init() {
-    if (document.querySelector(".menubtn")) return;
+    if (!document.body || document.querySelector(".menubtn")) return;
     var zh = window.siteLang === "zh", root = document.documentElement;
     var b = document.createElement("button");
     b.type = "button"; b.className = "menubtn";

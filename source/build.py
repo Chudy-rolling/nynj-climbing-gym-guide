@@ -90,7 +90,13 @@ open(os.path.join(OUT, ".nojekyll"), "w").close()
 for lang in LANGS:
     d = os.path.join(OUT, "zh") if lang == "zh" else OUT
     open(os.path.join(d, "students.html"), "w", encoding="utf-8").write(SITE.student_page(lang).replace("{V}", V))
-open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(SITE.sitemap(list(PAGES.values()) + ["students.html"]))
+import gympages
+for lang in LANGS:
+    d = os.path.join(OUT, "zh", "gyms") if lang == "zh" else os.path.join(OUT, "gyms")
+    shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    for dst in gympages.PAGES:
+        open(os.path.join(OUT, "zh" if lang == "zh" else "", dst), "w", encoding="utf-8").write(gympages.render(SITE, dst, lang, V))
+open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(SITE.sitemap(list(PAGES.values()) + ["students.html"] + gympages.PAGES))
 open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(SITE.robots())
 open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(SITE.llms())
 from seo import INDEXNOW_KEY

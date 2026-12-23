@@ -12,11 +12,11 @@ More than one Claude conversation works on this repo at the same time. Follow th
 ## Who works on what
 | Conversation | Owns |
 | --- | --- |
-| Design & features | `source/design/`, `source/prepare.py`, `source/dc-lite.js`, `source/likes.js`, `source/share.js`, `source/analytics.js`; page layout, phone layout, likes, share button, visit stats, the interface's Chinese text |
+| Design & features | `source/design/`, `source/prepare.py`, `source/dc-lite.js`, `source/likes.js`, `source/share.js`, `source/analytics.js`, `source/gympages.py`, `source/gymdata.py`, `source/gymicons.py`; gym pages (`gyms/`), page layout, phone layout, likes, share button, visit stats, the interface's Chinese text |
 | GEO (search engines & AI assistants) | `source/seo.py`, `robots.txt`, `sitemap.xml`, `llms.txt`, meta tags, structured data, the static price table under the map |
 | Shared: edit only your own part | `source/build.py`, `source/i18n.js`, `source/site.css`, `README.md`, this file |
 
-Built files at the root (`index.html`, `calendar.html`, `contact.html`, `zh/`, `*.js`, `site.css`) are outputs. Never edit them by hand.
+Built files at the root (`index.html`, `calendar.html`, `contact.html`, `gyms/`, `zh/`, `*.js`, `site.css`) are outputs. Never edit them by hand.
 
 ## Every push, in this order
 1. `git fetch origin main` and rebase onto it, so you start from what is live, including the other conversation's work.
@@ -29,6 +29,9 @@ Built files at the root (`index.html`, `calendar.html`, `contact.html`, `zh/`, `
 ## One source for the data
 - Gym prices and details live in the `G` array in `source/design/WallColor.dc.html`. Calendar events live in the `E` array in
   `source/design/Calendar.dc.html`. Everything else (the map, the price table, structured data, `llms.txt`) is generated from them.
+- What the gym pages show beyond that (boards, training, recovery, classes, space, nearest stations) lives in `source/gymdata.py`.
+  Only what the gym's own website says: 1 = listed, 0 = not mentioned (dashed on the page), None = ruled out. Each row names its source page.
+  When you recheck gyms, update `CHECKED` there: it is the date on every gym page.
 - To change a price or an event, change it there (and in the design canvas), then rebuild. Don't edit numbers in generated HTML.
 - The working price sheet is https://claude.ai/artifact/VuB2by9QbZA7jyHDnrDXEm. Keep it in step with the `G` array.
 

@@ -35,9 +35,9 @@
     if (/goatcounter/.test(a.href || "") || a.hasAttribute("data-share")) return;
     if (a.target === "_blank" && a.href) {
       var card = a.closest("div");
-      var where = location.pathname.indexOf("calendar") > -1 ? "calendar" : "map";
+      var where = location.pathname.indexOf("calendar") > -1 ? "calendar" : location.pathname.indexOf("/gyms/") > -1 ? "gym" : "map";
       var label = "";
-      var gymName = where === "map" ? document.querySelector(".card div[style*='font-size: 22px']") : card && card.querySelector("b");
+      var gymName = where === "gym" ? document.querySelector("h1") : where === "map" ? document.querySelector(".card div[style*='font-size: 22px']") : card && card.querySelector("b");
       if (gymName) label = gymName.textContent.trim();
       return send("outbound-" + where + "-" + (label || a.hostname), "Opened gym site: " + (label || a.hostname));
     }
