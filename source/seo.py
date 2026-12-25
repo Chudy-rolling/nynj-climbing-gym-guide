@@ -409,7 +409,8 @@ STUDENT_TITLES = {"en": "Climbing gym student discounts in NYC & New Jersey (202
                   "zh": "纽约和新泽西攀岩馆学生优惠一览（2026）· " + SITE["brand_zh"]}
 STUDENT_DESC = {"en": "Every climbing gym student discount in NYC and North Jersey, cheapest first: price, regular day pass, savings, and which days or ages it applies to.",
                 "zh": "纽约市和北新泽西所有岩馆的学生优惠，从便宜到贵：学生价、普通日票、能省多少，以及限哪天、限什么人。"}
-WEEKDAY_ZH = {"Monday": "周一", "Tuesday": "周二", "Wednesday": "周三", "Thursday": "周四", "Weekdays before 5pm": "工作日 5pm 前"}
+WEEKDAY_ZH = {"Monday": "周一", "Tuesday": "周二", "Wednesday": "周三", "Thursday": "周四", "Friday": "周五", "Saturday": "周六",
+              "Sunday": "周日", "Weekdays before 5pm": "工作日 5pm 前"}
 
 
 
@@ -492,7 +493,13 @@ def _student_page(self, lang):
     def with_cond(*keys):
         return [g for g in st if any(k in (self.cond.get(g[0]) or "") for k in keys)]
     groups = [("Monday", with_cond("Monday")), ("Tuesday", with_cond("Tuesday")), ("Wednesday", with_cond("Wednesday")),
-              ("Thursday", with_cond("Thursday")), ("Weekdays before 5pm", with_cond("Weekdays before 5pm"))]
+              ("Thursday", with_cond("Thursday")), ("Friday", []), ("Saturday", []), ("Sunday", []),
+              ("Weekdays before 5pm", with_cond("Weekdays before 5pm"))]
+    # Weekly student events on the calendar (E array) that the gym's student terms don't already cover, e.g. MetroRock's
+    # Friday Education Night. Shown as "gym, event · price".
+    extra = {}
+    for e in self._student_events():
+        extra.setdefault(EV_DAYS[e["dow"]], []).append(e)
     rows = []
     for g in st:
         cond = self.cond.get(g[0])
@@ -507,9 +514,12 @@ def _student_page(self, lang):
             E(u), E(n), E(az if zh else ae), s_, r_, round(100.0 * (r_ - s_) / r_), E(cz if zh else ce)))
     day_rows = []
     for label, gs in groups:
-        if not gs: continue
-        names = ("、" if zh else ", ").join(g[0] for g in gs)
-        day_rows.append('<div class="sp-day"><b>%s</b><span>%s · %s</span></div>' % (E(WEEKDAY_ZH[label] if zh else label), E(names), rng([g[5] for g in gs])))
+        parts = []
+        if gs: parts.append("%s · %s" % (("、" if zh else ", ").join(g[0] for g in gs), rng([g[5] for g in gs])))
+        for e in extra.get(label, []):
+            parts.append(("%s %s · %s" if zh else "%s, %s · %s") % (e["gym"], t(e["name"]), t(e["price"])))
+        if not parts: continue
+        day_rows.append('<div class="sp-day"><b>%s</b><span>%s</span></div>' % (E(WEEKDAY_ZH[label] if zh else label), E(("；" if zh else "; ").join(parts))))
     if zh:
         h1 = "纽约和新泽西攀岩馆学生优惠一览（2026）"
         upd = "数据更新于 %d 年 %d 月 %d 日 · 价格来自各岩馆官网" % (yr, MON[mo], day)
@@ -637,3 +647,53 @@ def _llms_full_with_students(orig):
 
 Site.student_ld = _student_ld
 Site.llms_full = _llms_full_with_students(Site.llms_full)
+
+
+# Facts about a calendar student event that the E array has no field for. Source and date go with each.
+STUDENT_EVENT_NOTES = {
+    ("MetroRock Bushwick", "Education Night (students + teachers)"):
+        "Rental shoes and harness are $6 each on other days, so a student pays $27 + $12 for gear then "
+        "(bushwick.metrorock.com/bushwick-rates, checked Dec 25, 2026).",
+}
+
+
+def _student_events(self):
+    """Weekly student events on the calendar that a gym's student terms don't already cover."""
+    out = []
+    for e in self._load_events():
+        if e["aud"] == "student" and not e["weeks"] and EV_DAYS[e["dow"]] not in (self.cond.get(e["gym"]) or ""):
+            out.append(e)
+    return out
+
+
+def _with_event_offers(orig):
+    def ld(self):
+        d = orig(self)
+        by = {g[0]: g for g in self.gyms}
+        for e in self._student_events():
+            g = by.get(e["gym"])
+            m = re.match(r"\$(\d+)", e["price"])
+            o = {"@type": "Offer", "name": "%s day pass" % e["name"], "priceCurrency": "USD", "url": e["url"],
+                 "offeredBy": {"@type": "ExerciseGym", "name": e["gym"], **({"address": self.postal(g)} if g else {})},
+                 "description": "Every %s, %s. %s%s" % (EV_DAYS[e["dow"]], e["price"], (e["note"] or "") + ". " if e["note"] else "",
+                                                       STUDENT_EVENT_NOTES.get((e["gym"], e["name"]), ""))}
+            if m: o["price"] = int(m.group(1))
+            d["itemListElement"].append({"@type": "ListItem", "position": len(d["itemListElement"]) + 1, "item": o})
+        d["numberOfItems"] = len(d["itemListElement"])
+        return d
+    return ld
+
+
+def _llms_full_with_events(orig):
+    def full(self):
+        out = [orig(self).rstrip("\n"), "", "## Weekly student nights", ""]
+        for e in self._student_events():
+            out.append("- %s, %s: every %s, %s. %s%sSource: %s" % (e["gym"], e["name"], EV_DAYS[e["dow"]], e["price"],
+                       e["note"] + ". " if e["note"] else "", STUDENT_EVENT_NOTES.get((e["gym"], e["name"]), "") + " ", e["url"]))
+        return "\n".join(out) + "\n"
+    return full
+
+
+Site._student_events = _student_events
+Site.student_ld = _with_event_offers(Site.student_ld)
+Site.llms_full = _llms_full_with_events(Site.llms_full)
