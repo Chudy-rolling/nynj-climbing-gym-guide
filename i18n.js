@@ -86,6 +86,8 @@
     "$18 ($21 with gear)": "$18（含装备 $21）", "Buy one, get one": "买一送一", "Free": "免费",
     "Free rentals with a day pass": "买日票免费租装备", "Price not listed": "价格未列出", "Not listed": "未列出",
     "Included with membership": "会员已包含",
+    "Holiday day pass": "假日特价日票", "Bring a Friend": "带朋友来", "50% off for both of you": "两人都打五折", "Bring a guest": "可带一位朋友",
+    "$10, sign up ahead": "$10，需提前报名", "Before 12pm": "中午 12 点前", "This day only": "仅此一天", "· This day only": "· 仅此一天",
     // contact
     "Help keep this guide right": "帮这份指南保持准确",
     "Prices and community nights change all the time. This guide stays accurate because climbers tell us when something's off.": "价格和社群活动经常变化。这份指南能保持准确，靠的是岩友们发现问题时告诉我们。",
@@ -117,7 +119,8 @@
       return "数据更新于 " + m[3] + " 年 " + MONTHS[m[1]] + " 月 " + m[2] + " 日" + (m[4] ? " · 时间和价格可能变化，出发前请查看岩馆官网" : ""); }],
     [/^(\d+) events? this week$/, function (m) { return "本周 " + m[1] + " 个活动"; }],
     [/^(\w{3}) (\d+) – (?:(\w{3}) )?(\d+), (\d{4})$/, function (m) {
-      return m[5] + " 年 " + MONTHS[m[1]] + " 月 " + m[2] + " 日 – " + (m[3] ? MONTHS[m[3]] + " 月 " : "") + m[4] + " 日"; }],
+      var newYear = m[1] === "Dec" && m[3] === "Jan";
+      return (newYear ? "" : m[5] + " 年 ") + MONTHS[m[1]] + " 月 " + m[2] + " 日 – " + (newYear ? m[5] + " 年 " : "") + (m[3] ? MONTHS[m[3]] + " 月 " : "") + m[4] + " 日"; }],
     [/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday), (\w{3}) (\d+)$/, function (m) { return MONTHS[m[2]] + " 月 " + m[3] + " 日 " + DAYS[m[1]]; }],
     [/^(·\s*)?Every (\w+day)$/, function (m) { return (m[1] || "") + "每" + DAYS[m[2]]; }],
     [/^(·\s*)?(.+) (\w+day) of each month$/, function (m) { return (m[1] || "") + "每月" + ords(m[2]) + DAYS[m[3]]; }],

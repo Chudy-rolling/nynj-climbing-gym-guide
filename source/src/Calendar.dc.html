@@ -44,7 +44,7 @@ button{cursor:pointer}
 
   <div class="pad" style="padding: 36px 48px 0; display: flex; flex-direction: column; gap: 10px">
     <h1 class="h1" style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 70%; font-weight: 850; font-size: 56px; line-height: 0.95">Plan your climbing week</h1>
-    <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #4BA88A"></span>Data updated Dec 18, 2026 · Times and prices can change, so check the gym's page before you go</p>
+    <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #4BA88A"></span>Data updated Dec 25, 2026 · Times and prices can change, so check the gym's page before you go</p>
   </div>
 
   <div class="pad" style="padding: 22px 48px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
@@ -203,9 +203,30 @@ class Component extends DCLogic {
       ["Movement Gowanus", "NY", "The Phoenix (sober climbing)", 6, [2], 17, 19, "Free", "other", MV + "gowanus/events/"],
       ["Goat", "NJ", "Adaptive Climbing Group", 0, [1], 15.5, 17.5, "Price not listed", "other", GOAT]
     ];
+    // Repeating events that don't happen on a date (holiday closing or early closing): [date, gym, name]
+    const OFF = [
+      ["2026-12-25", "GV Hoboken", "Happy hour day pass"], ["2026-12-25", "GV Montclair", "Happy hour day pass"], ["2026-12-25", "GV Upper Saddle River", "Happy hour day pass"],
+      ["2026-12-25", "CRG Manhattan", "Queer Climb Night"],
+      ["2026-12-31", "Movement Harlem", "Ladies Night"],
+      ["2027-01-01", "Movement Harlem", "Community Night"], ["2027-01-01", "Movement LIC", "BIPOC Climb Night"]
+    ];
+    // One-time events: [date, gym, region, name, start, end, price, audience, source, time note, member price]
+    const ONCE = [
+      ["2026-12-26", "GV Hoboken", "NJ", "Holiday day pass", 9, 12, "$15", "everyone", GV + "hoboken-nj/events", null, "Included with membership"],
+      ["2026-12-26", "GV Montclair", "NJ", "Holiday day pass", 9, 12, "$14", "everyone", GV + "montclair-nj", null, "Included with membership"],
+      ["2026-12-26", "GV Chatham", "NJ", "Holiday day pass", 9, 12, "$14", "everyone", GV + "chatham-nj", null, "Included with membership"],
+      ["2026-12-26", "GV Upper Saddle River", "NJ", "Holiday day pass", 9, 12, "$14", "everyone", GV + "upper-saddle-river-nj", null, "Included with membership"],
+      ["2026-12-26", "Movement LIC", "NY", "The Phoenix (sober climbing)", 16, 19, "Price not listed", "other", MV + "lic/events", null, "Not listed"],
+      ["2026-12-27", "Movement Gowanus", "NY", "Adaptive Climbing Group", 15, 18, "$10, sign up ahead", "other", MV + "gowanus/events/", null, "Not listed"],
+      ["2027-01-01", "Movement Harlem", "NY", "Bring a Friend", 12, 18, "50% off for both of you", "everyone", MV + "harlem/events/", null, "Bring a guest"],
+      ["2027-01-01", "Movement Gowanus", "NY", "Bring a Friend", 12, 18, "50% off for both of you", "everyone", MV + "gowanus/events/", null, "Bring a guest"],
+      ["2027-01-01", "GV Upper Saddle River", "NJ", "Holiday day pass", null, null, "$15", "everyone", GV + "upper-saddle-river-nj", "Before 12pm", "Included with membership"]
+    ];
+    const ALL = E.concat(ONCE.map(o => { const e = [o[1], o[2], o[3], null, null, o[4], o[5], o[6], o[7], o[8], o[9]]; e.date = o[0]; e.member = o[10]; return e; }));
     // Member price: day-pass deals are covered by a membership; community nights are free for members.
     const NOT_LISTED = ["Beginner night: free rentals", "Trans, Non-binary, Intersex Climbing", "Brown Girls Climb", "Adaptive Climbing Group"];
     const memberPrice = x => {
+      if (x.member) return x.member;
       if (NOT_LISTED.includes(x[2])) return "Not listed";
       if (/day pass|special|Ladies night|College student night|Community Night/.test(x[2])) return "Included with membership";
       return "Free";
@@ -226,7 +247,8 @@ class Component extends DCLogic {
       if (n > 0) { const f = new Date(y, m, 1); return new Date(y, m, 1 + ((dow - f.getDay() + 7) % 7) + (n - 1) * 7); }
       const l = new Date(y, m + 1, 0); return new Date(y, m, l.getDate() - ((l.getDay() - dow + 7) % 7) + (n + 1) * 7);
     };
-    const happens = (e, d) => e[3] === d.getDay() && (!e[4] || e[4].some(n => +nthDow(d.getFullYear(), d.getMonth(), e[3], n) === +d));
+    const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const happens = (e, d) => e.date ? e.date === iso(d) : !OFF.some(o => o[0] === iso(d) && o[1] === e[0] && o[2] === e[2]) && e[3] === d.getDay() && (!e[4] || e[4].some(n => +nthDow(d.getFullYear(), d.getMonth(), e[3], n) === +d));
     const hm = h => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60), ap = hh >= 12 ? "pm" : "am", h12 = ((hh + 11) % 12) + 1; return h12 + (mm ? ":" + String(mm).padStart(2, "0") : "") + ap; };
     const timeOf = e => e[10] || (e[5] == null ? "All day" : hm(e[5]) + "–" + hm(e[6]));
     const ok = e => (aud === "all" || e[8] === aud) && (region === "all" || e[1] === region);
@@ -236,7 +258,7 @@ class Component extends DCLogic {
       const isT = +d === +today;
       // group the same deal across gyms (e.g. 3 Gravity Vaults)
       const groups = [];
-      E.filter(e => ok(e) && happens(e, d)).forEach(e => {
+      ALL.filter(e => ok(e) && happens(e, d)).forEach(e => {
         const k = [e[2], e[5], e[6], e[8]].join("|");
         let g = groups.find(x => x.k === k);
         if (!g) { g = { k, e, items: [] }; groups.push(g); }
@@ -249,7 +271,7 @@ class Component extends DCLogic {
         const info = {
           name: e[2], audLabel: AUD[e[8]][0], dot: "width: 9px; height: 9px; border-radius: 50%; background: " + AUD[e[8]][1],
           dateLine: FULL[d.getDay()] + ", " + MON[d.getMonth()] + " " + d.getDate(), time: timeOf(e),
-          rule: e[4] ? e[4].map(n => ORD[n]).join(" & ") + " " + FULL[e[3]] + " of each month" : "Every " + FULL[e[3]],
+          rule: e.date ? "This day only" : e[4] ? e[4].map(n => ORD[n]).join(" & ") + " " + FULL[e[3]] + " of each month" : "Every " + FULL[e[3]],
           gyms: g.items.map(x => ({ gym: x[0], price: x[7], member: memberPrice(x), src: x[9] }))
         };
         if (sel === id) selected = info;

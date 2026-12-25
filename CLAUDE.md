@@ -28,7 +28,8 @@ Built files at the root (`index.html`, `calendar.html`, `contact.html`, `gyms/`,
 
 ## One source for the data
 - Gym prices and details live in the `G` array in `source/design/WallColor.dc.html`. Calendar events live in the `E` array in
-  `source/design/Calendar.dc.html`. Everything else (the map, the price table, structured data, `llms.txt`) is generated from them.
+  `source/design/Calendar.dc.html`; next to it, `OFF` skips a repeating event on one date (holidays) and `ONCE` holds one-time events
+  (page only, not in the structured data). Everything else (the map, the price table, structured data, `llms.txt`) is generated from them.
 - What the gym pages show beyond that (boards, training, recovery, classes, space, nearest stations) lives in `source/gymdata.py`.
   Only what the gym's own website says: 1 = listed, 0 = not mentioned (dashed on the page), None = ruled out. Each row names its source page.
   When you recheck gyms, update `CHECKED` there: it is the date on every gym page.
