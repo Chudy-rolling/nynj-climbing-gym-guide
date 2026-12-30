@@ -1,7 +1,10 @@
 """Turn the design files (*.dc.html from the Claude Design canvas) into the site's page sources."""
 import re, sys, os, json, html
 SRC, OUT = sys.argv[1], sys.argv[2]
-CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.json"), encoding="utf-8"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import citydata
+CFG = citydata.site()
+citydata.require_match(SRC)   # the designs carry a copy of cities/<city>/*.json; stop if they differ
 E = lambda t: html.escape(t, quote=False)
 # Literal text in the designs that the config replaces (the canvas keeps the literal text).
 CFG_SWAPS = [("Gym Topo<span class=\"brand-sub\"", E(CFG["brand"]) + "<span class=\"brand-sub\""), (">NYC &amp; North Jersey</span>", ">" + E(CFG["city_en"]) + "</span>"),

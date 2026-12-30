@@ -1,0 +1,1420 @@
+{
+ "checked": [
+  2026,
+  12,
+  22
+ ],
+ "gyms": [
+  {
+   "name": "Movement Gowanus",
+   "source": "movementgyms.com/gowanus",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": 1,
+    "Lead": 1,
+    "Auto belay": 1,
+    "Speed wall": 0
+   },
+   "v_grades": "",
+   "rope_grades": "",
+   "reset": "",
+   "boards": {
+    "Kilter": 1,
+    "Tension": 1,
+    "MoonBoard": 1,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 0,
+    "Campus": 0
+   },
+   "recovery": {
+    "Sauna": 1,
+    "Showers": 1,
+    "Lockers": 1
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 1
+   },
+   "included": [
+    1,
+    1
+   ],
+   "climbing_class": [
+    1,
+    1,
+    0
+   ],
+   "space": {
+    "Workspace": 0,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "Union St",
+     "R",
+     10,
+     "Union St subway station, 4th Ave, Brooklyn, NY"
+    ],
+    [
+     "Bergen St",
+     "F G",
+     11,
+     "Bergen St subway station, Smith St, Brooklyn, NY 11201"
+    ],
+    [
+     "Atlantic Av–Barclays Ctr",
+     "2 3 4 5 B D N Q R",
+     11,
+     "Atlantic Av-Barclays Ctr subway station, Brooklyn, NY"
+    ]
+   ]
+  },
+  {
+   "name": "Movement Harlem",
+   "source": "movementgyms.com/harlem",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": null,
+    "Lead": null,
+    "Auto belay": null,
+    "Speed wall": null
+   },
+   "v_grades": "",
+   "rope_grades": null,
+   "reset": "Every week",
+   "boards": {
+    "Kilter": 0,
+    "Tension": 1,
+    "MoonBoard": 1,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 0,
+    "Campus": 1
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 1,
+    "Lockers": 1
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 1
+   },
+   "included": [
+    1,
+    1
+   ],
+   "climbing_class": [
+    1,
+    1,
+    0
+   ],
+   "space": {
+    "Workspace": 0,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "125 St",
+     "A B C D",
+     4,
+     "W 125th St and St Nicholas Ave, New York, NY"
+    ],
+    [
+     "125 St",
+     "2 3",
+     7,
+     "125th St and Malcolm X Blvd, New York, NY"
+    ]
+   ]
+  },
+  {
+   "name": "Movement LIC",
+   "source": "movementgyms.com/lic",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": 1,
+    "Lead": 1,
+    "Auto belay": 1,
+    "Speed wall": 0
+   },
+   "v_grades": "",
+   "rope_grades": "",
+   "reset": "Every week",
+   "boards": {
+    "Kilter": 0,
+    "Tension": 0,
+    "MoonBoard": 1,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 0,
+    "Campus": 0
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 1,
+    "Lockers": 1
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 1
+   },
+   "included": [
+    1,
+    1
+   ],
+   "climbing_class": [
+    1,
+    1,
+    0
+   ],
+   "space": {
+    "Workspace": 0,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "Court Sq",
+     "E F G 7",
+     2,
+     "Court Sq-23 St subway station, Queens, NY"
+    ],
+    [
+     "21 St",
+     "G",
+     7,
+     "21 St subway station G, Jackson Ave, Queens, NY"
+    ],
+    [
+     "Vernon Blvd–Jackson Av",
+     "7",
+     12,
+     "Vernon Blvd-Jackson Av subway station, Queens, NY"
+    ]
+   ]
+  },
+  {
+   "name": "Bouldering Project Brooklyn",
+   "source": "boulderingproject.com/location/gowanus",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": null,
+    "Lead": null,
+    "Auto belay": null,
+    "Speed wall": null
+   },
+   "v_grades": "",
+   "rope_grades": null,
+   "reset": "",
+   "boards": {
+    "Kilter": 1,
+    "Tension": 1,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 1,
+    "Campus": 1
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 1,
+    "Lockers": 1
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 1
+   },
+   "included": [
+    1,
+    1
+   ],
+   "climbing_class": [
+    1,
+    0,
+    0
+   ],
+   "space": {
+    "Workspace": 1,
+    "Kids area": 1,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "Union St",
+     "R",
+     5,
+     "Union St subway station, 4th Ave, Brooklyn, NY"
+    ],
+    [
+     "Atlantic Av–Barclays Ctr",
+     "2 3 4 5 B D N Q R",
+     11,
+     "Atlantic Av-Barclays Ctr subway station, Brooklyn, NY"
+    ],
+    [
+     "Bergen St",
+     "2 3",
+     14,
+     "Bergen St subway station, Flatbush Ave, Brooklyn, NY"
+    ]
+   ]
+  },
+  {
+   "name": "VITAL Brooklyn",
+   "source": "vitalclimbinggym.com/brooklyn-gym",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": null,
+    "Lead": null,
+    "Auto belay": null,
+    "Speed wall": null
+   },
+   "v_grades": "",
+   "rope_grades": null,
+   "reset": "",
+   "boards": {
+    "Kilter": 1,
+    "Tension": 1,
+    "MoonBoard": 0,
+    "Spray wall": 1
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 1,
+    "Campus": 1
+   },
+   "recovery": {
+    "Sauna": 1,
+    "Showers": 1,
+    "Lockers": 1
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 1
+   },
+   "included": [
+    2,
+    1
+   ],
+   "climbing_class": [
+    1,
+    1,
+    2
+   ],
+   "space": {
+    "Workspace": 1,
+    "Kids area": 1,
+    "Café": 1
+   },
+   "transit": [
+    [
+     "Nassau Av",
+     "G",
+     5,
+     "Nassau Av subway station, Brooklyn, NY"
+    ],
+    [
+     "Bedford Av",
+     "L",
+     10,
+     "Bedford Av subway station, Brooklyn, NY"
+    ]
+   ]
+  },
+  {
+   "name": "VITAL Lower East Side",
+   "source": "vitalclimbinggym.com/les-gym",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": null,
+    "Lead": null,
+    "Auto belay": null,
+    "Speed wall": null
+   },
+   "v_grades": "",
+   "rope_grades": null,
+   "reset": "",
+   "boards": {
+    "Kilter": 1,
+    "Tension": 1,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 1,
+    "Campus": 1
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 1,
+    "Lockers": 1
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 1
+   },
+   "included": [
+    2,
+    1
+   ],
+   "climbing_class": [
+    1,
+    1,
+    2
+   ],
+   "space": {
+    "Workspace": 1,
+    "Kids area": 0,
+    "Café": 1
+   },
+   "transit": [
+    [
+     "Delancey St–Essex St",
+     "F J M Z",
+     3,
+     "Delancey St-Essex St subway station, New York, NY"
+    ],
+    [
+     "East Broadway",
+     "F",
+     8,
+     "East Broadway subway station, New York, NY"
+    ],
+    [
+     "Grand St",
+     "B D",
+     10,
+     "Grand St subway station, Chrystie St, New York, NY"
+    ]
+   ]
+  },
+  {
+   "name": "VITAL West Harlem",
+   "source": "vitalclimbinggym.com/wh-ues-gyms",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": null,
+    "Lead": null,
+    "Auto belay": null,
+    "Speed wall": null
+   },
+   "v_grades": "",
+   "rope_grades": null,
+   "reset": "Every 2 weeks",
+   "boards": {
+    "Kilter": 0,
+    "Tension": 0,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 0,
+    "Campus": 0
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 0,
+    "Lockers": 0
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 1
+   },
+   "included": [
+    2,
+    1
+   ],
+   "climbing_class": [
+    1,
+    1,
+    2
+   ],
+   "space": {
+    "Workspace": 0,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "125 St",
+     "1",
+     2,
+     "125 St subway station 1 train, Broadway, New York, NY"
+    ],
+    [
+     "137 St–City College",
+     "1",
+     8,
+     "137 St-City College subway station, New York, NY"
+    ],
+    [
+     "125 St",
+     "A B C D",
+     13,
+     "W 125th St and St Nicholas Ave, New York, NY"
+    ]
+   ]
+  },
+  {
+   "name": "VITAL Upper East Side",
+   "source": "vitalclimbinggym.com/wh-ues-gyms",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": null,
+    "Lead": null,
+    "Auto belay": null,
+    "Speed wall": null
+   },
+   "v_grades": "",
+   "rope_grades": null,
+   "reset": "Every 2 weeks",
+   "boards": {
+    "Kilter": 0,
+    "Tension": 0,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 0,
+    "Hangboard": 0,
+    "Campus": 0
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 0,
+    "Lockers": 0
+   },
+   "classes": {
+    "Yoga": 0,
+    "Fitness": 0
+   },
+   "included": [
+    0,
+    0
+   ],
+   "climbing_class": [
+    1,
+    1,
+    2
+   ],
+   "space": {
+    "Workspace": 0,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "96 St",
+     "6",
+     2,
+     "96 St subway station, Lexington Ave, New York, NY"
+    ],
+    [
+     "103 St",
+     "6",
+     7,
+     "103 St subway station, Lexington Ave, New York, NY"
+    ],
+    [
+     "96 St",
+     "Q",
+     8,
+     "96 St subway station Q, 2nd Ave, New York, NY"
+    ]
+   ]
+  },
+  {
+   "name": "Brooklyn Boulders Queensbridge",
+   "source": "qb.brooklynboulders.com",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": 1,
+    "Lead": 1,
+    "Auto belay": 1,
+    "Speed wall": 0
+   },
+   "v_grades": "",
+   "rope_grades": "",
+   "reset": "",
+   "boards": {
+    "Kilter": 0,
+    "Tension": 0,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 1,
+    "Campus": 0
+   },
+   "recovery": {
+    "Sauna": 1,
+    "Showers": 1,
+    "Lockers": 1
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 1
+   },
+   "included": [
+    0,
+    1
+   ],
+   "climbing_class": [
+    1,
+    1,
+    0
+   ],
+   "space": {
+    "Workspace": 1,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "21 St–Queensbridge",
+     "F M",
+     3,
+     "21 St-Queensbridge subway station, Queens, NY"
+    ],
+    [
+     "Queensboro Plaza",
+     "7 N W",
+     4,
+     "Queensboro Plaza subway station, Queens, NY"
+    ],
+    [
+     "Queens Plaza",
+     "E F R",
+     8,
+     "Queens Plaza subway station, Queens, NY"
+    ]
+   ]
+  },
+  {
+   "name": "GP81",
+   "source": "gp-81.com/membership-benefits",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": null,
+    "Lead": null,
+    "Auto belay": null,
+    "Speed wall": null
+   },
+   "v_grades": "",
+   "rope_grades": null,
+   "reset": "Every week",
+   "boards": {
+    "Kilter": 0,
+    "Tension": 1,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "Decoy",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 1,
+    "Campus": 1
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 0,
+    "Lockers": 1
+   },
+   "classes": {
+    "Yoga": 0,
+    "Fitness": 0
+   },
+   "included": [
+    0,
+    0
+   ],
+   "climbing_class": [
+    1,
+    0,
+    0
+   ],
+   "space": {
+    "Workspace": 1,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "Jefferson St",
+     "L",
+     1,
+     "Jefferson St subway station, Brooklyn, NY"
+    ],
+    [
+     "DeKalb Av",
+     "L",
+     6,
+     "DeKalb Av subway station L, Wyckoff Ave, Brooklyn, NY"
+    ]
+   ]
+  },
+  {
+   "name": "MetroRock Bushwick",
+   "source": "bushwick.metrorock.com/first-visit",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": 1,
+    "Lead": 1,
+    "Auto belay": 1,
+    "Speed wall": 0
+   },
+   "v_grades": "",
+   "rope_grades": "",
+   "reset": "",
+   "boards": {
+    "Kilter": 1,
+    "Tension": 0,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 0,
+    "Machines": 0,
+    "Hangboard": 1,
+    "Campus": 1
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 0,
+    "Lockers": 0
+   },
+   "classes": {
+    "Yoga": 0,
+    "Fitness": 0
+   },
+   "included": [
+    0,
+    0
+   ],
+   "climbing_class": [
+    1,
+    1,
+    0
+   ],
+   "space": {
+    "Workspace": 0,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "Jefferson St",
+     "L",
+     3,
+     "Jefferson St subway station, Brooklyn, NY"
+    ],
+    [
+     "DeKalb Av",
+     "L",
+     7,
+     "DeKalb Av subway station L, Wyckoff Ave, Brooklyn, NY"
+    ]
+   ]
+  },
+  {
+   "name": "Central Rock Gym Manhattan",
+   "source": "centralrockgym.com/manhattan",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": 0,
+    "Lead": 0,
+    "Auto belay": 1,
+    "Speed wall": 0
+   },
+   "v_grades": "",
+   "rope_grades": "",
+   "reset": "",
+   "boards": {
+    "Kilter": 0,
+    "Tension": 1,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 0,
+    "Hangboard": 0,
+    "Campus": 0
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 0,
+    "Lockers": 0
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 1
+   },
+   "included": [
+    0,
+    0
+   ],
+   "climbing_class": [
+    1,
+    1,
+    0
+   ],
+   "space": {
+    "Workspace": 0,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "66 St–Lincoln Center",
+     "1",
+     11,
+     "66 St-Lincoln Center subway station, New York, NY"
+    ],
+    [
+     "59 St–Columbus Circle",
+     "1 A B C D",
+     12,
+     "59 St-Columbus Circle subway station, New York, NY"
+    ],
+    [
+     "72 St",
+     "1 2 3",
+     15,
+     "72 St subway station, Broadway, New York, NY"
+    ]
+   ]
+  },
+  {
+   "name": "Central Rock Gym Chelsea",
+   "source": "centralrockgym.com/chelsea",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": null,
+    "Lead": null,
+    "Auto belay": null,
+    "Speed wall": null
+   },
+   "v_grades": "",
+   "rope_grades": null,
+   "reset": "",
+   "boards": {
+    "Kilter": 1,
+    "Tension": 1,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 0,
+    "Machines": 0,
+    "Hangboard": 0,
+    "Campus": 0
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 0,
+    "Lockers": 0
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 1
+   },
+   "included": [
+    1,
+    1
+   ],
+   "climbing_class": [
+    1,
+    1,
+    0
+   ],
+   "space": {
+    "Workspace": 0,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "34 St–Hudson Yards",
+     "7",
+     10,
+     "34 St-Hudson Yards subway station, New York, NY"
+    ],
+    [
+     "23 St",
+     "C E",
+     12,
+     "23 St subway station C,E, 8th Ave, New York, NY"
+    ]
+   ]
+  },
+  {
+   "name": "Brooklyn Uprising (BK UP)",
+   "source": "bkup.nyc",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": null,
+    "Lead": null,
+    "Auto belay": null,
+    "Speed wall": null
+   },
+   "v_grades": "V0–V10+",
+   "rope_grades": null,
+   "reset": "Every 6 weeks",
+   "boards": {
+    "Kilter": 0,
+    "Tension": 1,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 0,
+    "Hangboard": 1,
+    "Campus": 0
+   },
+   "recovery": {
+    "Sauna": 1,
+    "Showers": 1,
+    "Lockers": 0
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 0
+   },
+   "included": [
+    0,
+    0
+   ],
+   "climbing_class": [
+    1,
+    0,
+    0
+   ],
+   "space": {
+    "Workspace": 1,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "York St",
+     "F",
+     6,
+     "York St subway station, Brooklyn, NY"
+    ],
+    [
+     "High St",
+     "A C",
+     9,
+     "High St subway station, Brooklyn, NY"
+    ],
+    [
+     "Clark St",
+     "2 3",
+     15,
+     "Clark St subway station, Brooklyn, NY"
+    ]
+   ]
+  },
+  {
+   "name": "Gravity Vault Hoboken",
+   "source": "gravityvault.com/locations/hoboken-nj",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": 1,
+    "Lead": 1,
+    "Auto belay": 1,
+    "Speed wall": 1
+   },
+   "v_grades": "",
+   "rope_grades": "",
+   "reset": "",
+   "boards": {
+    "Kilter": 0,
+    "Tension": 0,
+    "MoonBoard": 1,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 1,
+    "Campus": 1
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 1,
+    "Lockers": 1
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 0
+   },
+   "included": [
+    0,
+    1
+   ],
+   "climbing_class": [
+    1,
+    0,
+    0
+   ],
+   "space": {
+    "Workspace": 1,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "Lincoln Harbor",
+     "Light Rail",
+     15,
+     "Lincoln Harbor Light Rail station, Weehawken, NJ"
+    ],
+    [
+     "9 St–Congress St",
+     "Light Rail",
+     17,
+     "9th St-Congress St Light Rail station, Hoboken, NJ"
+    ]
+   ]
+  },
+  {
+   "name": "Gravity Vault Montclair",
+   "source": "gravityvault.com/locations/montclair-nj",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": null,
+    "Lead": null,
+    "Auto belay": null,
+    "Speed wall": null
+   },
+   "v_grades": "",
+   "rope_grades": null,
+   "reset": "",
+   "boards": {
+    "Kilter": 1,
+    "Tension": 0,
+    "MoonBoard": 1,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 1,
+    "Campus": 1
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 1,
+    "Lockers": 1
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 0
+   },
+   "included": [
+    0,
+    1
+   ],
+   "climbing_class": [
+    0,
+    0,
+    0
+   ],
+   "space": {
+    "Workspace": 1,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "Walnut St",
+     "NJ Transit",
+     13,
+     "Walnut Street Station, Montclair, NJ"
+    ],
+    [
+     "Bay St",
+     "NJ Transit",
+     15,
+     "Bay Street Station, Montclair, NJ"
+    ]
+   ]
+  },
+  {
+   "name": "Gravity Vault Chatham",
+   "source": "gravityvault.com/locations/chatham-nj",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": 1,
+    "Lead": 1,
+    "Auto belay": 1,
+    "Speed wall": 0
+   },
+   "v_grades": "",
+   "rope_grades": "",
+   "reset": "",
+   "boards": {
+    "Kilter": 1,
+    "Tension": 0,
+    "MoonBoard": 1,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 1,
+    "Campus": 1
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 0,
+    "Lockers": 1
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 0
+   },
+   "included": [
+    0,
+    1
+   ],
+   "climbing_class": [
+    1,
+    0,
+    0
+   ],
+   "space": {
+    "Workspace": 1,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "Chatham",
+     "NJ Transit",
+     22,
+     "Chatham Station, Chatham, NJ"
+    ]
+   ]
+  },
+  {
+   "name": "Gravity Vault Upper Saddle River",
+   "source": "gravityvault.com/locations/upper-saddle-river-nj",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": 1,
+    "Lead": 1,
+    "Auto belay": 1,
+    "Speed wall": 1
+   },
+   "v_grades": "",
+   "rope_grades": "",
+   "reset": "",
+   "boards": {
+    "Kilter": 1,
+    "Tension": 0,
+    "MoonBoard": 1,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 1,
+    "Campus": 1
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 0,
+    "Lockers": 0
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 0
+   },
+   "included": [
+    0,
+    1
+   ],
+   "climbing_class": [
+    1,
+    0,
+    0
+   ],
+   "space": {
+    "Workspace": 1,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": []
+  },
+  {
+   "name": "Goat Climbing Gym",
+   "source": "goatclimbinggym.com",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": 1,
+    "Lead": 1,
+    "Auto belay": 1,
+    "Speed wall": 1
+   },
+   "v_grades": "",
+   "rope_grades": "",
+   "reset": "Every 5 weeks",
+   "boards": {
+    "Kilter": 0,
+    "Tension": 1,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 1,
+    "Campus": 0
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 0,
+    "Lockers": 0
+   },
+   "classes": {
+    "Yoga": 0,
+    "Fitness": 0
+   },
+   "included": [
+    0,
+    0
+   ],
+   "climbing_class": [
+    1,
+    0,
+    0
+   ],
+   "space": {
+    "Workspace": 0,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": [
+    [
+     "Essex St",
+     "NJ Transit",
+     15,
+     "Essex Street Station, Hackensack, NJ"
+    ]
+   ]
+  },
+  {
+   "name": "Method Climbing",
+   "source": "methodclimb.com",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": 1,
+    "Lead": 0,
+    "Auto belay": 1,
+    "Speed wall": 0
+   },
+   "v_grades": "",
+   "rope_grades": "",
+   "reset": "Every 5–6 weeks",
+   "boards": {
+    "Kilter": 1,
+    "Tension": 1,
+    "MoonBoard": 1,
+    "Spray wall": 1
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 1,
+    "Campus": 1
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 1,
+    "Lockers": 1
+   },
+   "classes": {
+    "Yoga": 1,
+    "Fitness": 1
+   },
+   "included": [
+    1,
+    1
+   ],
+   "climbing_class": [
+    1,
+    1,
+    0
+   ],
+   "space": {
+    "Workspace": 0,
+    "Kids area": 0,
+    "Café": 1
+   },
+   "transit": [
+    [
+     "Newark Broad St",
+     "NJ Transit · Light Rail",
+     9,
+     "Newark Broad Street Station, Newark, NJ"
+    ],
+    [
+     "Newark Penn",
+     "PATH · NJ Transit",
+     17,
+     "Newark Penn Station, Newark, NJ"
+    ]
+   ]
+  },
+  {
+   "name": "New Jersey Rock Gym",
+   "source": "njrockgym.com",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": 1,
+    "Lead": 1,
+    "Auto belay": 1,
+    "Speed wall": 0
+   },
+   "v_grades": "",
+   "rope_grades": "",
+   "reset": "",
+   "boards": {
+    "Kilter": 0,
+    "Tension": 0,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 1,
+    "Machines": 1,
+    "Hangboard": 0,
+    "Campus": 0
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 0,
+    "Lockers": 0
+   },
+   "classes": {
+    "Yoga": 0,
+    "Fitness": 0
+   },
+   "included": [
+    0,
+    0
+   ],
+   "climbing_class": [
+    1,
+    0,
+    0
+   ],
+   "space": {
+    "Workspace": 0,
+    "Kids area": 0,
+    "Café": 1
+   },
+   "transit": []
+  },
+  {
+   "name": "Randolph Climbing Center",
+   "source": "randolphclimbingcenter.com",
+   "climbing": {
+    "Bouldering": 1,
+    "Top rope": 1,
+    "Lead": 1,
+    "Auto belay": 1,
+    "Speed wall": 0
+   },
+   "v_grades": "",
+   "rope_grades": "",
+   "reset": "",
+   "boards": {
+    "Kilter": 0,
+    "Tension": 0,
+    "MoonBoard": 0,
+    "Spray wall": 0
+   },
+   "other_board": "",
+   "training": {
+    "Weights": 0,
+    "Machines": 0,
+    "Hangboard": 0,
+    "Campus": 0
+   },
+   "recovery": {
+    "Sauna": 0,
+    "Showers": 0,
+    "Lockers": 0
+   },
+   "classes": {
+    "Yoga": 0,
+    "Fitness": 0
+   },
+   "included": [
+    0,
+    0
+   ],
+   "climbing_class": [
+    1,
+    1,
+    0
+   ],
+   "space": {
+    "Workspace": 0,
+    "Kids area": 0,
+    "Café": 0
+   },
+   "transit": []
+  }
+ ]
+}

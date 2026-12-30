@@ -1,7 +1,9 @@
 import re, sys, os, shutil, hashlib, json, html
 SRC, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
-CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.json"), encoding="utf-8"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import citydata
+CFG = citydata.site()
 _e = lambda t: html.escape(t, quote=False)
 TITLES = {"index.html": _e(CFG["home_title_en"]), "calendar.html": "Calendar · %s %s" % (_e(CFG["brand"]), _e(CFG["city_en"])), "contact.html": "Contact · %s %s" % (_e(CFG["brand"]), _e(CFG["city_en"]))}
 

@@ -5,7 +5,8 @@ AI crawlers and many search bots do not run JavaScript, so everything they shoul
 """
 import re, os, json, html as H
 import json as _json, os as _os
-SITE = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "site.json"), encoding="utf-8"))
+from citydata import site as _site
+SITE = _site()   # brand from site.json, city names from cities/<city>/city.json
 
 BASE = "https://chudy-rolling.github.io/nynj-climbing-gym-guide/"
 # The price table under the map stays in the HTML for search engines and AI assistants either way.

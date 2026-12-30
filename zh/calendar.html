@@ -225,10 +225,13 @@ class Component extends DCLogic {
     ];
     // Repeating events that don't happen on a date (holiday closing or early closing): [date, gym, name]
     const OFF = [
-      ["2026-12-25", "GV Hoboken", "Happy hour day pass"], ["2026-12-25", "GV Montclair", "Happy hour day pass"], ["2026-12-25", "GV Upper Saddle River", "Happy hour day pass"],
+      ["2026-12-25", "GV Hoboken", "Happy hour day pass"],
+      ["2026-12-25", "GV Montclair", "Happy hour day pass"],
+      ["2026-12-25", "GV Upper Saddle River", "Happy hour day pass"],
       ["2026-12-25", "CRG Manhattan", "Queer Climb Night"],
       ["2026-12-31", "Movement Harlem", "Ladies Night"],
-      ["2027-01-01", "Movement Harlem", "Community Night"], ["2027-01-01", "Movement LIC", "BIPOC Climb Night"]
+      ["2027-01-01", "Movement Harlem", "Community Night"],
+      ["2027-01-01", "Movement LIC", "BIPOC Climb Night"]
     ];
     // One-time events: [date, gym, region, name, start, end, price, audience, source, time note, member price]
     const ONCE = [
