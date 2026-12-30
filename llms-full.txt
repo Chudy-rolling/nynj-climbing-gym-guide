@@ -1,6 +1,6 @@
 # Gym Topo: full data
 
-> Every price and recurring event on Gym Topo (https://chudy-rolling.github.io/nynj-climbing-gym-guide/), as plain text. Prices are as listed by each gym (sales tax may apply), last checked Dec 22, 2026. A short version is at https://chudy-rolling.github.io/nynj-climbing-gym-guide/llms.txt.
+> Every price and recurring event on Gym Topo (https://chudy-rolling.github.io/nynj-climbing-gym-guide/), as plain text. Prices are as listed by each gym (sales tax may apply), last checked Dec 29, 2026. A short version is at https://chudy-rolling.github.io/nynj-climbing-gym-guide/llms.txt.
 
 Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. Each gym links to its own pricing page, which is the source for its numbers.
 
@@ -51,7 +51,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Address: 537 W 27th St, New York, NY 10001
 - Coordinates: 40.751098, -74.004166
 - Climbing: Bouldering only
-- Day pass: $35; with rental shoes: not listed
+- Day pass: $35; with rental shoes: $42
 - Student price: $26 (Ages 22 & under — age-based, not a student discount)
 - Monthly membership: $140; initiation fee: none
 - Membership pays off: after 4 visits a month (monthly price ÷ day pass)
@@ -64,7 +64,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Address: 21 West End Ave, New York, NY 10069
 - Coordinates: 40.772548, -73.990375
 - Climbing: Bouldering, auto belay
-- Day pass: $35; with rental shoes: not listed
+- Day pass: $35; with rental shoes: $42
 - Student price: $26 (Ages 22 & under — age-based, not a student discount)
 - Monthly membership: $140; initiation fee: none
 - Membership pays off: after 4 visits a month (monthly price ÷ day pass)
@@ -372,6 +372,7 @@ Checked by hand on each gym's own website. Day-pass student prices are listed un
 - Gravity Vault Hoboken (Hoboken, NJ): $90 a month, regular $95. Age-based: 20 & under. 1 to 12 month contract. Source: https://gravityvault.com/locations/hoboken-nj/pricing
 - Bouldering Project Brooklyn (Brooklyn, NY): $99 a month, regular $120. Age-based: 14 to 20. $80 activation fee. A separate student rate exists but its price is not listed. Source: https://boulderingproject.com/gowanus-pricing-membership/
 - VITAL West Harlem & Upper East Side (Manhattan, NY): $100 a month, regular $125. High school, college or grad students, with a current class schedule. Sign up at the desk. At least half your visits must be at West Harlem or Upper East Side. Source: https://vitalclimbinggym.com/wh-ues
+- Central Rock Gym Manhattan & Chelsea (Manhattan, NY): $105 a month, regular $140. College students with valid current registration, or ages 22 & under (also 65+, military, veterans, EMTs, NYPD, FDNY, DOE). Source: https://centralrockgym.com/membership/
 - Brooklyn Boulders Queensbridge (Queens, NY): $115 a month, regular $125. Students verified online. Re-verify every 6 months. $49 activation fee. Source: https://qb.brooklynboulders.com/products/student-monthly-membership
 - MetroRock Bushwick (Brooklyn, NY): $115 a month, regular $130. Students, teachers, military, first responders, healthcare workers. 3-month commitment, $49 initiation fee. Source: https://bushwick.metrorock.com/membership
 - Movement Gowanus (Brooklyn, NY): $125 a month, regular $149. Full-time college or grad students (also under 18). Proof within 21 days, then every year. $49 initiation fee. Source: https://movementgyms.com/gowanus/

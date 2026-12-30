@@ -1,5 +1,5 @@
 {
- "updated": "Dec 22, 2026",
+ "updated": "Dec 29, 2026",
  "gyms": [
   {
    "name": "Movement Gowanus",
@@ -219,7 +219,7 @@
    "name": "Central Rock Gym Manhattan",
    "area": "Manhattan, NY",
    "region": "NY",
-   "day_pass_with_shoes": null,
+   "day_pass_with_shoes": 42,
    "day_pass": 35,
    "student_day_pass": 26,
    "monthly": 140,
@@ -239,7 +239,7 @@
    "name": "Central Rock Gym Chelsea",
    "area": "Manhattan, NY",
    "region": "NY",
-   "day_pass_with_shoes": null,
+   "day_pass_with_shoes": 42,
    "day_pass": 35,
    "student_day_pass": 26,
    "monthly": 140,

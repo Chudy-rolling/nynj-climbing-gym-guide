@@ -415,7 +415,7 @@ WEEKDAY_ZH = {"Monday": "周一", "Tuesday": "周二", "Wednesday": "周三", "T
 
 
 
-# Student and youth monthly memberships. Not part of the G array: checked by hand on each gym's own website on Dec 14, 2026.
+# Student and youth monthly memberships. Not part of the G array: checked by hand on each gym's own website on Dec 14, 2026 (Central Rock Gym: Dec 29, 2026).
 # (name, url, area EN, area ZH, student monthly, regular monthly, who qualifies EN, who qualifies ZH)
 STUDENT_MONTHLY = [
     ("Randolph Climbing Center", "https://randolphclimbingcenter.com/", "Randolph, NJ", "新泽西 Randolph", 60, 65,
@@ -435,6 +435,8 @@ STUDENT_MONTHLY = [
     ("VITAL West Harlem & Upper East Side", "https://vitalclimbinggym.com/wh-ues", "Manhattan, NY", "纽约曼哈顿", 100, 125,
      "High school, college or grad students, with a current class schedule. Sign up at the desk. At least half your visits must be at West Harlem or Upper East Side",
      "高中生、本科生、研究生，需带当前课表，在前台办理。至少一半到访在 West Harlem 或 Upper East Side"),
+    ("Central Rock Gym Manhattan & Chelsea", "https://centralrockgym.com/membership/", "Manhattan, NY", "纽约曼哈顿", 105, 140,
+     "College students with valid current registration, or ages 22 & under (also 65+, military, veterans, EMTs, NYPD, FDNY, DOE)", "在读大学生（需有效注册证明），或 22 岁及以下（65 岁以上、军人、退伍军人、急救人员、NYPD、FDNY、DOE 也适用）"),
     ("Brooklyn Boulders Queensbridge", "https://qb.brooklynboulders.com/products/student-monthly-membership", "Queens, NY", "纽约皇后区", 115, 125,
      "Students verified online. Re-verify every 6 months. $49 activation fee", "在线验证学生身份，每 6 个月重新验证，激活费 $49"),
     ("MetroRock Bushwick", "https://bushwick.metrorock.com/membership", "Brooklyn, NY", "纽约布鲁克林", 115, 130,
@@ -533,9 +535,9 @@ def _student_page(self, lang):
         none_p = "%s。其中一些岩馆有其他优惠，可以在日历页查看。" % E("、".join(none))
         h_mon = "学生月会员，从便宜到贵"
         mcols = ["岩馆", "地区", "学生月费", "普通月费", "省下", "谁能用"]
-        mnote = "价格以各岩馆 2026 年 12 月 14 日官网标价为准，可能另加销售税。“省下”是和该岩馆普通月费相比。"
+        mnote = "价格以各岩馆 2026 年 12 月 14 日官网标价为准（Central Rock Gym 为 12 月 29 日），可能另加销售税。“省下”是和该岩馆普通月费相比。"
         mp1 = "<b>有学生优惠，但官网没写金额：</b>Method Climbing（全日制学生）。请向岩馆询问当前价格。"
-        mp2 = "<b>没有列出学生月会员优惠：</b>VITAL Brooklyn 和 Lower East Side、GP81、Central Rock Gym（两家）和 New Jersey Rock Gym。"
+        mp2 = "<b>没有列出学生月会员优惠：</b>VITAL Brooklyn 和 Lower East Side、GP81 和 New Jersey Rock Gym。"
         links = '<a href="index.html">在地图上对比全部岩馆</a> · <a href="calendar.html">查看本周优惠日历</a>'
     else:
         h1 = "Climbing gym student discounts in NYC &amp; New Jersey (2026)"
@@ -550,9 +552,9 @@ def _student_page(self, lang):
         none_p = "%s. Some of them run other deals, which show up on the calendar." % E(", ".join(none))
         h_mon = "Student monthly memberships, cheapest first"
         mcols = ["Gym", "Area", "Student monthly", "Regular monthly", "You save", "Who qualifies"]
-        mnote = "Prices as listed by each gym on Dec 14, 2026; sales tax may apply. \"You save\" compares with the gym's regular monthly price."
+        mnote = "Prices as listed by each gym on Dec 14, 2026 (Central Rock Gym: Dec 29); sales tax may apply. \"You save\" compares with the gym's regular monthly price."
         mp1 = "<b>Student discount offered, price not listed:</b> Method Climbing (full-time students). Ask the gym for the current rate."
-        mp2 = "<b>No student monthly discount listed:</b> VITAL Brooklyn and Lower East Side, GP81, Central Rock Gym (both) and New Jersey Rock Gym."
+        mp2 = "<b>No student monthly discount listed:</b> VITAL Brooklyn and Lower East Side, GP81 and New Jersey Rock Gym."
         links = '<a href="index.html">Compare every gym on the map</a> · <a href="calendar.html">See this week\'s deals</a>'
     title = STUDENT_TITLES[lang]
     toggle = ("../" if zh else "zh/") + STUDENT_PAGE
