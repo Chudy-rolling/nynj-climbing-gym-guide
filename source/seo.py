@@ -19,7 +19,7 @@ STATE_ZH = {"NY": "纽约", "NJ": "新泽西"}
 CITY_ZH = {"Hoboken": "霍博肯", "Montclair": "蒙特克莱尔", "Chatham": "查塔姆", "Upper Saddle River": "上萨德尔里弗",
            "Hackensack": "哈肯萨克", "Fairfield": "费尔菲尔德", "Randolph": "伦道夫"}
 DESC = {
-    "en": {"index.html": "Compare all {n} climbing gyms in NYC and North Jersey: day pass, rental shoes, student discounts, monthly memberships, initiation fees and how many visits a membership pays off after. Prices as listed by each gym, no ads.",
+    "en": {"index.html": "Find the cheapest climbing gym in NYC and North Jersey: day pass prices for all {n} gyms, plus rental shoes, student discounts, monthly memberships and initiation fees. Prices as listed by each gym, no ads.",
            "calendar.html": "Weekly climbing deals and community nights at NYC and New Jersey gyms: student days, BOGO passes, ladies nights, LGBTQ+ and BIPOC meetups.",
            "contact.html": "Send a correction or update for " + SITE["brand"] + ", an independent, ad-free guide to climbing gyms in NYC and New Jersey."},
     "zh": {"index.html": "对比纽约市和北新泽西全部 {n} 家岩馆：日票、含租鞋价格、学生优惠、月会员、入会费，以及月会员几次回本。价格以各岩馆标价为准，无广告。",

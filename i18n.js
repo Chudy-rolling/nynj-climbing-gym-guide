@@ -150,7 +150,7 @@
     return s.replace(/day pass \$/, "日票 $").split(", ").map(function (p) { return tr(p); }).join("，");
   }
   var PAGE_TITLES = {
-    "Gym Topo · Climbing Gym Guide for NYC & North Jersey": "Gym Topo 岩馆指南 · 纽约新泽西",
+    "Cheapest Climbing Gyms in NYC & NJ: Day Pass Prices · Gym Topo": "Gym Topo 岩馆指南 · 纽约新泽西",
     "Calendar · Gym Topo NYC & North Jersey": "日历 · Gym Topo 岩馆指南",
     "Contact · Gym Topo NYC & North Jersey": "联系我们 · Gym Topo 岩馆指南"
   };
