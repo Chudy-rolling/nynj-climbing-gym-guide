@@ -1,5 +1,5 @@
 {
-"updated": "Dec 25, 2026",
+"updated": "Dec 31, 2026",
 "weekly": [
   {"gym": "NJ Rock Gym", "region": "NJ", "name": "Student special", "weekday": 1, "weeks": null, "start": null, "end": null, "price": "$12 ($17 with rental)", "audience": "student", "source": "https://njrockgym.com/"},
   {"gym": "Randolph", "region": "NJ", "name": "Beginner night: free rentals", "weekday": 1, "weeks": null, "start": 16, "end": 22, "price": "Free rentals with a day pass", "audience": "everyone", "source": "https://randolphclimbingcenter.com/", "time_note": "From 4pm"},
@@ -10,6 +10,7 @@
   {"gym": "Goat", "region": "NJ", "name": "Transcend Meetup", "weekday": 1, "weeks": [2], "start": null, "end": null, "price": "$18 ($21 with gear)", "audience": "lgbtq", "source": "https://goatclimbinggym.com/climbing/meetup/", "time_note": "Time not listed"},
   {"gym": "Movement LIC", "region": "NY", "name": "Queer Climb Night", "weekday": 1, "weeks": [-1], "start": 18.5, "end": 21, "price": "$15", "audience": "lgbtq", "source": "https://movementgyms.com/lic/events"},
   {"gym": "MetroRock Bushwick", "region": "NY", "name": "Adaptive Climb Night", "weekday": 1, "weeks": null, "start": null, "end": null, "price": "$23, free gear", "audience": "other", "source": "https://bushwick.metrorock.com/bushwick-rates", "time_note": "Time not listed"},
+  {"gym": "Bouldering Project", "region": "NY", "name": "Trivia Community Night", "weekday": 1, "weeks": [1], "start": 19, "end": 21, "price": "$0–$32", "audience": "everyone", "source": "https://boulderingproject.com/brooklyn-events/"},
   {"gym": "Goat", "region": "NJ", "name": "CLIMB/R social night", "weekday": 2, "weeks": null, "start": 18.5, "end": 21, "price": "$18 ($21 with gear)", "audience": "everyone", "source": "https://goatclimbinggym.com/climbing/meetup/"},
   {"gym": "NJ Rock Gym", "region": "NJ", "name": "Ladies special", "weekday": 2, "weeks": null, "start": null, "end": null, "price": "$12 ($17 with rental)", "audience": "women", "source": "https://njrockgym.com/"},
   {"gym": "Randolph", "region": "NJ", "name": "BOGO day pass", "weekday": 2, "weeks": null, "start": null, "end": null, "price": "Buy one, get one", "audience": "everyone", "source": "https://randolphclimbingcenter.com/"},
@@ -31,6 +32,7 @@
   {"gym": "Goat", "region": "NJ", "name": "BIPOC Meetup", "weekday": 3, "weeks": [-2], "start": 19, "end": 21, "price": "$18 ($21 with gear)", "audience": "bipoc", "source": "https://goatclimbinggym.com/climbing/meetup/"},
   {"gym": "MetroRock Bushwick", "region": "NY", "name": "Women Crush Wednesdays", "weekday": 3, "weeks": null, "start": null, "end": null, "price": "$23, free gear", "audience": "women", "source": "https://bushwick.metrorock.com/bushwick-rates", "time_note": "Time not listed"},
   {"gym": "Method Climbing", "region": "NJ", "name": "Ladies Crew Meetup", "weekday": 3, "weeks": [2], "start": 19, "end": 21, "price": "$18 with gear", "audience": "women", "source": "https://methodclimb.com/events"},
+  {"gym": "Bouldering Project", "region": "NY", "name": "QTPOC on the Rocks", "weekday": 3, "weeks": [-1], "start": 19, "end": 22, "price": "$15", "audience": "lgbtq", "source": "https://boulderingproject.com/brooklyn-events/"},
   {"gym": "Randolph", "region": "NJ", "name": "College student night", "weekday": 4, "weeks": null, "start": 16, "end": 22, "price": "$14 + $6 rental", "audience": "student", "source": "https://randolphclimbingcenter.com/", "time_note": "From 4pm"},
   {"gym": "Movement Harlem", "region": "NY", "name": "Trans, Non-binary, Intersex Climbing", "weekday": 4, "weeks": [1], "start": 19, "end": 21, "price": "Price not listed", "audience": "lgbtq", "source": "https://movementgyms.com/harlem/events/"},
   {"gym": "Movement Harlem", "region": "NY", "name": "BIPOC Meetup", "weekday": 4, "weeks": [3], "start": 19, "end": 21, "price": "$15, rentals included", "audience": "bipoc", "source": "https://movementgyms.com/harlem/events/"},
@@ -52,6 +54,7 @@
   {"gym": "Method Climbing", "region": "NJ", "name": "Student Night", "weekday": 5, "weeks": null, "start": 18, "end": 23, "price": "$18 with gear", "audience": "student", "source": "https://methodclimb.com/events"},
   {"gym": "Goat", "region": "NJ", "name": "Brown Girls Climb", "weekday": 6, "weeks": [2], "start": 10, "end": 12, "price": "Price not listed", "audience": "bipoc", "source": "https://goatclimbinggym.com/climbing/meetup/"},
   {"gym": "Movement Gowanus", "region": "NY", "name": "The Phoenix (sober climbing)", "weekday": 6, "weeks": [2], "start": 17, "end": 19, "price": "Free", "audience": "other", "source": "https://movementgyms.com/gowanus/events/"},
+  {"gym": "BK UP", "region": "NY", "name": "Boulder & Wiser (40+)", "weekday": 6, "weeks": [2], "start": 10, "end": 12, "price": "Discounted day pass", "audience": "other", "source": "https://www.bkup.nyc/events"},
   {"gym": "Goat", "region": "NJ", "name": "Adaptive Climbing Group", "weekday": 0, "weeks": [1], "start": 15.5, "end": 17.5, "price": "Price not listed", "audience": "other", "source": "https://goatclimbinggym.com/climbing/meetup/"}
 ],
 "off": [
@@ -60,8 +63,10 @@
   {"date": "2026-12-25", "gym": "GV Upper Saddle River", "name": "Happy hour day pass"},
   {"date": "2026-12-25", "gym": "CRG Manhattan", "name": "Queer Climb Night"},
   {"date": "2026-12-31", "gym": "Movement Harlem", "name": "Ladies Night"},
+  {"date": "2026-12-31", "gym": "MetroRock Bushwick", "name": "Queers4Climbing"},
   {"date": "2027-01-01", "gym": "Movement Harlem", "name": "Community Night"},
-  {"date": "2027-01-01", "gym": "Movement LIC", "name": "BIPOC Climb Night"}
+  {"date": "2027-01-01", "gym": "Movement LIC", "name": "BIPOC Climb Night"},
+  {"date": "2027-01-04", "gym": "Bouldering Project", "name": "Trivia Community Night"}
 ],
 "once": [
   {"date": "2026-12-26", "gym": "GV Hoboken", "region": "NJ", "name": "Holiday day pass", "start": 9, "end": 12, "price": "$15", "audience": "everyone", "source": "https://gravityvault.com/locations/hoboken-nj/events", "time_note": null, "member_price": "Included with membership"},
@@ -73,7 +78,17 @@
   {"date": "2027-01-01", "gym": "Movement Harlem", "region": "NY", "name": "Bring a Friend", "start": 12, "end": 18, "price": "50% off for both of you", "audience": "everyone", "source": "https://movementgyms.com/harlem/events/", "time_note": null, "member_price": "Bring a guest"},
   {"date": "2027-01-01", "gym": "Movement Gowanus", "region": "NY", "name": "Bring a Friend", "start": 12, "end": 18, "price": "50% off for both of you", "audience": "everyone", "source": "https://movementgyms.com/gowanus/events/", "time_note": null, "member_price": "Bring a guest"},
   {"date": "2027-01-01", "gym": "GV Upper Saddle River", "region": "NJ", "name": "Holiday day pass", "start": null, "end": null, "price": "$15", "audience": "everyone", "source": "https://gravityvault.com/locations/upper-saddle-river-nj", "time_note": "Before 12pm", "member_price": "Included with membership"},
+  {"date": "2027-01-08", "gym": "BK UP", "region": "NY", "name": "Sober Social Sesh", "start": 18, "end": 22, "price": "Day pass required", "audience": "other", "source": "https://www.bkup.nyc/events", "time_note": null, "member_price": "Included with membership"},
   {"date": "2027-01-12", "gym": "Bouldering Project", "region": "NY", "name": "New Member Meetup", "start": 19, "end": 21, "price": "Members can bring a friend", "audience": "members", "source": "https://boulderingproject.com/brooklyn-events/", "time_note": null, "member_price": "Free"},
-  {"date": "2027-01-24", "gym": "Bouldering Project", "region": "NY", "name": "New Member Meetup", "start": 15, "end": 17, "price": "Members can bring a friend", "audience": "members", "source": "https://boulderingproject.com/brooklyn-events/", "time_note": null, "member_price": "Free"}
+  {"date": "2027-01-14", "gym": "BK UP", "region": "NY", "name": "Babes on Boulders", "start": 19, "end": 21, "price": "Day pass required", "audience": "women", "source": "https://www.bkup.nyc/events", "time_note": null, "member_price": "Included with membership"},
+  {"date": "2027-01-14", "gym": "Bouldering Project", "region": "NY", "name": "Climb & Connect", "start": 18, "end": 21, "price": "$20 with gear", "audience": "everyone", "source": "https://boulderingproject.com/brooklyn-events/", "time_note": null, "member_price": "Not listed"},
+  {"date": "2027-01-15", "gym": "BK UP", "region": "NY", "name": "Sober Social Sesh", "start": 18, "end": 22, "price": "Day pass required", "audience": "other", "source": "https://www.bkup.nyc/events", "time_note": null, "member_price": "Included with membership"},
+  {"date": "2027-01-17", "gym": "BK UP", "region": "NY", "name": "The Phoenix (sober climbing)", "start": 15, "end": 17, "price": "Free", "audience": "other", "source": "https://www.bkup.nyc/events", "time_note": null, "member_price": "Included with membership"},
+  {"date": "2027-01-19", "gym": "BK UP", "region": "NY", "name": "Board Night", "start": 18.5, "end": 19.5, "price": "Day pass required", "audience": "everyone", "source": "https://www.bkup.nyc/events", "time_note": null, "member_price": "Included with membership"},
+  {"date": "2027-01-21", "gym": "BK UP", "region": "NY", "name": "Short & Sweet", "start": 19, "end": 21, "price": "Discounted day pass, free gear", "audience": "other", "source": "https://www.bkup.nyc/events", "time_note": null, "member_price": "Free"},
+  {"date": "2027-01-22", "gym": "BK UP", "region": "NY", "name": "Sober Social Sesh", "start": 18, "end": 22, "price": "Day pass required", "audience": "other", "source": "https://www.bkup.nyc/events", "time_note": null, "member_price": "Included with membership"},
+  {"date": "2027-01-24", "gym": "Bouldering Project", "region": "NY", "name": "New Member Meetup", "start": 15, "end": 17, "price": "Members can bring a friend", "audience": "members", "source": "https://boulderingproject.com/brooklyn-events/", "time_note": null, "member_price": "Free"},
+  {"date": "2027-01-29", "gym": "BK UP", "region": "NY", "name": "Sober Social Sesh", "start": 18, "end": 22, "price": "Day pass required", "audience": "other", "source": "https://www.bkup.nyc/events", "time_note": null, "member_price": "Included with membership"},
+  {"date": "2027-01-30", "gym": "BK UP", "region": "NY", "name": "Babes on Boulders", "start": 19, "end": 21, "price": "Day pass required", "audience": "women", "source": "https://www.bkup.nyc/events", "time_note": null, "member_price": "Included with membership"}
 ]
 }

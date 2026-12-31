@@ -44,7 +44,7 @@ button{cursor:pointer}
 
   <div class="pad" style="padding: 36px 48px 0; display: flex; flex-direction: column; gap: 10px">
     <h1 class="h1" style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 70%; font-weight: 850; font-size: 56px; line-height: 0.95">Plan your climbing week</h1>
-    <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #4BA88A"></span>Data updated Dec 25, 2026 · Times and prices can change, so check the gym's page before you go</p>
+    <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #4BA88A"></span>Data updated Dec 31, 2026 · Times and prices can change, so check the gym's page before you go</p>
   </div>
 
   <div class="pad" style="padding: 22px 48px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
@@ -106,7 +106,7 @@ button{cursor:pointer}
     <div style="{{ rowHead }}">
       <span></span>
       <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
-        <div style="{{ d.headStyle }}"><span style="font-size: 13px; font-weight: 700; color: #586B3A">{{ d.dow }}</span><span style="{{ d.numStyle }}">{{ d.num }}</span></div>
+        <div style="{{ d.headStyle }}"><span style="font-size: 13px; font-weight: 700; color: #586B3A; white-space: nowrap">{{ d.dow }}</span><span style="{{ d.numStyle }}">{{ d.num }}</span></div>
       </sc-for>
     </div>
     <div style="{{ rowAllDay }}">
@@ -166,6 +166,7 @@ class Component extends DCLogic {
       ["Goat", "NJ", "Transcend Meetup", 1, [2], null, null, "$18 ($21 with gear)", "lgbtq", GOAT, "Time not listed"],
       ["Movement LIC", "NY", "Queer Climb Night", 1, [-1], 18.5, 21, "$15", "lgbtq", MV + "lic/events"],
       ["MetroRock Bushwick", "NY", "Adaptive Climb Night", 1, null, null, null, "$23, free gear", "other", "https://bushwick.metrorock.com/bushwick-rates", "Time not listed"],
+      ["Bouldering Project", "NY", "Trivia Community Night", 1, [1], 19, 21, "$0–$32", "everyone", "https://boulderingproject.com/brooklyn-events/"],
       ["Goat", "NJ", "CLIMB/R social night", 2, null, 18.5, 21, "$18 ($21 with gear)", "everyone", GOAT],
       ["NJ Rock Gym", "NJ", "Ladies special", 2, null, null, null, "$12 ($17 with rental)", "women", NJRG],
       ["Randolph", "NJ", "BOGO day pass", 2, null, null, null, "Buy one, get one", "everyone", RCC],
@@ -187,6 +188,7 @@ class Component extends DCLogic {
       ["Goat", "NJ", "BIPOC Meetup", 3, [-2], 19, 21, "$18 ($21 with gear)", "bipoc", GOAT],
       ["MetroRock Bushwick", "NY", "Women Crush Wednesdays", 3, null, null, null, "$23, free gear", "women", "https://bushwick.metrorock.com/bushwick-rates", "Time not listed"],
       ["Method Climbing", "NJ", "Ladies Crew Meetup", 3, [2], 19, 21, "$18 with gear", "women", "https://methodclimb.com/events"],
+      ["Bouldering Project", "NY", "QTPOC on the Rocks", 3, [-1], 19, 22, "$15", "lgbtq", "https://boulderingproject.com/brooklyn-events/"],
       ["Randolph", "NJ", "College student night", 4, null, 16, 22, "$14 + $6 rental", "student", RCC, "From 4pm"],
       ["Movement Harlem", "NY", "Trans, Non-binary, Intersex Climbing", 4, [1], 19, 21, "Price not listed", "lgbtq", MV + "harlem/events/"],
       ["Movement Harlem", "NY", "BIPOC Meetup", 4, [3], 19, 21, "$15, rentals included", "bipoc", MV + "harlem/events/"],
@@ -208,6 +210,7 @@ class Component extends DCLogic {
       ["Method Climbing", "NJ", "Student Night", 5, null, 18, 23, "$18 with gear", "student", "https://methodclimb.com/events"],
       ["Goat", "NJ", "Brown Girls Climb", 6, [2], 10, 12, "Price not listed", "bipoc", GOAT],
       ["Movement Gowanus", "NY", "The Phoenix (sober climbing)", 6, [2], 17, 19, "Free", "other", MV + "gowanus/events/"],
+      ["BK UP", "NY", "Boulder & Wiser (40+)", 6, [2], 10, 12, "Discounted day pass", "other", "https://www.bkup.nyc/events"],
       ["Goat", "NJ", "Adaptive Climbing Group", 0, [1], 15.5, 17.5, "Price not listed", "other", GOAT]
     ];
     // Repeating events that don't happen on a date (holiday closing or early closing): [date, gym, name]
@@ -217,8 +220,10 @@ class Component extends DCLogic {
       ["2026-12-25", "GV Upper Saddle River", "Happy hour day pass"],
       ["2026-12-25", "CRG Manhattan", "Queer Climb Night"],
       ["2026-12-31", "Movement Harlem", "Ladies Night"],
+      ["2026-12-31", "MetroRock Bushwick", "Queers4Climbing"],
       ["2027-01-01", "Movement Harlem", "Community Night"],
-      ["2027-01-01", "Movement LIC", "BIPOC Climb Night"]
+      ["2027-01-01", "Movement LIC", "BIPOC Climb Night"],
+      ["2027-01-04", "Bouldering Project", "Trivia Community Night"]
     ];
     // One-time events: [date, gym, region, name, start, end, price, audience, source, time note, member price]
     const ONCE = [
@@ -231,8 +236,18 @@ class Component extends DCLogic {
       ["2027-01-01", "Movement Harlem", "NY", "Bring a Friend", 12, 18, "50% off for both of you", "everyone", MV + "harlem/events/", null, "Bring a guest"],
       ["2027-01-01", "Movement Gowanus", "NY", "Bring a Friend", 12, 18, "50% off for both of you", "everyone", MV + "gowanus/events/", null, "Bring a guest"],
       ["2027-01-01", "GV Upper Saddle River", "NJ", "Holiday day pass", null, null, "$15", "everyone", GV + "upper-saddle-river-nj", "Before 12pm", "Included with membership"],
+      ["2027-01-08", "BK UP", "NY", "Sober Social Sesh", 18, 22, "Day pass required", "other", "https://www.bkup.nyc/events", null, "Included with membership"],
       ["2027-01-12", "Bouldering Project", "NY", "New Member Meetup", 19, 21, "Members can bring a friend", "members", "https://boulderingproject.com/brooklyn-events/", null, "Free"],
-      ["2027-01-24", "Bouldering Project", "NY", "New Member Meetup", 15, 17, "Members can bring a friend", "members", "https://boulderingproject.com/brooklyn-events/", null, "Free"]
+      ["2027-01-14", "BK UP", "NY", "Babes on Boulders", 19, 21, "Day pass required", "women", "https://www.bkup.nyc/events", null, "Included with membership"],
+      ["2027-01-14", "Bouldering Project", "NY", "Climb & Connect", 18, 21, "$20 with gear", "everyone", "https://boulderingproject.com/brooklyn-events/", null, "Not listed"],
+      ["2027-01-15", "BK UP", "NY", "Sober Social Sesh", 18, 22, "Day pass required", "other", "https://www.bkup.nyc/events", null, "Included with membership"],
+      ["2027-01-17", "BK UP", "NY", "The Phoenix (sober climbing)", 15, 17, "Free", "other", "https://www.bkup.nyc/events", null, "Included with membership"],
+      ["2027-01-19", "BK UP", "NY", "Board Night", 18.5, 19.5, "Day pass required", "everyone", "https://www.bkup.nyc/events", null, "Included with membership"],
+      ["2027-01-21", "BK UP", "NY", "Short & Sweet", 19, 21, "Discounted day pass, free gear", "other", "https://www.bkup.nyc/events", null, "Free"],
+      ["2027-01-22", "BK UP", "NY", "Sober Social Sesh", 18, 22, "Day pass required", "other", "https://www.bkup.nyc/events", null, "Included with membership"],
+      ["2027-01-24", "Bouldering Project", "NY", "New Member Meetup", 15, 17, "Members can bring a friend", "members", "https://boulderingproject.com/brooklyn-events/", null, "Free"],
+      ["2027-01-29", "BK UP", "NY", "Sober Social Sesh", 18, 22, "Day pass required", "other", "https://www.bkup.nyc/events", null, "Included with membership"],
+      ["2027-01-30", "BK UP", "NY", "Babes on Boulders", 19, 21, "Day pass required", "women", "https://www.bkup.nyc/events", null, "Included with membership"]
     ];
     const ALL = E.concat(ONCE.map(o => { const e = [o[1], o[2], o[3], null, null, o[4], o[5], o[6], o[7], o[8], o[9]]; e.date = o[0]; e.member = o[10]; return e; }));
     // Member price: day-pass deals are covered by a membership; community nights are free for members.
@@ -242,6 +257,7 @@ class Component extends DCLogic {
       if (x[2] === "Member Night Meetup") return "Free, plus a guest pass";
       if (x[0] === "MetroRock Bushwick") return "Included with membership";
       if (NOT_LISTED.includes(x[2])) return "Not listed";
+      if (x[0] === "BK UP") return "Included with membership";
       if (/day pass|special|Ladies night|College student night|Student Night|Community Night/.test(x[2])) return "Included with membership";
       return "Free";
     };
@@ -250,7 +266,7 @@ class Component extends DCLogic {
       bipoc: ["BIPOC", "#9FE3CF", "#D2F2E8"], everyone: ["Open to all", "#8EC5E8", "#D3E8F5"], other: ["Community", "#C8D3AA", "#E5EBD4"], members: ["Members", "#E8B88E", "#F5DFCB"]
     };
     const { aud, region, off, sel } = this.state;
-    const START = 10, END = 22, HOUR = 57;
+    const START = 10, END = 22, HOUR = 58;
     const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay() + 6) % 7) + off * 7);
     const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -298,29 +314,33 @@ class Component extends DCLogic {
       }));
       // side-by-side lanes for events that overlap in time
       const timed = all.filter(x => x.e[5] != null).sort((a, b) => a.e[5] - b.e[5] || b.e[6] - a.e[6]);
-      const lanes = [], placed = [];
+      // Only events that overlap share the width: a new group starts when everything before it has ended.
+      const placed = []; let lanes = [], group = [], groupEnd = 0, n = 1;
+      const close = () => { group.forEach(p => { p.of = lanes.length; }); n = Math.max(n, lanes.length); lanes = []; group = []; };
       timed.forEach(x => {
+        if (group.length && x.e[5] >= groupEnd) close();
         let li = lanes.findIndex(end => end <= x.e[5]);
         if (li < 0) { li = lanes.length; lanes.push(0); }
-        lanes[li] = x.e[6]; placed.push({ x, li });
+        lanes[li] = x.e[6]; groupEnd = Math.max(group.length ? groupEnd : 0, x.e[6]);
+        const p = { x, li }; group.push(p); placed.push(p);
       });
-      const n = Math.max(1, lanes.length);
-      const blocks = placed.map(({ x, li }) => {
-        const top = (Math.max(x.e[5], START) - START) * HOUR, h = (Math.min(x.e[6], END) - Math.max(x.e[5], START)) * HOUR;
+      close();
+      const blocks = placed.map(({ x, li, of }) => {
+        const top = (Math.max(x.e[5], START) - START) * HOUR, h = Math.max(82, (Math.min(x.e[6], END) - Math.max(x.e[5], START)) * HOUR);
         return {
           name: x.e[2], sub: x.sub, time: timeOf(x.e), pick: x.pick, aria: x.e[2] + ", " + x.sub + ", " + timeOf(x.e),
-          style: "position: absolute; top: " + (top + 1) + "px; height: " + (h - 2) + "px; left: calc(" + (li / n * 100) + "% + 1px); width: calc(" + (100 / n) + "% - 2px); box-sizing: border-box; overflow: hidden; overflow-wrap: anywhere; text-align: left; border: " + (x.on ? "2px solid #2B3A12" : "1px solid rgba(43,58,18,0.18)") + "; border-radius: 6px; padding: 2px 3px 2px 4px; font: 11px/1.2 'Atkinson Hyperlegible', sans-serif; color: #2B3A12; background: " + AUD[x.e[8]][2] + "; z-index: " + (x.on ? 3 : 1)
+          style: "position: absolute; top: " + (top + 1) + "px; height: " + (h - 2) + "px; left: calc(" + (li / of * 100) + "% + 1px); width: calc(" + (100 / of) + "% - 2px); box-sizing: border-box; overflow: hidden; overflow-wrap: anywhere; text-align: left; border: " + (x.on ? "2px solid #2B3A12" : "1px solid rgba(43,58,18,0.18)") + "; border-radius: 6px; padding: 2px 1px 2px 3px; font: 11px/1.2 'Atkinson Hyperlegible', sans-serif; color: #2B3A12; background: " + AUD[x.e[8]][2] + "; z-index: " + (x.on ? 3 : 1)
         };
       });
       return {
-        dow: DAYS[d.getDay()], num: d.getDate(), allDay, timed: blocks, weight: Math.max(n, allDay.length ? 1.5 : 1.15),
-        headStyle: "display: flex; align-items: center; gap: 4px; padding: 10px 8px; border-left: 1px solid #E6EBDA; background: " + (isT ? "#E4EDD3" : "transparent"),
-        numStyle: "font-family: Anybody, sans-serif; font-stretch: 80%; font-weight: 850; font-size: 20px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; box-sizing: border-box; padding: 0 6px; border-radius: 999px; " + (isT ? "background: #3B5020; color: #F4F7EE" : "color: #2B3A12"),
+        dow: DAYS[d.getDay()], num: d.getDate(), allDay, timed: blocks, weight: Math.max(n, allDay.length ? 1.3 : 1.15),
+        headStyle: "display: flex; align-items: center; gap: 2px; padding: 10px 2px 10px 7px; border-left: 1px solid #E6EBDA; background: " + (isT ? "#E4EDD3" : "transparent"),
+        numStyle: "font-family: Anybody, sans-serif; font-stretch: 80%; font-weight: 850; font-size: 20px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; box-sizing: border-box; padding: 0 4px; border-radius: 999px; " + (isT ? "background: #3B5020; color: #F4F7EE" : "color: #2B3A12"),
         colStyle: "position: relative; height: " + ((END - START) * HOUR) + "px; border-left: 1px solid #E6EBDA; background: " + (isT ? "#F6F9EE" : "transparent")
       };
     });
     // Days with more events at the same time get a wider column, so every event stays readable.
-    const cols = "display: grid; grid-template-columns: 64px " + days.map(d => "minmax(0, " + d.weight + "fr)").join(" ") + "; --calw: " + Math.max(860, Math.round(64 + 84 * days.reduce((a, d) => a + d.weight, 0))) + "px";
+    const cols = "display: grid; grid-template-columns: 56px " + days.map(d => "minmax(0, " + d.weight + "fr)").join(" ") + "; --calw: " + Math.max(860, Math.round(64 + 84 * days.reduce((a, d) => a + d.weight, 0))) + "px";
     const hours = [], lines = [];
     for (let h = START; h < END; h++) {
       hours.push({ label: hm(h), style: "position: absolute; right: 8px; top: " + ((h - START) * HOUR - 7) + "px; font-size: 11px; font-weight: 700; color: #586B3A; display: " + (h === START ? "none" : "block") });
