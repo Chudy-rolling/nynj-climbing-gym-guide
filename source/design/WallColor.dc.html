@@ -143,11 +143,36 @@ button{cursor:pointer}
       <div style="position: absolute; left: 64%; right: 2.5%; bottom: 14px; display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.4; color: #586B3A"><span>Prices as listed by each gym; sales tax may apply.</span><span>Outlines: NYC City Planning, US Census Bureau.</span></div>
     </div>
   </div>
+  <section id="cheapest" class="cheap" aria-labelledby="cheap-h" style="padding: 36px 48px 48px; display: flex; flex-direction: column; gap: 18px; border-top: 1px solid #DDE3CF">
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 900px">
+      <h2 id="cheap-h" class="cheap-h" style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 70%; font-weight: 850; font-size: 44px; line-height: 1.1; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; color: #3B5020">Cheapest day pass in
+        <span style="position: relative; display: inline-flex; flex-direction: column">
+          <button type="button" aria-haspopup="listbox" aria-expanded="{{ cheapOpenAria }}" onClick="{{ cheapToggle }}" style="font: inherit; font-stretch: inherit; color: #3B5020; background: #FFFFFF; border: 2px solid #3B5020; border-radius: 12px; padding: 2px 16px; cursor: pointer; display: flex; align-items: center; gap: 10px">{{ cheapLabel }}<span aria-hidden="true" style="font-size: 20px">&#9662;</span></button>
+          <span role="listbox" style="{{ cheapMenuStyle }}">
+            <sc-for list="{{ cheapCities }}" as="o" hint-placeholder-count="2">
+              <button type="button" role="option" aria-selected="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button>
+            </sc-for>
+          </span>
+        </span>
+      </h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #586B3A">Regular day pass, lowest first, as each gym lists it before tax.</p>
+    </div>
+    <div class="cheap-cards" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+      <sc-for list="{{ cheapRows }}" as="r" hint-placeholder-count="3">
+        <a href="{{ r.page }}" class="cheap-card" style="{{ r.card }}">
+          <span style="{{ r.rankStyle }}">{{ r.rank }}</span>
+          <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><b style="font-family: Anybody, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 28px; line-height: 1.15">{{ r.name }} <span style="white-space: nowrap">day pass</span></b><span style="{{ r.areaStyle }}">{{ r.area }}</span></span>
+          <span class="cheap-price" style="font-family: Anybody, sans-serif; font-stretch: 75%; font-weight: 850; font-size: 72px; line-height: 1">{{ r.price }}</span>
+        </a>
+      </sc-for>
+    </div>
+    <a href="#map" onClick="{{ cheapSeeAll }}" style="font-weight: 700; font-size: 15px; color: #3B5020">See all gyms &rarr;</a>
+  </section>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { region: "all", max: 39, student: false, nofee: false, ropes: false, sel: 0, hov: 0, liked: false, shareOpen: false, copied: false, fOpen: false }; }
+  constructor(p) { super(p); this.state = { region: "all", max: 39, student: false, nofee: false, ropes: false, sel: 0, hov: 0, cheapRegion: "NY", cheapOpen: false, liked: false, shareOpen: false, copied: false, fOpen: false }; }
   renderVals() {
     const POS = {"all":[[16,53.01,71.82,53.01,71.82,0.0,53.01,71.82,53.01,71.82,0.0,53.01,71.82,53.01,71.82,0.0],[16,55.6,56.82,55.6,56.82,0.0,55.6,56.82,55.6,56.82,0.0,55.6,56.82,55.6,56.82,0.0],[16,55.71,63.96,55.71,63.96,0.0,55.71,63.96,55.71,63.96,0.0,55.71,63.96,55.71,63.96,0.0],[16,53.1,72.02,53.1,72.02,0.0,53.1,72.02,53.1,72.02,0.0,53.1,72.02,53.1,72.02,0.0],[16,55.27,66.99,55.27,66.99,0.0,55.27,66.99,55.27,66.99,0.0,55.27,66.99,55.27,66.99,0.0],[16,52.94,67.65,52.94,67.65,0.0,52.94,67.65,52.94,67.65,0.0,52.94,67.65,52.94,67.65,0.0],[16,55.03,55.98,55.03,55.98,0.0,55.03,55.98,55.03,55.98,0.0,55.03,55.98,55.03,55.98,0.0],[16,55.58,59.49,55.58,59.49,0.0,55.58,59.49,55.58,59.49,0.0,55.58,59.49,55.58,59.49,0.0],[16,56.34,63.49,56.34,63.49,0.0,56.34,63.49,56.34,63.49,0.0,56.34,63.49,56.34,63.49,0.0],[16,57.53,68.84,57.53,68.84,0.0,57.53,68.84,57.53,68.84,0.0,57.53,68.84,57.53,68.84,0.0],[16,57.8,68.7,57.8,68.7,0.0,57.8,68.7,57.8,68.7,0.0,57.8,68.7,57.8,68.7,0.0],[16,52.65,61.16,52.65,61.16,0.0,52.65,61.16,52.65,61.16,0.0,52.65,61.16,52.65,61.16,0.0],[16,51.64,63.67,51.64,63.67,0.0,51.64,63.67,51.64,63.67,0.0,51.64,63.67,51.64,63.67,0.0],[16,52.84,69.13,52.84,69.13,0.0,52.84,69.13,52.84,69.13,0.0,52.84,69.13,52.84,69.13,0.0],[36,48.84,62.92,49.72,63.23,6.4,46.69,61.95,49.72,63.23,14.1,44.96,57.99,49.72,63.23,18.6],[36,36.05,56.49,36.05,56.49,0.0,36.03,56.45,36.05,56.49,0.2,34.59,56.87,36.05,56.49,4.3],[36,23.95,65.94,23.95,65.94,0.0,23.95,65.94,23.95,65.94,0.0,23.95,65.94,23.95,65.94,0.0],[36,43.32,28.43,43.32,28.43,0.0,43.32,28.43,43.32,28.43,0.0,43.32,28.43,43.32,28.43,0.0],[36,48.87,48.55,48.87,48.55,0.0,48.87,48.55,48.87,48.55,0.0,49.62,46.74,48.87,48.55,4.8],[36,39.55,64.6,39.55,64.6,0.0,39.41,64.71,39.55,64.6,0.8,38.96,68.28,39.55,64.6,8.9],[36,30.31,48.3,30.31,48.3,0.0,30.31,48.3,30.31,48.3,0.0,29.22,46.1,30.31,48.3,6.1],[36,6.75,50.61,6.75,50.61,0.0,6.75,50.61,6.75,50.61,0.0,6.75,50.61,6.75,50.61,0.0]],"NY":[[36,18.28,88.86,19.36,91.31,16.1,17.28,88.22,19.36,91.31,14.5,14.17,91.64,19.36,91.31,15.0],[36,32.24,19.12,31.88,18.59,4.0,32.92,20.12,31.88,18.59,7.2,34.48,20.31,31.88,18.59,8.6],[36,31.62,53.79,32.42,53.19,6.6,30.71,54.46,32.42,53.19,8.8,29.52,55.34,32.42,53.19,9.8],[36,20.86,94.72,19.78,92.27,16.1,21.82,95.63,19.78,92.27,15.2,24.54,92.94,19.78,92.27,13.8],[36,30.27,67.87,30.27,67.87,0.0,30.27,67.87,30.27,67.87,0.0,30.27,67.88,30.27,67.87,0.0],[36,19.0,71.07,19.0,71.07,0.0,19.07,69.94,19.0,71.07,4.2,19.01,67.88,19.0,71.07,7.6],[36,28.74,14.0,29.11,14.53,4.0,28.06,13.01,29.11,14.53,7.2,26.71,11.94,29.11,14.53,9.3],[36,31.81,31.52,31.81,31.52,0.0,31.81,31.52,31.81,31.52,0.0,31.61,32.39,31.81,31.52,2.2],[36,36.3,50.3,35.5,50.9,6.6,37.21,49.63,35.5,50.9,8.8,38.39,48.75,35.5,50.9,9.8],[36,39.34,77.77,41.23,76.83,14.3,38.35,78.27,41.23,76.83,13.7,37.07,78.91,41.23,76.83,13.0],[36,44.42,75.24,42.54,76.18,14.3,45.41,74.74,42.54,76.18,13.7,46.69,74.1,42.54,76.18,13.0],[36,17.59,39.61,17.59,39.61,0.0,17.59,39.61,17.59,39.61,0.0,17.59,39.61,17.59,39.61,0.0],[36,12.68,51.78,12.68,51.78,0.0,12.68,51.78,12.68,51.78,0.0,12.68,51.78,12.68,51.78,0.0],[36,18.51,78.25,18.51,78.25,0.0,18.47,79.12,18.51,78.25,3.2,18.92,80.45,18.51,78.25,5.4],[16,3.4,49.65,3.4,49.65,0.0,3.4,49.65,3.4,49.65,0.0,3.4,49.65,3.4,49.65,0.0],[16,-62.85,17.0,-62.85,17.0,0.0,-62.85,17.0,-62.85,17.0,0.0,-62.85,17.0,-62.85,17.0,0.0],[16,-121.5,62.79,-121.5,62.79,0.0,-121.5,62.79,-121.5,62.79,0.0,-121.5,62.79,-121.5,62.79,0.0],[16,-27.62,-119.03,-27.62,-119.03,0.0,-27.62,-119.03,-27.62,-119.03,0.0,-27.62,-119.03,-27.62,-119.03,0.0],[16,-0.74,-21.51,-0.74,-21.51,0.0,-0.74,-21.51,-0.74,-21.51,0.0,-0.74,-21.51,-0.74,-21.51,0.0],[16,-45.89,56.31,-45.89,56.31,0.0,-45.89,56.31,-45.89,56.31,0.0,-45.89,56.31,-45.89,56.31,0.0],[16,-90.66,-22.72,-90.66,-22.72,0.0,-90.66,-22.72,-90.66,-22.72,0.0,-90.66,-22.72,-90.66,-22.72,0.0],[16,-204.86,-11.52,-204.86,-11.52,0.0,-204.86,-11.52,-204.86,-11.52,0.0,-204.86,-11.52,-204.86,-11.52,0.0]],"NJ":[[16,62.38,80.28,62.38,80.28,0.0,62.38,80.28,62.38,80.28,0.0,62.38,80.28,62.38,80.28,0.0],[16,65.51,62.1,65.51,62.1,0.0,65.51,62.1,65.51,62.1,0.0,65.51,62.1,65.51,62.1,0.0],[16,65.64,70.75,65.64,70.75,0.0,65.64,70.75,65.64,70.75,0.0,65.64,70.75,65.64,70.75,0.0],[16,62.48,80.52,62.48,80.52,0.0,62.48,80.52,62.48,80.52,0.0,62.48,80.52,62.48,80.52,0.0],[16,65.1,74.42,65.1,74.42,0.0,65.1,74.42,65.1,74.42,0.0,65.1,74.42,65.1,74.42,0.0],[16,62.29,75.22,62.29,75.22,0.0,62.29,75.22,62.29,75.22,0.0,62.29,75.22,62.29,75.22,0.0],[16,64.81,61.09,64.81,61.09,0.0,64.81,61.09,64.81,61.09,0.0,64.81,61.09,64.81,61.09,0.0],[16,65.49,65.33,65.49,65.33,0.0,65.49,65.33,65.49,65.33,0.0,65.49,65.33,65.49,65.33,0.0],[16,66.41,70.18,66.41,70.18,0.0,66.41,70.18,66.41,70.18,0.0,66.41,70.18,66.41,70.18,0.0],[16,67.84,76.66,67.84,76.66,0.0,67.84,76.66,67.84,76.66,0.0,67.84,76.66,67.84,76.66,0.0],[16,68.17,76.49,68.17,76.49,0.0,68.17,76.49,68.17,76.49,0.0,68.17,76.49,68.17,76.49,0.0],[16,61.94,67.36,61.94,67.36,0.0,61.94,67.36,61.94,67.36,0.0,61.94,67.36,61.94,67.36,0.0],[16,60.71,70.4,60.71,70.4,0.0,60.71,70.4,60.71,70.4,0.0,60.71,70.4,60.71,70.4,0.0],[16,62.17,77.01,62.17,77.01,0.0,62.17,77.01,62.17,77.01,0.0,62.17,77.01,62.17,77.01,0.0],[36,58.39,69.87,58.39,69.87,0.0,56.33,69.13,58.39,69.87,9.5,54.1,66.15,58.39,69.87,15.2],[36,41.83,61.71,41.83,61.71,0.0,41.83,61.71,41.83,61.71,0.0,41.69,61.14,41.83,61.71,1.4],[36,27.17,73.15,27.17,73.15,0.0,27.17,73.15,27.17,73.15,0.0,27.17,73.15,27.17,73.15,0.0],[36,50.63,27.71,50.63,27.71,0.0,50.63,27.71,50.63,27.71,0.0,50.63,27.71,50.63,27.71,0.0],[36,57.35,52.08,57.35,52.08,0.0,57.35,52.08,57.35,52.08,0.0,57.35,52.08,57.35,52.08,0.0],[36,46.07,71.53,46.07,71.53,0.0,46.07,71.53,46.07,71.53,0.0,45.32,72.92,46.07,71.53,4.0],[36,34.88,51.78,34.88,51.78,0.0,34.88,51.78,34.88,51.78,0.0,34.82,51.69,34.88,51.78,0.3],[36,6.34,54.58,6.34,54.58,0.0,6.34,54.58,6.34,54.58,0.0,6.34,54.58,6.34,54.58,0.0]]};
 const VB = {"all":"-1147 -475 24084 19960","NY":"10659 10101 4969 4118","NJ":"-781 633 19882 16479"};
@@ -211,11 +236,27 @@ const G = [["Movement Gowanus","Brooklyn, NY","NY",46,39,34,149,1,"All Movement 
     const MFS = { b: 11, h: 10, r: 11, w: 10, p: 9.5 };
     const places = PLACES[view].map(([n, k, x, y, lx, ly, mx, my]) => { const f = fl(x != null, lx != null, mx != null); return { name: n, cls: "pl" + f.cls,
       style: "--lx: " + lx + "%; --ly: " + ly + "%; --mx: " + mx + "%; --my: " + my + "%; --mfs: " + MFS[k] + "px; position: absolute; left: " + x + "%; top: " + y + "%; transform: translate(-50%, -50%); " + KIND[k] + "; white-space: nowrap; pointer-events: none" + f.hide }; });
+    const CHEAP_CITIES = [["NY", "NYC"], ["NJ", "North Jersey"]];
+    const cheapPage = n => "gyms/" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".html";
+    const cheapRegion = this.state.cheapRegion, cheapOpen = this.state.cheapOpen;
+    const cheapRows = G.filter(g => g[2] === cheapRegion && g[4] != null).sort((a, b) => a[4] - b[4] || a[0].localeCompare(b[0])).slice(0, 3).map((g, i) => {
+      const first = i === 0;
+      return { rank: String(i + 1), name: g[0], area: g[1], price: "$" + g[4], page: cheapPage(g[0]),
+        card: "display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 230px; box-sizing: border-box; padding: 28px; border-radius: 16px; text-decoration: none; border: 1px solid " + (first ? "#3B5020" : "#DDE3CF") + "; background: " + (first ? "#3B5020" : "#FFFFFF") + "; color: " + (first ? "#F4F7EE" : "#3B5020"),
+        rankStyle: "font-family: Anybody, sans-serif; font-stretch: 80%; font-weight: 800; font-size: 22px; color: " + (first ? "#9FE0C8" : "#2E7A62"),
+        areaStyle: "font-size: 15px; color: " + (first ? "#CBD8B5" : "#586B3A") };
+    });
+    const cheapItem = on => "font: inherit; font-size: 20px; font-stretch: 100%; font-weight: 700; text-align: left; padding: 10px 16px; border: 0; background: " + (on ? "#E9EDDC" : "#FFFFFF") + "; color: #3B5020; cursor: pointer; white-space: nowrap";
     return {
       share: { open: this.state.shareOpen, expanded: this.state.shareOpen ? "true" : "false",
         toggle: () => this.setState({ shareOpen: !this.state.shareOpen, copied: false }),
         copy: () => this.setState({ copied: true }), copyLabel: this.state.copied ? "Copied!" : "Copy link",
         sites: ["Reddit", "X", "Facebook", "WhatsApp"] },
+      cheapRows, cheapLabel: CHEAP_CITIES.find(c => c[0] === cheapRegion)[1], cheapOpenAria: cheapOpen ? "true" : "false",
+      cheapToggle: () => this.setState({ cheapOpen: !cheapOpen }),
+      cheapMenuStyle: "position: absolute; top: 100%; left: 0; margin-top: 6px; z-index: 5; flex-direction: column; background: #FFFFFF; border: 2px solid #3B5020; border-radius: 12px; overflow: hidden; display: " + (cheapOpen ? "flex" : "none"),
+      cheapCities: CHEAP_CITIES.map(([v, l]) => ({ label: l, on: v === cheapRegion ? "true" : "false", style: cheapItem(v === cheapRegion), pick: () => this.setState({ cheapRegion: v, cheapOpen: false }) })),
+      cheapSeeAll: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ region: cheapRegion, sel: 0 }); setTimeout(() => { const m = document.getElementById("map"); if (m) m.scrollIntoView({ behavior: "smooth", block: "start" }); }, 0); },
       like: (() => { const on = this.state.liked; return {
         label: on ? "Thanks!" : "Like", sub: on ? "You and 23 other climbers liked this." : "A like tells me it's worth keeping up. 23 climbers liked it so far.", pressed: on ? "true" : "false",
         fill: on ? "#E46F9B" : "none", stroke: on ? "#E46F9B" : "currentColor",

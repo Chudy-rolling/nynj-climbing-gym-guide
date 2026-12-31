@@ -29,6 +29,7 @@
     // map page
     "__HOME_H1_EN__": "__HOME_H1_ZH__",
     "Where": "地区", "Anywhere": "全部", "NYC": "纽约市", "New Jersey": "新泽西",
+    "Cheapest day pass in": "最便宜的日票：", "North Jersey": "北新泽西", "Regular day pass, lowest first, as each gym lists it before tax.": "普通日票，从低到高，价格以各岩馆标价为准（未含税）。", "See all gyms →": "在地图上查看全部岩馆 →",
     "Filters": "筛选", "Day pass": "日票", "Gyms with": "筛选", "Ropes": "有绳索攀岩", "Student discount*": "有学生优惠*", "No initiation fee": "无入会费",
     "* Some student discounts only apply on certain days or to certain ages. Tap a gym to see the terms.": "* 部分学生优惠只限特定日期或年龄，点开岩馆可看具体条件。",
     "Showing": "显示", "of 22 gyms": "/ 22 家岩馆",
@@ -129,6 +130,7 @@
     [/^([\d.]+) visits$/, function (m) { return m[1] + " 次"; }],
     [/^([\d.]+) visits\/mo$/, function (m) { return "每月 " + m[1] + " 次"; }],
     [/^(\d+) Gravity Vaults$/, function (m) { return m[1] + " 家 Gravity Vault"; }],
+    [/^([A-Za-z .'-]+), (NY|NJ)$/, function (m) { var c = {"Hoboken": "霍博肯", "Montclair": "蒙特克莱尔", "Chatham": "查塔姆", "Upper Saddle River": "上萨德尔里弗", "Hackensack": "哈肯萨克", "Fairfield": "费尔菲尔德", "Randolph": "伦道夫"}; return (T[m[1]] || c[m[1]] || m[1]) + "，" + (m[2] === "NY" ? "纽约" : "新泽西"); }],
     [/^(\d+) gyms$/, function (m) { return m[1] + " 家岩馆"; }],
     [/^(\d+) gyms in NYC · Zoom in$/, function (m) { return "纽约市 " + m[1] + " 家岩馆 · 放大查看"; }],
     [/^A like tells me it's worth keeping up\. (\d+) climbers? liked it so far\.$/, function (m) { return "点个赞，鼓励我继续更新。已有 " + m[1] + " 位岩友点赞。"; }],

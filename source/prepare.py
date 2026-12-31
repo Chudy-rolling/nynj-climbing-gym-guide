@@ -38,7 +38,7 @@ for f in ["WallColor.dc.html", "Calendar.dc.html", "Contact.dc.html"]:
         s = sub(s, "    const COND = {", '    const pageOf = n => "gyms/" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".html";\n    const COND = {', f)
         s, n = re.subn(r"(\burl: URL\[s\[0\]\])", r"\1, page: pageOf(s[0])", s)
         assert n == 1, (f, "sel.url")
-        s = sub(s, '<div style="flex: 1; display: grid; grid-template-columns: 420px minmax(0, 1fr); min-height: 0">', '<div class="mapgrid" style="flex: 1; display: grid; grid-template-columns: 420px minmax(0, 1fr); min-height: 0; height: 733px">', f)
+        s = sub(s, '<div style="flex: 1; display: grid; grid-template-columns: 420px minmax(0, 1fr); min-height: 0">', '<div id="map" class="mapgrid" style="flex: 1; display: grid; grid-template-columns: 420px minmax(0, 1fr); min-height: 0; height: 733px">', f)
         s = re.sub(r'<div style="(padding: \d+px 32px \d+px 48px;)', r'<div class="side" style="\1', s, count=1)
         s = sub(s, '<div style="flex: 1; display: flex; flex-direction: column; gap: 20px; margin-top: 10px">', '<div class="filters" style="flex: 1; display: flex; flex-direction: column; gap: 20px; margin-top: 10px">', f)
         s = sub(s, '<div style="display: flex; gap: 6px; flex-wrap: nowrap">', '<div class="tg" style="display: flex; gap: 6px; flex-wrap: nowrap">', f)

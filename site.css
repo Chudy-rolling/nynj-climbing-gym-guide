@@ -30,6 +30,13 @@ html{-webkit-text-size-adjust:100%}
   .mapgrid .likecard{order:3;margin:0 16px 28px !important}
   .mapgrid .mapbox{margin-top:16px !important}
   .attrib{left:0 !important;right:0 !important;bottom:auto !important;top:calc(100% + var(--cardH, 260px) + 24px) !important}
+  /* cheapest day pass */
+  .cheap{padding:28px 16px 32px !important}
+  .cheap-h{font-size:32px !important}
+  .cheap-cards{grid-template-columns:1fr !important;gap:12px !important}
+  .cheap-card{min-height:0 !important;gap:14px !important;padding:20px !important}
+  .cheap-card b{font-size:22px !important}
+  .cheap-price{font-size:52px !important}
   /* calendar */
   .pad{padding-left:16px !important;padding-right:16px !important;flex-wrap:wrap}
   .pad>div{flex-wrap:wrap}
