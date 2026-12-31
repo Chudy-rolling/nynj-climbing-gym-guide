@@ -147,6 +147,8 @@ class Site:
                     "address": self.postal(g), "hasMap": self.map_url(g), **self.payoff_ld(g), **({"geo": self.geo(g)} if self.geo(g) else {}),
                     "makesOffer": offers}})
             graph.append({"@type": "ItemList", "name": "Climbing gyms in NYC and North Jersey", "numberOfItems": len(items), "itemListElement": items})
+        if dst == "index.html":
+            graph += self.cheapest_ld()
         if dst == "calendar.html":
             graph.append(self.events_ld())
         if dst == "students.html":
@@ -213,6 +215,7 @@ class Site:
             '<section id="all-gyms" class="gymtab%s" aria-labelledby="all-gyms-h">' % ("" if SHOW_PRICE_TABLE else " gymtab-hidden"),
             '<h2 id="all-gyms-h">%s</h2>' % H.escape(title),
             "<p>%s</p>" % H.escape(intro),
+            self.cheapest_html(lang),
             '<div class="gymtab-scroll"><table>',
             "<thead><tr>%s</tr></thead>" % "".join('<th scope="col">%s</th>' % H.escape(c) for c in cols),
             "<tbody>", *rows, "</tbody></table></div>",
@@ -700,3 +703,47 @@ def _llms_full_with_events(orig):
 Site._student_events = _student_events
 Site.student_ld = _with_event_offers(Site.student_ld)
 Site.llms_full = _llms_full_with_events(Site.llms_full)
+
+
+# ---- "Cheapest day pass in NYC / North Jersey" (home page) ---------------------------------------
+# The page draws this in the browser (WallColor.dc.html, cheapRows). Same rule here for crawlers:
+# per region, regular day pass from low to high, ties by gym name, top 3, each linking to its gym page.
+CHEAP_REGIONS = [("NY", "NYC", "纽约市"), ("NJ", "North Jersey", "北新泽西")]
+
+
+def _gym_page(name):
+    return "gyms/" + re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", name.lower())) + ".html"
+
+
+def _cheapest(self, region, n=3):
+    return sorted([g for g in self.gyms if g[2] == region and g[4] is not None], key=lambda g: (g[4], g[0]))[:n]
+
+
+def _cheapest_html(self, lang):
+    zh = lang == "zh"
+    out = []
+    for code, en, zname in CHEAP_REGIONS:
+        out.append("<h3>%s</h3><ol>" % H.escape(("最便宜的日票：" + zname) if zh else ("Cheapest day pass in " + en)))
+        for g in self._cheapest(code):
+            out.append('<li><a href="%s">%s</a>：%s，$%s</li>' % (_gym_page(g[0]), H.escape(g[0]), H.escape(g[1]), g[4]) if zh else
+                       '<li><a href="%s">%s</a>, %s: $%s</li>' % (_gym_page(g[0]), H.escape(g[0]), H.escape(g[1]), g[4]))
+        out.append("</ol>")
+    return "\n".join(out)
+
+
+def _cheapest_ld(self):
+    lists = []
+    for code, en, zname in CHEAP_REGIONS:
+        items = []
+        for i, g in enumerate(self._cheapest(code)):
+            items.append({"@type": "ListItem", "position": i + 1, "url": BASE + _gym_page(g[0]), "item": {
+                "@type": "ExerciseGym", "name": g[0], "url": BASE + _gym_page(g[0]), "address": self.postal(g),
+                "makesOffer": {"@type": "Offer", "name": "Day pass", "price": g[4], "priceCurrency": "USD"}}})
+        lists.append({"@type": "ItemList", "name": "Cheapest climbing gym day passes in " + en,
+                      "itemListOrder": "https://schema.org/ItemListOrderAscending", "numberOfItems": len(items), "itemListElement": items})
+    return lists
+
+
+Site._cheapest = _cheapest
+Site.cheapest_html = _cheapest_html
+Site.cheapest_ld = _cheapest_ld
