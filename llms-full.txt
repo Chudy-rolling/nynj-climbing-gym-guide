@@ -312,6 +312,8 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Ladies special, New Jersey Rock Gym: Every Tuesday, all day. New Jersey. Price: $12 ($17 with rental). For: Women. Source: https://njrockgym.com/
 - BOGO day pass, Randolph Climbing Center: Every Tuesday, all day. New Jersey. Price: Buy one, get one. For: Open to all. Source: https://randolphclimbingcenter.com/
 - CLIMB/R social night, Goat Climbing Gym: Every Tuesday, 6:30pm–9:00pm. New Jersey. Price: $18 ($21 with gear). For: Open to all. Source: https://goatclimbinggym.com/climbing/meetup/
+- Queer Climb Night, Brooklyn Boulders: The last Tuesday of each month, 7:00pm–9:00pm. NYC. Price: $20 with gear. For: LGBTQ+. Source: https://qb.brooklynboulders.com/pages/events
+- Spectrum LGBTQ+ Meetup, Method Climbing: The last Tuesday of each month, 7:00pm–9:00pm. New Jersey. Price: $18 with gear. For: LGBTQ+. Source: https://methodclimb.com/events
 - CRUX LGBTQIA+ Meetup, Movement Harlem: The 2nd & 4th Tuesday of each month, 7:00pm–9:00pm. NYC. Price: $15, rentals included. For: LGBTQ+. Source: https://movementgyms.com/harlem/events/
 - Member Night Meetup, Movement LIC: The last Tuesday of each month, 7:00pm–9:00pm. NYC. Price: Members only. For: Members. Source: https://movementgyms.com/lic/events
 
@@ -328,6 +330,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Stonewall Senders, Goat Climbing Gym: The 1st Wednesday of each month, 6:30pm–9:00pm. New Jersey. Price: $18 ($21 with gear). For: LGBTQ+. Source: https://goatclimbinggym.com/climbing/meetup/
 - Crux Queer Femme, Movement Gowanus: The 3rd Wednesday of each month, 6:30pm–8:30pm. NYC. Price: $15. For: LGBTQ+. Source: https://movementgyms.com/gowanus/events/
 - BIPOC Meetup, Goat Climbing Gym: The 2nd-to-last Wednesday of each month, 7:00pm–9:00pm. New Jersey. Price: $18 ($21 with gear). For: BIPOC. Source: https://goatclimbinggym.com/climbing/meetup/
+- Ladies Crew Meetup, Method Climbing: The 2nd Wednesday of each month, 7:00pm–9:00pm. New Jersey. Price: $18 with gear. For: Women. Source: https://methodclimb.com/events
 - ParaCliffHangers adaptive, Movement LIC: Every Wednesday, 7:00pm–9:00pm. NYC. Price: $10. For: Community. Source: https://movementgyms.com/lic/events
 
 ### Thursday
@@ -335,6 +338,8 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Queers4Climbing, MetroRock Bushwick: Every Thursday, time not listed. NYC. Price: $23, free gear. For: LGBTQ+. Source: https://bushwick.metrorock.com/bushwick-rates
 - College student night, Randolph Climbing Center: Every Thursday, from 4pm. New Jersey. Price: $14 + $6 rental. For: Students. Source: https://randolphclimbingcenter.com/
 - Ladies Night, Goat Climbing Gym: The 3rd Thursday of each month, 7:00pm–9:00pm. New Jersey. Price: $18 ($21 with gear). For: Women. Source: https://goatclimbinggym.com/climbing/meetup/
+- Asian Ascenders, Method Climbing: The 1st Thursday of each month, 7:00pm–9:00pm. New Jersey. Price: Price not listed. For: BIPOC. Source: https://methodclimb.com/events
+- BIPOC Meetup, Method Climbing: The 3rd Thursday of each month, 7:00pm–9:00pm. New Jersey. Price: $18 with gear. For: BIPOC. Source: https://methodclimb.com/events
 - Trans, Non-binary, Intersex Climbing, Movement Harlem: The 1st Thursday of each month, 7:00pm–9:00pm. NYC. Price: Price not listed. For: LGBTQ+. Source: https://movementgyms.com/harlem/events/
 - BIPOC Meetup, Movement Harlem: The 3rd Thursday of each month, 7:00pm–9:00pm. NYC. Price: $15, rentals included. For: BIPOC. Source: https://movementgyms.com/harlem/events/
 - Ladies Night, Movement Harlem: The last Thursday of each month, 7:00pm–9:00pm. NYC. Price: $15 (women and nonbinary, up to V2). For: Women. Source: https://movementgyms.com/harlem/events/
@@ -345,6 +350,7 @@ Independent and ad-free: no affiliate links, and gyms cannot pay to be listed. E
 - Happy hour day pass, Gravity Vault Hoboken: Every Friday, 5:00pm–10:00pm. New Jersey. Price: $15. For: Open to all. Source: https://gravityvault.com/locations/hoboken-nj/events
 - Happy hour day pass, Gravity Vault Montclair: Every Friday, 5:00pm–10:00pm. New Jersey. Price: $14. For: Open to all. Source: https://gravityvault.com/locations/montclair-nj/events
 - Happy hour day pass, Gravity Vault Upper Saddle River: Every Friday, 5:00pm–10:00pm. New Jersey. Price: $14. For: Open to all. Source: https://gravityvault.com/locations/upper-saddle-river-nj/events
+- Student Night, Method Climbing: Every Friday, 6:00pm–11:00pm. New Jersey. Price: $18 with gear. For: Students. Source: https://methodclimb.com/events
 - Queer Climb Night, Central Rock Gym Manhattan: The 2nd & 4th Friday of each month, 6:30pm–8:30pm. NYC. Price: $15 with gear. For: LGBTQ+. Source: https://centralrockgym.com/manhattan/events/queer-climb-night/
 - CRUX Newbie Night, Movement LIC: The 3rd Friday of each month, 6:30pm–9:00pm. NYC. Price: $15. For: LGBTQ+. Source: https://movementgyms.com/lic/events
 - BIPOC Meetup, Movement Gowanus: The 2nd Friday of each month, 7:00pm–9:00pm. NYC. Price: $15. For: BIPOC. Source: https://movementgyms.com/gowanus/events/
@@ -382,3 +388,4 @@ Checked by hand on each gym's own website. Day-pass student prices are listed un
 ## Weekly student nights
 
 - MetroRock Bushwick, Education Night (students + teachers): every Friday, $23, free gear. Time not listed. Rental shoes and harness are $6 each on other days, so a student pays $27 + $12 for gear then (bushwick.metrorock.com/bushwick-rates, checked Dec 25, 2026). Source: https://bushwick.metrorock.com/bushwick-rates
+- Method Climbing, Student Night: every Friday, $18 with gear.  Source: https://methodclimb.com/events

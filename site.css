@@ -45,7 +45,7 @@ html{-webkit-text-size-adjust:100%}
   .dgrid{grid-template-columns:1fr !important;gap:14px !important}
   .dgrid>div:first-child{border-right:0 !important;padding-right:0 !important;border-bottom:1px solid #DDE3CF;padding-bottom:12px}
   .calwrap{margin:0 16px !important;overflow-x:auto !important}
-  .calwrap>div{min-width:860px}
+  .calwrap>div{min-width:var(--calw,860px)}
   .foot{white-space:normal !important}
   .sharebox{left:16px !important;right:16px !important;width:auto !important}
   .likebar{margin:8px 16px 28px !important;padding:20px 8px !important}
