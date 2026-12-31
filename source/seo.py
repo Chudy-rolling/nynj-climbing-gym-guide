@@ -277,7 +277,7 @@ EV_ORD_ZH = {1: "第 1 个", 2: "第 2 个", 3: "第 3 个", 4: "第 4 个", -1:
 EV_GYM = {"GV Hoboken": "Gravity Vault Hoboken", "GV Montclair": "Gravity Vault Montclair", "GV Chatham": "Gravity Vault Chatham",
           "GV Upper Saddle River": "Gravity Vault Upper Saddle River", "Goat": "Goat Climbing Gym", "Randolph": "Randolph Climbing Center",
           "NJ Rock Gym": "New Jersey Rock Gym", "CRG Chelsea": "Central Rock Gym Chelsea", "CRG Manhattan": "Central Rock Gym Manhattan"}
-EV_AUD = {"student": "Students", "women": "Women", "lgbtq": "LGBTQ+", "bipoc": "BIPOC", "everyone": "Open to all", "other": "Community"}
+EV_AUD = {"student": "Students", "women": "Women", "lgbtq": "LGBTQ+", "bipoc": "BIPOC", "everyone": "Open to all", "other": "Community", "members": "Members"}
 
 
 def _load_events(self):

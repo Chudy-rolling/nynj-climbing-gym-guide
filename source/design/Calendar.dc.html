@@ -168,6 +168,7 @@ class Component extends DCLogic {
       ["Goat", "NJ", "CLIMB/R social night", 2, null, 18.5, 21, "$18 ($21 with gear)", "everyone", GOAT],
       ["NJ Rock Gym", "NJ", "Ladies special", 2, null, null, null, "$12 ($17 with rental)", "women", NJRG],
       ["Randolph", "NJ", "BOGO day pass", 2, null, null, null, "Buy one, get one", "everyone", RCC],
+      ["Movement LIC", "NY", "Member Night Meetup", 2, [-1], 19, 21, "Members only", "members", MV + "lic/events"],
       ["Movement Harlem", "NY", "CRUX LGBTQIA+ Meetup", 2, [2, 4], 19, 21, "$15, rentals included", "lgbtq", MV + "harlem/events/"],
       ["MetroRock Bushwick", "NY", "BIPOC Climb Night", 2, null, null, null, "$23, free gear", "bipoc", "https://bushwick.metrorock.com/bushwick-rates", "Time not listed"],
       ["GV Hoboken", "NJ", "Student day pass", 3, null, null, null, "$15", "student", GV + "hoboken-nj/events"],
@@ -229,13 +230,15 @@ class Component extends DCLogic {
     const NOT_LISTED = ["Beginner night: free rentals", "Trans, Non-binary, Intersex Climbing", "Brown Girls Climb", "Adaptive Climbing Group"];
     const memberPrice = x => {
       if (x.member) return x.member;
+      if (x[2] === "Member Night Meetup") return "Free, plus a guest pass";
+      if (x[0] === "MetroRock Bushwick") return "Included with membership";
       if (NOT_LISTED.includes(x[2])) return "Not listed";
       if (/day pass|special|Ladies night|College student night|Community Night/.test(x[2])) return "Included with membership";
       return "Free";
     };
     const AUD = {
       student: ["Students", "#F4DA5B", "#FBEFB3"], women: ["Women", "#F2A3C0", "#F9D3E1"], lgbtq: ["LGBTQ+", "#A9A3F5", "#DAD7FB"],
-      bipoc: ["BIPOC", "#9FE3CF", "#D2F2E8"], everyone: ["Open to all", "#8EC5E8", "#D3E8F5"], other: ["Community", "#C8D3AA", "#E5EBD4"]
+      bipoc: ["BIPOC", "#9FE3CF", "#D2F2E8"], everyone: ["Open to all", "#8EC5E8", "#D3E8F5"], other: ["Community", "#C8D3AA", "#E5EBD4"], members: ["Members", "#E8B88E", "#F5DFCB"]
     };
     const { aud, region, off, sel } = this.state;
     const START = 10, END = 22, HOUR = 52;
@@ -329,7 +332,7 @@ class Component extends DCLogic {
       hasSel: !!selected, noSel: !selected, sel: selected || {},
       prev: () => this.setState({ off: off - 1, sel: null }), next: () => this.setState({ off: off + 1, sel: null }), goToday: () => this.setState({ off: 0, sel: null }),
       todayStyle: "min-height: 38px; border: 1.5px solid #3B5020; border-radius: 8px; padding: 6px 16px; font: 700 14px 'Atkinson Hyperlegible', sans-serif; background: " + (off === 0 ? "#3B5020" : "#FFFFFF") + "; color: " + (off === 0 ? "#F4F7EE" : "#3B5020"),
-      auds: [["all", "All"], ["student", "Students"], ["women", "Women"], ["lgbtq", "LGBTQ+"], ["bipoc", "BIPOC"], ["everyone", "Open to all"]].map(([v, l]) => ({
+      auds: [["all", "All"], ["student", "Students"], ["women", "Women"], ["lgbtq", "LGBTQ+"], ["bipoc", "BIPOC"], ["members", "Members"], ["everyone", "Open to all"]].map(([v, l]) => ({
         label: l, on: aud === v ? "true" : "false", style: pill(aud === v), pick: () => this.setState({ aud: v, sel: null }),
         dot: v === "all" ? "display: none" : "width: 9px; height: 9px; border-radius: 50%; background: " + AUD[v][1] })),
       regions: [["all", "Anywhere"], ["NY", "NYC"], ["NJ", "New Jersey"]].map(([v, l]) => ({ label: l, on: region === v ? "true" : "false", style: pill(region === v), pick: () => this.setState({ region: v, sel: null }) }))

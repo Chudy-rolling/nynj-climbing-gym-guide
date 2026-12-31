@@ -77,7 +77,7 @@
     "College student night": "大学生夜", "Beginner night: free rentals": "新手夜：免费租装备",
     "Community Night": "社区夜", "50+ Climb Night": "50+ 攀岩夜",
     "Queer Climb Night": "Queer 攀岩夜", "BIPOC Climb Night": "BIPOC 攀岩夜", "BIPOC Meetup": "BIPOC 聚会",
-    "CLIMB/R social night": "CLIMB/R 交友夜", "Adaptive Climb Night": "适应性攀岩夜", "Women Crush Wednesdays": "女性攀岩周三", "Queers4Climbing": "Queers4Climbing 酷儿攀岩夜", "Education Night (students + teachers)": "教育之夜（学生 + 老师）", "Adaptive Climbing Group": "适应性攀岩小组",
+    "CLIMB/R social night": "CLIMB/R 交友夜", "Member Night Meetup": "会员之夜", "Members only": "仅限会员", "Free, plus a guest pass": "免费，另送一张 guest pass", "Adaptive Climb Night": "适应性攀岩夜", "Women Crush Wednesdays": "女性攀岩周三", "Queers4Climbing": "Queers4Climbing 酷儿攀岩夜", "Education Night (students + teachers)": "教育之夜（学生 + 老师）", "Adaptive Climbing Group": "适应性攀岩小组",
     "ParaCliffHangers adaptive": "ParaCliffHangers 适应性攀岩", "The Phoenix (sober climbing)": "The Phoenix（戒酒者攀岩）",
     "Trans, Non-binary, Intersex Climbing": "跨性别、非二元和间性人攀岩", "CRUX Newbie Night": "CRUX 新人夜",
     "CRUX LGBTQIA+ Meetup": "CRUX LGBTQIA+ 聚会", "Transcend Meetup": "Transcend 聚会",
