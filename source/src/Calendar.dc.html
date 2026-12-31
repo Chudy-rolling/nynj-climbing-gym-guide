@@ -224,7 +224,9 @@ class Component extends DCLogic {
       ["2026-12-27", "Movement Gowanus", "NY", "Adaptive Climbing Group", 15, 18, "$10, sign up ahead", "other", MV + "gowanus/events/", null, "Not listed"],
       ["2027-01-01", "Movement Harlem", "NY", "Bring a Friend", 12, 18, "50% off for both of you", "everyone", MV + "harlem/events/", null, "Bring a guest"],
       ["2027-01-01", "Movement Gowanus", "NY", "Bring a Friend", 12, 18, "50% off for both of you", "everyone", MV + "gowanus/events/", null, "Bring a guest"],
-      ["2027-01-01", "GV Upper Saddle River", "NJ", "Holiday day pass", null, null, "$15", "everyone", GV + "upper-saddle-river-nj", "Before 12pm", "Included with membership"]
+      ["2027-01-01", "GV Upper Saddle River", "NJ", "Holiday day pass", null, null, "$15", "everyone", GV + "upper-saddle-river-nj", "Before 12pm", "Included with membership"],
+      ["2027-01-12", "Bouldering Project", "NY", "New Member Meetup", 19, 21, "Members can bring a friend", "members", "https://boulderingproject.com/brooklyn-events/", null, "Free"],
+      ["2027-01-24", "Bouldering Project", "NY", "New Member Meetup", 15, 17, "Members can bring a friend", "members", "https://boulderingproject.com/brooklyn-events/", null, "Free"]
     ];
     const ALL = E.concat(ONCE.map(o => { const e = [o[1], o[2], o[3], null, null, o[4], o[5], o[6], o[7], o[8], o[9]]; e.date = o[0]; e.member = o[10]; return e; }));
     // Member price: day-pass deals are covered by a membership; community nights are free for members.
